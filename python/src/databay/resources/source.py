@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from pydantic import SecretStr
 
     from databay.models.shared import ConnectedSourceResponse
-    from databay.models.source import ConnectedSourceDetailResponse, FileUploadConnectedConfig, Ga4ConnectedConfig, GoogleAdsConnectedConfig, InstagramConnectedConfig, LinkedInPagesConnectedConfig, MSSQLConnectedConfig, MetaAdsConnectedConfig, MongoDBConnectedConfig, MySQLConnectedConfig, PostgresConnectedConfig, PrecheckReportView, ShopifyConnectedConfig, SourceCascadeDeleteResponse, SourceForceDeleteResponse, SourceListResponse
+    from databay.models.source import ActiveCampaignConnectedConfig, AmplitudeConnectedConfig, BrevoConnectedConfig, ChargebeeConnectedConfig, ConnectedSourceDetailResponse, FileUploadConnectedConfig, FreshdeskConnectedConfig, Ga4ConnectedConfig, GoogleAdsConnectedConfig, InstagramConnectedConfig, JudgemeConnectedConfig, KlaviyoConnectedConfig, LinkedInPagesConnectedConfig, MSSQLConnectedConfig, MatomoConnectedConfig, MetaAdsConnectedConfig, MixpanelConnectedConfig, MongoDBConnectedConfig, MySQLConnectedConfig, OmnisendConnectedConfig, PaddleConnectedConfig, PaypalConnectedConfig, PipedriveConnectedConfig, PostgresConnectedConfig, PrecheckReportView, RechargeConnectedConfig, ShopifyConnectedConfig, SourceCascadeDeleteResponse, SourceForceDeleteResponse, SourceListResponse, StripeConnectedConfig, SyncAppOut, TwilioConnectedConfig, WooCommerceConnectedConfig
 
 
 class SourceResource(Resource):
@@ -32,15 +32,16 @@ class SourceResource(Resource):
         self,
         *,
         name: str,
-        config: FileUploadConnectedConfig | Ga4ConnectedConfig | GoogleAdsConnectedConfig | InstagramConnectedConfig | LinkedInPagesConnectedConfig | MetaAdsConnectedConfig | MongoDBConnectedConfig | MSSQLConnectedConfig | MySQLConnectedConfig | PostgresConnectedConfig | ShopifyConnectedConfig | dict[str, Any],
+        config: ActiveCampaignConnectedConfig | AmplitudeConnectedConfig | BrevoConnectedConfig | ChargebeeConnectedConfig | FileUploadConnectedConfig | FreshdeskConnectedConfig | Ga4ConnectedConfig | GoogleAdsConnectedConfig | InstagramConnectedConfig | JudgemeConnectedConfig | KlaviyoConnectedConfig | LinkedInPagesConnectedConfig | MatomoConnectedConfig | MetaAdsConnectedConfig | MixpanelConnectedConfig | MongoDBConnectedConfig | MSSQLConnectedConfig | MySQLConnectedConfig | OmnisendConnectedConfig | PaddleConnectedConfig | PaypalConnectedConfig | PipedriveConnectedConfig | PostgresConnectedConfig | RechargeConnectedConfig | ShopifyConnectedConfig | StripeConnectedConfig | TwilioConnectedConfig | WooCommerceConnectedConfig | dict[str, Any],
         acknowledge_org_visible: bool | Unset = UNSET,
         allow_incomplete: bool | Unset = UNSET,
         publication_mode: str | None | Unset = UNSET,
+        setup_id: str | None | Unset = UNSET,
         project: str | None = None,
         idempotency_key: str | None = None,
     ) -> ConnectedSourceResponse:
         """Connected Source Create. ``databay source create``."""
-        return self._call(_ops.SOURCE_CREATE, {'acknowledge_org_visible': acknowledge_org_visible, 'allow_incomplete': allow_incomplete, 'name': name, 'publication_mode': publication_mode}, project=project, idempotency_key=idempotency_key, body=config)
+        return self._call(_ops.SOURCE_CREATE, {'acknowledge_org_visible': acknowledge_org_visible, 'allow_incomplete': allow_incomplete, 'name': name, 'publication_mode': publication_mode, 'setup_id': setup_id}, project=project, idempotency_key=idempotency_key, body=config)
 
     def delete(
         self,
@@ -112,6 +113,17 @@ class SourceResource(Resource):
     ) -> str:
         """Connected Source Fix Script. ``databay source setup-script``."""
         return self._call(_ops.SOURCE_SETUP_SCRIPT, {'source_uuid': source_uuid}, project=project)
+
+    def sync_app(
+        self,
+        *,
+        source_id: str,
+        acknowledge_org_visible: bool,
+        project_id: str | Unset = UNSET,
+        project: str | None = None,
+    ) -> SyncAppOut:
+        """Sync App Source. ``databay source sync-app``."""
+        return self._call(_ops.SOURCE_SYNC_APP, {'project_id': project_id, 'source_id': source_id, 'acknowledge_org_visible': acknowledge_org_visible}, project=project)
 
     def update(
         self,

@@ -79,6 +79,7 @@ class InvitationAddressResult(ResponseModel):
     email: str
     invitation_id: str | None
     result: InvitationAddressResultResult
+    view_changed: bool = False
 
 
 class InviteByEmail(ResponseModel):

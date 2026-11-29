@@ -26,6 +26,7 @@ class AnnouncementResponseSeverity(OpenStrEnum):
 class AnnouncementResponse(ResponseModel):
     body: str
     is_read: bool
+    link: str | None
     locale: AnnouncementResponseLocale
     severity: AnnouncementResponseSeverity
     starts_at: datetime

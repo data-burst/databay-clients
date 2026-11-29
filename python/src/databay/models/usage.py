@@ -13,6 +13,7 @@ class MeterKind(OpenStrEnum):
     COUNT = 'count'
     FLOW = 'flow'
     BOUND = 'bound'
+    GAUGE = 'gauge'
 
 
 class Mode(OpenStrEnum):

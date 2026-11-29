@@ -129,6 +129,14 @@ WAREHOUSE_ACCESS_ASSIGNMENT_SET = Operation(
         schema='AssignmentPut',
         fields=(
             Param(
+                name='agent_block_id',
+                location='body',
+                kind='string',
+                required=False,
+                description='Agent Block Id',
+                nullable=True,
+            ),
+            Param(
                 name='holder_id',
                 location='body',
                 kind='string',

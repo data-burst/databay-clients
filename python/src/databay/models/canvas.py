@@ -24,6 +24,7 @@ class ActivationSecret(RequestModel):
 
 class Activate(RequestModel):
     acknowledge_org_visible: bool = False
+    agent_block_id: str | None = None
     item_ids: list[str] | None = None
     revision: int
     secrets: dict[str, ActivationSecret] | None = None

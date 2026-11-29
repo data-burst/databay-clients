@@ -28,8 +28,16 @@ WAREHOUSE_LOGIN_CREATE = Operation(
         ),
     ),
     body=Body(
-        schema='LoginCreate',
+        schema='PersonalLoginCreate',
         fields=(
+            Param(
+                name='agent_block_id',
+                location='body',
+                kind='string',
+                required=False,
+                description='Agent Block Id',
+                nullable=True,
+            ),
             Param(
                 name='allowed_hosts',
                 location='body',
@@ -205,7 +213,7 @@ WAREHOUSE_LOGIN_ROTATE = Operation(
     method='post',
     path='/api/configstore/projects/{project_id}/warehouse-access/personal-logins/{principal_id}/rotate',
     summary='Rotate Personal Login',
-    description='Issue a new password, shown once; the old one stops working at the next reconcile.',
+    description='Issue a new password, shown once; the old one stops working at the next reconcile. The body is optional.',
     project='path:project_id',
     destructive=True,
     idempotent=True,
@@ -226,7 +234,19 @@ WAREHOUSE_LOGIN_ROTATE = Operation(
             description='Principal Id',
         ),
     ),
-    body=None,
+    body=Body(
+        schema='LoginRotate',
+        fields=(
+            Param(
+                name='agent_block_id',
+                location='body',
+                kind='string',
+                required=False,
+                description='Agent Block Id',
+                nullable=True,
+            ),
+        ),
+    ),
     response=Response(
         kind='json',
         model='shared:IssuedLoginOut',

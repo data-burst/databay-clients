@@ -61,6 +61,7 @@ class AssignmentOut(ResponseModel):
 
 
 class AssignmentPut(RequestModel):
+    agent_block_id: str | None = None
     holder_id: str
     holder_kind: HolderKind
     revision: int

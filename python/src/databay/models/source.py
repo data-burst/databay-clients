@@ -11,7 +11,12 @@ from typing import Annotated, Any, Literal
 from pydantic import Field
 
 from databay.model_base import OpenStrEnum, RequestModel, ResponseModel
-from databay.models.shared import AuthKind, ConnectedSourceResponse, DependentPipeView, PipeEligibility, PrecheckFixView, PublicationMode, SourceStatus, SourceType
+from databay.models.shared import AppSyncState, AuthKind, ConnectedSourceResponse, DependentPipeView, PipeEligibility, PrecheckFixView, PublicationMode, SourceStatus, SourceType
+
+
+class CredentialOrigin(OpenStrEnum):
+    ORG_APP = 'org_app'
+    PLATFORM_APP = 'platform_app'
 
 
 class InstagramConnectedConfigLogin(OpenStrEnum):
@@ -48,6 +53,42 @@ class PrecheckReportViewProvider(OpenStrEnum):
     UNKNOWN = 'unknown'
 
 
+class SyncAppOutOutcome(OpenStrEnum):
+    SET_UP = 'set_up'
+    NOT_AUTO = 'not_auto'
+    SOURCE_GONE = 'source_gone'
+    SKIPPED_NO_PROJECT = 'skipped_no_project'
+    NEEDS_DESTINATION = 'needs_destination'
+    STOPPED_BY_PLAN = 'stopped_by_plan'
+    FAILED = 'failed'
+    ROLE_LOST = 'role_lost'
+    DELETED = 'deleted'
+
+
+class ActiveCampaignConnectedConfig(RequestModel):
+    account: str
+    api_key: str
+    source_type: Literal['activecampaign'] = 'activecampaign'
+
+
+class AmplitudeConnectedConfig(RequestModel):
+    api_key: str
+    data_center: str
+    secret_key: str
+    source_type: Literal['amplitude'] = 'amplitude'
+
+
+class BrevoConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['brevo'] = 'brevo'
+
+
+class ChargebeeConnectedConfig(RequestModel):
+    api_key: str
+    site: str
+    source_type: Literal['chargebee'] = 'chargebee'
+
+
 class FileParseSettings(RequestModel):
     delimiter: str | None = None
     encoding: str = 'utf-8'
@@ -57,6 +98,12 @@ class FileParseSettings(RequestModel):
 class FileUploadConnectedConfig(RequestModel):
     settings: FileParseSettings | None = None
     source_type: Literal['file_upload'] = 'file_upload'
+
+
+class FreshdeskConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['freshdesk'] = 'freshdesk'
+    subdomain: str
 
 
 class Ga4ConnectedConfig(RequestModel):
@@ -72,6 +119,7 @@ class Ga4ConnectedConfig(RequestModel):
 class GoogleAdsConnectedConfig(RequestModel):
     client_id: str = ''
     client_secret: str = ''
+    credential_origin: CredentialOrigin | None = None
     customer_id: str
     developer_token: str = ''
     login_customer_id: str | None = None
@@ -86,6 +134,18 @@ class InstagramConnectedConfig(RequestModel):
     login: InstagramConnectedConfigLogin = 'facebook'
     source_type: Literal['instagram'] = 'instagram'
     start_date: str = '2023-01-01'
+
+
+class JudgemeConnectedConfig(RequestModel):
+    api_token: str
+    shop_domain: str
+    source_type: Literal['judgeme'] = 'judgeme'
+
+
+class KlaviyoConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['klaviyo'] = 'klaviyo'
+    start_date: str | None = None
 
 
 class LinkedInPagesConnectedConfig(RequestModel):
@@ -105,6 +165,13 @@ class MSSQLConnectedConfig(RequestModel):
     username: str
 
 
+class MatomoConnectedConfig(RequestModel):
+    auth_token: str
+    matomo_host: str
+    site_id: str
+    source_type: Literal['matomo'] = 'matomo'
+
+
 class MetaAdsConnectedConfig(RequestModel):
     access_token: str
     account_id: str
@@ -113,6 +180,14 @@ class MetaAdsConnectedConfig(RequestModel):
     extra_account_ids: list[str] | None = None
     source_type: Literal['meta_ads'] = 'meta_ads'
     start_date: str = '2023-01-01'
+
+
+class MixpanelConnectedConfig(RequestModel):
+    project_id: str
+    residency: str
+    service_account_secret: str
+    service_account_username: str
+    source_type: Literal['mixpanel'] = 'mixpanel'
 
 
 class MongoDBConnectedConfig(RequestModel):
@@ -135,6 +210,28 @@ class MySQLConnectedConfig(RequestModel):
     username: str
 
 
+class OmnisendConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['omnisend'] = 'omnisend'
+
+
+class PaddleConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['paddle'] = 'paddle'
+
+
+class PaypalConnectedConfig(RequestModel):
+    client_id: str
+    client_secret: str
+    source_type: Literal['paypal'] = 'paypal'
+
+
+class PipedriveConnectedConfig(RequestModel):
+    api_token: str
+    company_domain: str
+    source_type: Literal['pipedrive'] = 'pipedrive'
+
+
 class PostgresConnectedConfig(RequestModel):
     db_name: str
     host: str
@@ -145,6 +242,11 @@ class PostgresConnectedConfig(RequestModel):
     username: str
 
 
+class RechargeConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['recharge'] = 'recharge'
+
+
 class ShopifyConnectedConfig(RequestModel):
     access_token: str
     bulk_window_in_days: int = 30
@@ -152,12 +254,34 @@ class ShopifyConnectedConfig(RequestModel):
     start_date: str = '2020-01-01'
 
 
+class StripeConnectedConfig(RequestModel):
+    api_key: str
+    source_type: Literal['stripe'] = 'stripe'
+    start_date: str | None = None
+
+
+class TwilioConnectedConfig(RequestModel):
+    account_sid: str
+    api_key_secret: str
+    api_key_sid: str
+    source_type: Literal['twilio'] = 'twilio'
+    start_date: str | None = None
+
+
+class WooCommerceConnectedConfig(RequestModel):
+    consumer_key: str
+    consumer_secret: str
+    source_type: Literal['woocommerce'] = 'woocommerce'
+    store_domain: str
+
+
 class ConnectedSourceCreate(RequestModel):
     acknowledge_org_visible: bool = False
     allow_incomplete: bool = False
-    config: Annotated[PostgresConnectedConfig | MySQLConnectedConfig | MSSQLConnectedConfig | MongoDBConnectedConfig | ShopifyConnectedConfig | MetaAdsConnectedConfig | GoogleAdsConnectedConfig | Ga4ConnectedConfig | InstagramConnectedConfig | LinkedInPagesConnectedConfig | FileUploadConnectedConfig, Field(discriminator='source_type')]
+    config: Annotated[PostgresConnectedConfig | MySQLConnectedConfig | MSSQLConnectedConfig | MongoDBConnectedConfig | ShopifyConnectedConfig | MetaAdsConnectedConfig | GoogleAdsConnectedConfig | Ga4ConnectedConfig | InstagramConnectedConfig | LinkedInPagesConnectedConfig | StripeConnectedConfig | KlaviyoConnectedConfig | BrevoConnectedConfig | PaddleConnectedConfig | OmnisendConnectedConfig | TwilioConnectedConfig | RechargeConnectedConfig | PaypalConnectedConfig | WooCommerceConnectedConfig | ActiveCampaignConnectedConfig | FreshdeskConnectedConfig | JudgemeConnectedConfig | PipedriveConnectedConfig | ChargebeeConnectedConfig | MixpanelConnectedConfig | AmplitudeConnectedConfig | MatomoConnectedConfig | FileUploadConnectedConfig, Field(discriminator='source_type')]
     name: str
     publication_mode: PublicationMode | None = None
+    setup_id: str | None = None
 
 
 class PrecheckCheckView(ResponseModel):
@@ -224,6 +348,7 @@ class ConnectedSourceDetailResponse(ResponseModel):
     relation: str | None = None
     scopes: str | None = None
     secrets_set: dict[str, bool] | None = None
+    setup_id: str | None = None
     snapshot_strategy: str | None = None
     source_type: SourceType
     ssl_modes: list[str] | None = None
@@ -258,6 +383,15 @@ class SourceForceDeleteResponse(ResponseModel):
     source_id: str
     status: Literal['force_deleted']
     warning: str
+
+
+class SyncAppOut(ResponseModel):
+    outcome: SyncAppOutOutcome
+    states: dict[str, AppSyncState]
+
+
+class SyncAppRequest(RequestModel):
+    acknowledge_org_visible: bool
 
 
 SourceListResponse = list[ConnectedSourceResponse]

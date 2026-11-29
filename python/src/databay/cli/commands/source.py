@@ -19,6 +19,7 @@ group = noun_group(
         _ops.SOURCE_RECHECK,
         _ops.SOURCE_RENEW_CREDENTIALS,
         _ops.SOURCE_SETUP_SCRIPT,
+        _ops.SOURCE_SYNC_APP,
         _ops.SOURCE_UPDATE,
     ),
 )

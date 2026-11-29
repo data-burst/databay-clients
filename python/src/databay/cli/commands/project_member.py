@@ -9,6 +9,7 @@ from databay.operations import project_member as _ops
 group = noun_group(
     'project-member',
     (
+        _ops.PROJECT_MEMBER_CONTACTS,
         _ops.PROJECT_MEMBER_LIST,
         _ops.PROJECT_MEMBER_PEOPLE,
         _ops.PROJECT_MEMBER_REMOVE,

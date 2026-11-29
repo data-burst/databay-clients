@@ -45,7 +45,8 @@ class WarehouseAccessAssignmentResource(Resource):
         revision: int,
         role_ids: list[str],
         project_id: str | Unset = UNSET,
+        agent_block_id: str | None | Unset = UNSET,
         project: str | None = None,
     ) -> AssignmentOut:
         """Put Assignment. ``databay warehouse-access-assignment set``."""
-        return self._call(_ops.WAREHOUSE_ACCESS_ASSIGNMENT_SET, {'project_id': project_id, 'holder_id': holder_id, 'holder_kind': holder_kind, 'revision': revision, 'role_ids': role_ids}, project=project)
+        return self._call(_ops.WAREHOUSE_ACCESS_ASSIGNMENT_SET, {'project_id': project_id, 'agent_block_id': agent_block_id, 'holder_id': holder_id, 'holder_kind': holder_kind, 'revision': revision, 'role_ids': role_ids}, project=project)

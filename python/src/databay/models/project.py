@@ -107,7 +107,6 @@ class DeleteManifest(ResponseModel):
     project_id: str
     required_services: list[str]
     target_project_id: str | None
-    transformations: int = 0
     users_losing_access: list[str]
     version: int
     webhooks: int = 0

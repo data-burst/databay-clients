@@ -284,7 +284,7 @@ DASHBOARDS_REPLACE = Operation(
                 location='body',
                 kind='json',
                 required=True,
-                description='One {card_id, x, y, w, h} per card on the dashboard, in 24-column / 40px-row units; 422 invalid_layout when it does not fit.',
+                description="One {card_id, x, y, w, h, mappings?} per card on the dashboard, in 24-column / 40px-row units; 422 invalid_layout when it does not fit. A placement's `filtered_by`, as a board read answers it, is read only: a save sending it back ignores it.",
             ),
             Param(
                 name='revision',
@@ -312,7 +312,7 @@ DASHBOARDS_RUN = Operation(
     method='post',
     path='/api/insights/boards/{board_id}/run',
     summary='Run every card of a dashboard',
-    description="Run every card for the viewer with the dashboard's filters: each card's rows or its error, four at a time.",
+    description="Run every card for the viewer with the dashboard's filters: each card's rows or its error, four at a time.\n\nA filter value the dashboard can't apply refuses the whole run: 422 `invalid_filter_value` with `filter`,\n`reason` (`unknown_key`, `wrong_type`, `not_in_list`, `not_integer`), `expected_type` and, for an unknown key,\n`known_keys`.",
     project=None,
     destructive=False,
     idempotent=False,

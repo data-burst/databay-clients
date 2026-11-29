@@ -19,6 +19,9 @@ REGISTRY: dict[str, ErrorInfo] = {
     'activation_unavailable': ErrorInfo('Retry the activation; contact support if it keeps failing.', 'retry', 'unknown', 3),
     'active_org_not_stored': ErrorInfo('Contact support; your organization choice could not be saved.', 'ask_human', 'none', None),
     'actor_required': ErrorInfo('Name an acting user who belongs to an organization.', 'fix_and_retry', 'none', None),
+    'agent_consent_required': ErrorInfo('Ask an organization admin to turn on the agent, then try again.', 'ask_human', 'none', None),
+    'agent_rate_limited': ErrorInfo("Wait for the Retry-After interval before changing this person's menu again.", 'retry', 'none', 1),
+    'agent_unavailable': ErrorInfo('The server did not answer the agent; try again in a moment.', 'retry', 'none', 3),
     'ai_busy_today': ErrorInfo('Try again after resets_at, or write the query in the SQL editor.', 'do_first', 'none', None),
     'ai_daily_limit': ErrorInfo('Wait until resets_at, or contact us for more questions.', 'do_first', 'none', None),
     'ai_plan_unknown': ErrorInfo('Contact support; the AI assistant cannot read your plan.', 'ask_human', 'none', None),
@@ -40,6 +43,12 @@ REGISTRY: dict[str, ErrorInfo] = {
     'api_key_project_refused': ErrorInfo('Name projects of your organization that you administer.', 'fix_and_retry', 'none', None),
     'api_key_replay_unavailable': ErrorInfo('Rotate the key to get a new secret.', 'do_first', 'none', None),
     'api_key_revoked': ErrorInfo('Create a new key.', 'do_first', 'none', None),
+    'app_sync_needs_destination': ErrorInfo('Pick a warehouse for this project, then sync the app again.', 'do_first', 'partial', None),
+    'app_sync_other_project': ErrorInfo('Sync the app from the project it syncs in, or stop its pipes there first.', 'do_first', 'none', None),
+    'app_sync_stopped_by_plan': ErrorInfo('Upgrade the plan or free some pipes, then sync the app again.', 'ask_human', 'partial', None),
+    'app_sync_unresolved': ErrorInfo('Connecting this app failed on our side; contact support.', 'ask_human', 'none', None),
+    'approval_interrupted': ErrorInfo('Check what each change did, then ask the member to approve what is left.', 'ask_human', 'unknown', None),
+    'approval_stale': ErrorInfo('Show the changes again and ask for a new approval.', 'fix_and_retry', 'none', None),
     'attach_unsupported_source': ErrorInfo('Create the pipe without reader_id; it then gets a reader of its own.', 'fix_and_retry', 'none', None),
     'auth_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'unknown', 3),
     'backfill_already_running': ErrorInfo('Wait for the running backfill named by run_uuid to finish, then start another.', 'do_first', 'none', None),
@@ -51,9 +60,14 @@ REGISTRY: dict[str, ErrorInfo] = {
     'baseline_table_missing': ErrorInfo('Wait until the pipe creates its table, then try again.', 'do_first', 'none', None),
     'baseline_unavailable': ErrorInfo('Retry in a moment.', 'retry', 'none', 3),
     'being_removed': ErrorInfo('Retry in a few minutes; the account is still being removed.', 'retry', 'none', 3),
+    'billing_close_busy': ErrorInfo('Wait for the other billing close to finish, then run it again.', 'retry', 'none', 3),
+    'billing_not_offered': ErrorInfo('Contact us to change your plan or add a payment method.', 'ask_human', 'none', None),
+    'billing_refused': ErrorInfo('Update your payment method under Manage billing, then try again; contact us if it persists.', 'ask_human', 'none', None),
+    'billing_unavailable': ErrorInfo('Payments are briefly unavailable; try again in a few minutes.', 'retry', 'none', 3),
     'binding_not_found': ErrorInfo("List the resource's bindings and pick one of them.", 'fix_and_retry', 'none', None),
     'binding_pending': ErrorInfo('Retry in a few seconds; a resource that cannot be placed is listed under Needs a home.', 'retry', 'none', 5),
     'binding_removing': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
+    'block_not_open': ErrorInfo('Open the conversation again to see how this step ended.', 'fix_and_retry', 'none', None),
     'board_not_found': ErrorInfo('List the dashboards and pick one you can see.', 'fix_and_retry', 'none', None),
     'budget_below_usage': ErrorInfo('Confirm to pause the project, or set a budget at or above current.', 'fix_and_retry', 'none', None),
     'built_table_restricted_upstream': ErrorInfo('Let the role read the upstream table in full, or grant it the upstream table instead of the built one.', 'fix_and_retry', 'none', None),
@@ -62,9 +76,12 @@ REGISTRY: dict[str, ErrorInfo] = {
     'card_not_found': ErrorInfo('Pick a card key the dashboard has.', 'fix_and_retry', 'none', None),
     'card_revision_conflict': ErrorInfo('Reload the card to get its current revision, reapply your change, then save again.', 'do_first', 'none', None),
     'catalogue_unavailable': ErrorInfo('Try again in a moment.', 'retry', 'none', 3),
+    'cell_card_limit': ErrorInfo('Show fewer cards in one cell, and the rest in the next cell.', 'fix_and_retry', 'complete', None),
+    'cell_memory_exceeded': ErrorInfo('Read fewer rows or work in chunks, then run the cell again.', 'fix_and_retry', 'unknown', None),
+    'cell_output_too_large': ErrorInfo('Print less, such as a head, a count or a summary, then run the cell again.', 'fix_and_retry', 'complete', None),
+    'cell_timeout': ErrorInfo('Work on a sample or in smaller steps, then run the cell again.', 'fix_and_retry', 'unknown', None),
     'change_event_not_found': ErrorInfo("List the pipe's schema changes and pick one you can see.", 'fix_and_retry', 'none', None),
-    'clickhouse_admin_refused': ErrorInfo("Ask your Databay administrator to check the analytics server's admin account.", 'ask_human', 'none', None),
-    'clickhouse_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
+    'checkout_not_needed': ErrorInfo('Change the plan on the plans page, or update the card under Manage billing.', 'fix_and_retry', 'none', None),
     'client_config_unavailable': ErrorInfo('Ask the operator to configure the browser sign-in address on the auth service.', 'ask_human', 'none', None),
     'column_decision_stale': ErrorInfo("Reload the pipe's schema changes and decide on the column as it is listed now.", 'fix_and_retry', 'none', None),
     'column_decision_unavailable': ErrorInfo('Retry in a moment; repeating the same decision is safe.', 'retry', 'unknown', 3),
@@ -80,9 +97,15 @@ REGISTRY: dict[str, ErrorInfo] = {
     'configstore_timeout': ErrorInfo('Retry in a moment.', 'retry', 'unknown', 3),
     'configstore_unavailable': ErrorInfo('Retry in a moment.', 'retry', 'none', 3),
     'conflicting_table_rules': ErrorInfo('Give the named roles the same columns or the same row filter on the table.', 'fix_and_retry', 'none', None),
+    'connect_link_expired': ErrorInfo('Ask the agent for a new link to connect the app.', 'do_first', 'none', None),
+    'connect_link_other_member': ErrorInfo('Sign in as the person the link was made for, or ask the agent for a link of your own.', 'ask_human', 'none', None),
+    'connect_link_other_org': ErrorInfo('Switch to the organization the link was made in, then open it again.', 'do_first', 'none', None),
+    'connect_link_used': ErrorInfo('This link was already used; ask the agent for a new one to connect again.', 'do_first', 'none', None),
+    'connect_link_wrong_target': ErrorInfo('Ask for a new connect link, then connect from the project it names.', 'do_first', 'none', None),
     'connector_missing': ErrorInfo('Connect the source named in connector and wait for its first data.', 'do_first', 'none', None),
+    'connector_not_allowed': ErrorInfo('Ask the person to do this in the app themselves.', 'ask_human', 'none', None),
     'console_answer_invalid': ErrorInfo('Contact support with the request id.', 'ask_human', 'none', None),
-    'console_not_scoped': ErrorInfo('Contact support, or whoever runs your Databay server, to turn project scoping on for the SQL console.', 'ask_human', 'none', None),
+    'console_not_scoped': ErrorInfo('Contact support, or whoever runs your server, to turn project scoping on for the SQL console.', 'ask_human', 'none', None),
     'console_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
     'continuation_invalid': ErrorInfo('Connect again.', 'ask_human', 'none', None),
     'continuation_org_mismatch': ErrorInfo('Connect again while signed in to the right organization.', 'ask_human', 'none', None),
@@ -107,12 +130,12 @@ REGISTRY: dict[str, ErrorInfo] = {
     'dataset_unavailable': ErrorInfo("Contact support; the dataset's tables are in a shape no dataset reads.", 'ask_human', 'none', None),
     'dataset_version_retired': ErrorInfo('Update the card to current_version.', 'fix_and_retry', 'none', None),
     'delete_blocked': ErrorInfo("Pick another target project, or first move what the answer's hint names.", 'fix_and_retry', 'none', None),
+    'demo_request_too_soon': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 1),
+    'demo_request_unavailable': ErrorInfo('Retry shortly, or email us.', 'retry', 'none', 2),
     'dest_schema_rejected': ErrorInfo('Point the pipe at a new destination table, or drop the existing table if you no longer need its data.', 'fix_and_retry', 'none', None),
     'dest_unreachable': ErrorInfo("Retry; if it keeps failing, check the destination warehouse's connection details.", 'retry', 'none', 3),
     'destination_check_refused': ErrorInfo("Fix the warehouse's connection settings or its user's access as detail says, then retry.", 'fix_and_retry', 'none', None),
-    'destination_table_exists': ErrorInfo('Pick another destination table, or change the transformation that already writes it.', 'fix_and_retry', 'none', None),
     'destination_table_incompatible': ErrorInfo('Pick another destination table name, or drop the existing table, then retry.', 'fix_and_retry', 'none', None),
-    'destination_table_taken': ErrorInfo('Pick another destination table.', 'fix_and_retry', 'none', None),
     'disable_reason_too_long': ErrorInfo('Shorten the reason.', 'fix_and_retry', 'none', None),
     'docs_article_moved': ErrorInfo("Follow Location to the article's current slug.", 'fix_and_retry', 'none', None),
     'docs_article_not_found': ErrorInfo('Check the article slug.', 'fix_and_retry', 'none', None),
@@ -136,7 +159,6 @@ REGISTRY: dict[str, ErrorInfo] = {
     'entitlements_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
     'exists': ErrorInfo("Renew the connected account's credentials instead.", 'fix_and_retry', 'none', None),
     'external_plan': ErrorInfo('Change the plan in the Shopify app; this meter takes no override.', 'ask_human', 'none', None),
-    'external_warehouses_unsupported': ErrorInfo('Use the managed warehouse; pipelines land there without a destination to register.', 'ask_human', 'none', None),
     'extra_is_primary': ErrorInfo('Leave the primary property out of the extra properties.', 'fix_and_retry', 'none', None),
     'feature_not_in_plan': ErrorInfo('Ask an organization admin to move to a plan that includes this feature.', 'ask_human', 'none', None),
     'feature_not_rollout': ErrorInfo('Pick a rollout feature; only those can be set per organization.', 'fix_and_retry', 'none', None),
@@ -155,6 +177,7 @@ REGISTRY: dict[str, ErrorInfo] = {
     'file_uncompressed_too_large': ErrorInfo('Remove unused sheets or rows from the workbook, or save the data as CSV.', 'fix_and_retry', 'none', None),
     'file_unreadable': ErrorInfo('Open the file, save it again as .csv or .xlsx, and upload the new copy.', 'fix_and_retry', 'none', None),
     'file_upload_needs_acknowledgement': ErrorInfo('Review the listed warnings and confirm again, acknowledging each one.', 'ask_human', 'none', None),
+    'filter_not_available': ErrorInfo("Remove this filter; the page can't apply it yet.", 'fix_and_retry', 'none', None),
     'filter_type_conflict': ErrorInfo('Rename the filter, keep its kind, or take the card off this dashboard.', 'fix_and_retry', 'none', None),
     'folder_cycle': ErrorInfo('Move the folder somewhere outside itself.', 'fix_and_retry', 'none', None),
     'folder_name_taken': ErrorInfo('Pick another folder name.', 'fix_and_retry', 'none', None),
@@ -171,15 +194,15 @@ REGISTRY: dict[str, ErrorInfo] = {
     'git_connection_busy': ErrorInfo('Retry in a moment; the git connection changed meanwhile.', 'retry', 'none', 3),
     'git_connection_exists': ErrorInfo("Disconnect the project's repository first, then connect again.", 'do_first', 'none', None),
     'git_host_key_changed': ErrorInfo("Check the repository host's key; if the change is expected, connect the repository again.", 'ask_human', 'none', None),
-    'git_installation_not_yours': ErrorInfo("Install the Databay GitHub App from Databay's own install link, then connect again.", 'do_first', 'none', None),
+    'git_installation_not_yours': ErrorInfo("Install the server's GitHub App from the server's own install link, then connect again.", 'do_first', 'none', None),
     'git_not_connected': ErrorInfo('Connect a repository to the project first.', 'do_first', 'none', None),
     'git_ref_not_found': ErrorInfo('Name a branch and folder that exist in the repository.', 'fix_and_retry', 'none', None),
-    'git_repo_not_installed': ErrorInfo('Install the Databay GitHub App on the repository, then connect again.', 'do_first', 'none', None),
+    'git_repo_not_installed': ErrorInfo("Install the server's GitHub App on the repository, then connect again.", 'do_first', 'none', None),
     'git_repo_too_large': ErrorInfo('Make the dbt folder smaller, or keep large files out of it.', 'fix_and_retry', 'none', None),
     'git_sync_failed': ErrorInfo('Retry the sync; if it keeps failing, tell support.', 'retry', 'none', 3),
     'git_unreachable': ErrorInfo("Retry in a moment; the repository's host did not answer.", 'retry', 'none', 3),
     'github_app_not_configured': ErrorInfo('Connect with a deploy key or a token; this server has no GitHub App.', 'fix_and_retry', 'none', None),
-    'github_app_permission_refused': ErrorInfo('Grant the Databay GitHub App the permissions Databay lists, then retry.', 'do_first', 'none', None),
+    'github_app_permission_refused': ErrorInfo("Grant the server's GitHub App the permissions the server lists, then retry.", 'do_first', 'none', None),
     'github_unavailable': ErrorInfo('Retry in a moment; GitHub did not answer.', 'retry', 'none', 3),
     'home_board_not_deletable': ErrorInfo("Set another dashboard as the project's Overview, then delete this one.", 'do_first', 'none', None),
     'home_conflict': ErrorInfo('Share the resource into the project instead; it already has a home project.', 'fix_and_retry', 'none', None),
@@ -188,6 +211,7 @@ REGISTRY: dict[str, ErrorInfo] = {
     'idempotency_key_reused': ErrorInfo('Send a new Idempotency-Key for a new request.', 'fix_and_retry', 'none', None),
     'immutable_source_field': ErrorInfo('Create a new source to change the fields listed.', 'fix_and_retry', 'none', None),
     'import_conflict': ErrorInfo('Choose which side wins for the conflicting overrides, then import again.', 'fix_and_retry', 'none', None),
+    'insights_unavailable': ErrorInfo('Nothing was changed; retry in a moment.', 'retry', 'none', 3),
     'instance_name_taken': ErrorInfo('Pick another name.', 'fix_and_retry', 'none', None),
     'internal_sink_not_found': ErrorInfo("Wait for the organization's managed warehouse to be set up; contact support if it does not appear.", 'do_first', 'none', None),
     'invalid_account_id': ErrorInfo('Send a valid account id for the platform.', 'fix_and_retry', 'none', None),
@@ -212,17 +236,14 @@ REGISTRY: dict[str, ErrorInfo] = {
     'invitation_not_found': ErrorInfo('Reload the list of invitations and pick one that is still there.', 'fix_and_retry', 'none', None),
     'invitation_not_valid': ErrorInfo('Ask the person who invited you for a new invitation.', 'ask_human', 'none', None),
     'invitation_rate_limited': ErrorInfo('Wait for the Retry-After interval, then open the link again.', 'retry', 'none', 3),
-    'invitation_single_org': ErrorInfo('Contact support to join another organization.', 'ask_human', 'none', None),
-    'job_name_exists': ErrorInfo('Pick another name for the transformation.', 'fix_and_retry', 'none', None),
-    'job_name_taken': ErrorInfo('Pick another name; transformation names are unique in the organization.', 'fix_and_retry', 'none', None),
-    'job_not_found': ErrorInfo('List the transformations and pick one you can see.', 'fix_and_retry', 'none', None),
     'keyless_selection_needs_key': ErrorInfo('Name a primary_key for the selection on this keyless table.', 'fix_and_retry', 'none', None),
     'landed_tables_unreadable': ErrorInfo("Fix the warehouse's connection settings or its user's access as detail says, then retry.", 'fix_and_retry', 'none', None),
     'last_admin': ErrorInfo('Make another member an admin first.', 'do_first', 'none', None),
+    'layout_revision_conflict': ErrorInfo('Read the current layout from the answer, reapply your change to it, then send it again.', 'fix_and_retry', 'none', None),
     'leftover_check_unavailable': ErrorInfo('Check that the database is reachable, then check again.', 'retry', 'none', 3),
     'leftover_not_found': ErrorInfo('Reload the list; this leftover is already resolved or is not in your project.', 'fix_and_retry', 'none', None),
     'leftover_source_gone': ErrorInfo('Drop it on the database yourself with the SQL shown, then dismiss it.', 'ask_human', 'none', None),
-    'lineage_unreadable': ErrorInfo("Ask your Databay administrator to check the warehouse's query log.", 'ask_human', 'none', None),
+    'lineage_unreadable': ErrorInfo("Ask your administrator to check the warehouse's query log.", 'ask_human', 'none', None),
     'lineage_window_too_large': ErrorInfo('Read the lineage in shorter windows.', 'fix_and_retry', 'none', None),
     'login_validity_invalid': ErrorInfo('Pick an expiry date in the future and within the allowed number of days.', 'fix_and_retry', 'none', None),
     'logout_failed': ErrorInfo('Retry signing out.', 'retry', 'unknown', 3),
@@ -248,7 +269,7 @@ REGISTRY: dict[str, ErrorInfo] = {
     'missing_param': ErrorInfo('Bind the parameter to a filter, or give it a fixed value.', 'fix_and_retry', 'none', None),
     'missing_sources': ErrorInfo('Connect the sources listed in missing.', 'do_first', 'none', None),
     'model_check_unavailable': ErrorInfo('Retry in a moment; nothing was saved.', 'retry', 'none', 3),
-    'model_in_git': ErrorInfo('Edit this model in its repository; Databay syncs the change.', 'ask_human', 'none', None),
+    'model_in_git': ErrorInfo('Edit this model in its repository; the server syncs the change.', 'ask_human', 'none', None),
     'model_in_use': ErrorInfo('Change or delete the models listed in readers first, then delete this one.', 'fix_and_retry', 'none', None),
     'model_managed_in_git': ErrorInfo("Edit the semantic files in the project's git repository instead.", 'fix_and_retry', 'none', None),
     'model_name_reserved': ErrorInfo('Pick a name without the reserved part.', 'fix_and_retry', 'none', None),
@@ -285,13 +306,15 @@ REGISTRY: dict[str, ErrorInfo] = {
     'notification_replay_no_address': ErrorInfo("Fix the recipient's contact, then run the replay again.", 'ask_human', 'none', None),
     'notification_replay_not_eligible': ErrorInfo('Pick a row in a status replay takes; a sent row needs --include-sent.', 'fix_and_retry', 'none', None),
     'numbers_updating': ErrorInfo('The numbers are still being built; retry in a moment.', 'retry', 'none', 3),
-    'oauth_access_denied': ErrorInfo("Sign in again and allow Databay access on the provider's screen.", 'fix_and_retry', 'none', None),
+    'oauth_access_denied': ErrorInfo("Sign in again and allow access on the provider's screen.", 'fix_and_retry', 'none', None),
     'oauth_callback_invalid': ErrorInfo('Start connecting again.', 'ask_human', 'none', None),
     'oauth_exchange_failed': ErrorInfo('Connect again.', 'ask_human', 'none', None),
     'oauth_not_configured': ErrorInfo("Ask an operator to set up the provider's OAuth app, or connect with your own credentials.", 'ask_human', 'none', None),
+    'oauth_owner_only': ErrorInfo('Reconnect Google with your own account, then choose the spreadsheet.', 'do_first', 'none', None),
     'oauth_scopes_missing': ErrorInfo('Sign in again and leave every permission ticked.', 'fix_and_retry', 'none', None),
     'oauth_source_field_not_editable': ErrorInfo('Edit only the name, and reconnect the source to renew its credentials.', 'fix_and_retry', 'none', None),
     'oauth_state_invalid': ErrorInfo('Start connecting again.', 'ask_human', 'none', None),
+    'operation_not_in_chat': ErrorInfo('Do this in the app itself: on its page, through a connect link or in the source setup.', 'ask_human', 'none', None),
     'operator_preview_stale': ErrorInfo('Preview the change again and confirm the new preview.', 'fix_and_retry', 'none', None),
     'operator_request_not_received': ErrorInfo('Treat the change as not applied, and apply it again with a new key if it is still wanted.', 'ask_human', 'none', None),
     'operator_work_failed': ErrorInfo("Check the target's state before you try the action again.", 'ask_human', 'unknown', None),
@@ -300,7 +323,6 @@ REGISTRY: dict[str, ErrorInfo] = {
     'org_claim_invalid': ErrorInfo('Sign in again; if this persists, contact support.', 'do_first', 'none', None),
     'org_create_daily_limit': ErrorInfo('Wait for the Retry-After interval, then create it again.', 'do_first', 'none', None),
     'org_create_limit': ErrorInfo('The limit for new organizations is reached; ask an admin of an existing one to add you.', 'ask_human', 'none', None),
-    'org_create_single_org': ErrorInfo('Contact support to create another organization.', 'ask_human', 'none', None),
     'org_disabled': ErrorInfo('This organization is disabled; pick another one or contact support.', 'ask_human', 'none', None),
     'org_domain_claimed': ErrorInfo('Ask an admin of the organization that holds your email domain to invite you.', 'ask_human', 'partial', None),
     'org_key_conflict': ErrorInfo('Send the request again.', 'retry', 'none', 1),
@@ -324,7 +346,9 @@ REGISTRY: dict[str, ErrorInfo] = {
     'password_mail_unavailable': ErrorInfo('Try again in a minute.', 'retry', 'none', 3),
     'password_policy_refused': ErrorInfo('Choose a password that meets the rule the answer names.', 'fix_and_retry', 'none', None),
     'payg_not_allowed': ErrorInfo('Move the organization to a plan that allows overage, or keep within the limit.', 'fix_and_retry', 'none', None),
+    'payment_method_required': ErrorInfo('Add a payment method on the Billing page, then try again.', 'do_first', 'none', None),
     'permission_denied': ErrorInfo('Ask an admin for the role this action needs.', 'ask_human', 'none', None),
+    'persona_unknown': ErrorInfo('Pick one of the live persona views that databay view list shows.', 'fix_and_retry', 'none', None),
     'personal_login_dropping': ErrorInfo('Your previous login for this warehouse is still being removed; try again in a minute.', 'retry', 'none', 3),
     'personal_login_exists': ErrorInfo('Rotate your existing login for this warehouse to get a new password.', 'fix_and_retry', 'none', None),
     'personal_logins_disabled': ErrorInfo('Ask a project admin to turn on personal logins for this project.', 'ask_human', 'none', None),
@@ -343,8 +367,11 @@ REGISTRY: dict[str, ErrorInfo] = {
     'pipeline_editor_required': ErrorInfo('Ask for Project Editor on every pipeline that uses the source, or delete those pipelines first.', 'ask_human', 'none', None),
     'pipes_present': ErrorInfo('Delete the pipelines that use the warehouse first.', 'do_first', 'none', None),
     'pipes_unavailable': ErrorInfo('Retry in a moment.', 'retry', 'none', 3),
+    'plan_cancelled': ErrorInfo('Ask the member what to do next; only the changes listed as done were made.', 'ask_human', 'partial', None),
     'plan_exists': ErrorInfo('Pick another name, or replace the existing plan.', 'fix_and_retry', 'none', None),
     'plan_file_invalid': ErrorInfo('Fix the problems listed in the plan file.', 'fix_and_retry', 'none', None),
+    'plan_in_use': ErrorInfo('Clear each use the refusal lists, or keep the plan.', 'do_first', 'none', None),
+    'plan_not_offered': ErrorInfo('Choose one of the plans on the plans page.', 'fix_and_retry', 'none', None),
     'plan_seed_invalid': ErrorInfo('Ask an operator to fix the built-in plan seed.', 'ask_human', 'none', None),
     'plan_source_limit': ErrorInfo('Contact us for a plan with more sources.', 'ask_human', 'none', None),
     'platform_credentials_missing': ErrorInfo('Supply your own platform credentials.', 'fix_and_retry', 'none', None),
@@ -370,12 +397,13 @@ REGISTRY: dict[str, ErrorInfo] = {
     'project_revision_conflict': ErrorInfo('Reload the canvas to get the current revision, reapply your change, then save again.', 'do_first', 'none', None),
     'property_id_invalid': ErrorInfo('Send the numeric GA4 property id.', 'fix_and_retry', 'none', None),
     'property_not_readable': ErrorInfo('Grant the key Viewer access on the property, then try again.', 'ask_human', 'none', None),
+    'proposal_not_open': ErrorInfo('Read the target again and suggest the change again.', 'fix_and_retry', 'none', None),
     'provider_unavailable': ErrorInfo('Retry in a moment.', 'retry', 'none', 3),
     'publication_mode_locked': ErrorInfo("Keep the current choice, or delete this source's pipelines before changing it.", 'ask_human', 'none', None),
     'publication_mode_not_applicable': ErrorInfo('Leave the publication choice out: only Postgres sources have one.', 'fix_and_retry', 'none', None),
     'publication_mode_unset': ErrorInfo('Choose who creates the publication on the source, then create the pipeline.', 'do_first', 'none', None),
-    'publication_mode_unsupported': ErrorInfo('Choose the path where Databay creates the publication, or move to the native engine and Postgres 13.', 'ask_human', 'none', None),
-    'publication_modes_off': ErrorInfo('Leave the publication choice out: on this deployment Databay creates the publication.', 'fix_and_retry', 'none', None),
+    'publication_mode_unsupported': ErrorInfo('Choose the path where the server creates the publication, or move to the native engine and Postgres 13.', 'ask_human', 'none', None),
+    'publication_modes_off': ErrorInfo('Leave the publication choice out: on this deployment the server creates the publication.', 'fix_and_retry', 'none', None),
     'publication_state_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
     'qualifier_rewrite_failed': ErrorInfo('Ask again, or write the query in the SQL editor.', 'fix_and_retry', 'none', None),
     'query_rejected': ErrorInfo('Fix the query as detail says.', 'fix_and_retry', 'none', None),
@@ -383,11 +411,11 @@ REGISTRY: dict[str, ErrorInfo] = {
     'question_failed': ErrorInfo('Ask again, or write the query in the SQL editor.', 'retry', 'none', 2),
     'quota_exceeded': ErrorInfo('Wait until the hourly query limit resets, then try again.', 'do_first', 'none', None),
     'quota_reached': ErrorInfo('Delete one to make room, or ask whoever lift_by names to raise the limit in quota.', 'ask_human', 'none', None),
-    'reader_conflict': ErrorInfo("Ask your Databay administrator to check this warehouse's reader.", 'ask_human', 'none', None),
+    'reader_conflict': ErrorInfo("Ask your administrator to check this warehouse's reader.", 'ask_human', 'none', None),
     'reader_engine_mismatch': ErrorInfo("Create the pipe without reader_id, or switch the reader to this pipe's engine first.", 'fix_and_retry', 'none', None),
     'reader_full': ErrorInfo('Create the pipe without reader_id to give it a reader of its own.', 'fix_and_retry', 'none', None),
     'reader_partition_conflict': ErrorInfo('Create the pipe without reader_id to give it a reader of its own.', 'fix_and_retry', 'none', None),
-    'reader_password_missing': ErrorInfo("Ask your Databay administrator to rotate this warehouse's reader.", 'ask_human', 'none', None),
+    'reader_password_missing': ErrorInfo("Ask your administrator to rotate this warehouse's reader.", 'ask_human', 'none', None),
     'reader_publication_mode_mismatch': ErrorInfo('Create the pipe without reader_id; it then gets a reader of its own.', 'fix_and_retry', 'none', None),
     'reader_scope_required': ErrorInfo('Send the request again with "scope": "reader"; the answer lists the pipes it changes.', 'fix_and_retry', 'none', None),
     'reason_required': ErrorInfo('Say why you are making the change, then send it again.', 'fix_and_retry', 'none', None),
@@ -401,7 +429,7 @@ REGISTRY: dict[str, ErrorInfo] = {
     'replication_key_outside_identity': ErrorInfo("Choose a replication key within the reader's identity columns, or create the pipe without reader_id.", 'fix_and_retry', 'none', None),
     'reporting_currency_required': ErrorInfo('Set a reporting currency.', 'fix_and_retry', 'none', None),
     'request_invalid': ErrorInfo('Fix the fields the answer names, then send the request again.', 'fix_and_retry', 'none', None),
-    'requires_support': ErrorInfo('Contact Databay support to accept this check.', 'ask_human', 'none', None),
+    'requires_support': ErrorInfo('Contact support to accept this check.', 'ask_human', 'none', None),
     'reset_mail_unavailable': ErrorInfo("Ask an operator to set the realm's mail server, then reset the password again.", 'ask_human', 'none', None),
     'resource_not_found': ErrorInfo('Check the resource id; it is not in your organization.', 'fix_and_retry', 'none', None),
     'resource_not_shared': ErrorInfo('Share it into the project from the project that manages it.', 'do_first', 'none', None),
@@ -419,8 +447,10 @@ REGISTRY: dict[str, ErrorInfo] = {
     'rule_overlap': ErrorInfo('Keep either one whole-warehouse rule or table rules for each warehouse in a role.', 'fix_and_retry', 'none', None),
     'rule_scope_invalid': ErrorInfo('Name a table for a rule with columns or a row filter, and switch the role to rules before editing them.', 'fix_and_retry', 'none', None),
     'rule_table_unknown': ErrorInfo('Pick a table the warehouse has.', 'fix_and_retry', 'none', None),
-    'rule_warehouse_not_managed': ErrorInfo('Pick a warehouse Databay manages for your organization.', 'fix_and_retry', 'none', None),
+    'rule_warehouse_not_managed': ErrorInfo('Pick a managed warehouse of your organization.', 'fix_and_retry', 'none', None),
     'rule_warehouse_not_visible': ErrorInfo('Share the warehouse with this project first, or pick one it can see.', 'do_first', 'none', None),
+    'sandbox_lost': ErrorInfo('Start a new session and read the data again.', 'fix_and_retry', 'unknown', None),
+    'sandbox_unavailable': ErrorInfo('Wait a moment, then try again.', 'retry', 'none', 3),
     'schema_change_unsupported': ErrorInfo("Change the destination table yourself, or rebuild the pipe's table; it cannot be applied for you.", 'ask_human', 'none', None),
     'schema_query_failed': ErrorInfo('Retry; contact support if the change still cannot be written.', 'retry', 'unknown', 2),
     'schema_state_stuck_finishing': ErrorInfo("Contact support with the pipe's id; its rebuild finished but the change did not clear.", 'ask_human', 'none', None),
@@ -428,14 +458,16 @@ REGISTRY: dict[str, ErrorInfo] = {
     'schema_state_unknown_combination': ErrorInfo("Contact support with the pipe's id and the request id.", 'ask_human', 'none', None),
     'schema_version_contention': ErrorInfo('Retry; another apply on the pipe is in progress.', 'retry', 'none', 3),
     'schema_version_not_found': ErrorInfo("List the pipe's schema history and pick a version it has.", 'fix_and_retry', 'none', None),
+    'sdk_version_unsupported': ErrorInfo("Ask an operator to rebuild the agent's sandbox image for this server version.", 'ask_human', 'none', None),
     'secret_key_missing': ErrorInfo("Ask your administrator to finish this server's setup.", 'ask_human', 'none', None),
     'semantic_unavailable': ErrorInfo('The numbers are updating; retry in a moment.', 'retry', 'none', 3),
     'service_account_key_invalid': ErrorInfo('Send a valid service account key.', 'fix_and_retry', 'none', None),
     'service_account_needs_access_role': ErrorInfo('Pick at least one access role for the service account.', 'fix_and_retry', 'none', None),
     'service_credential_exists': ErrorInfo("Rotate the service account's credential for this warehouse to get a new password.", 'fix_and_retry', 'none', None),
-    'service_not_available': ErrorInfo('This feature is not part of this Databay product; ask support if you need it.', 'ask_human', 'none', None),
-    'service_required': ErrorInfo("Call the public route instead; this one accepts only Databay's own services.", 'fix_and_retry', 'none', None),
-    'service_updating': ErrorInfo('Databay is updating; retry in a minute.', 'retry', 'none', 6),
+    'service_not_available': ErrorInfo('This feature is not part of this product; ask support if you need it.', 'ask_human', 'none', None),
+    'service_required': ErrorInfo("Call the public route instead; this one accepts only the server's own services.", 'fix_and_retry', 'none', None),
+    'service_retired': ErrorInfo('This feature was removed; upgrade your CLI.', 'ask_human', 'none', None),
+    'service_updating': ErrorInfo('The server is updating; retry in a minute.', 'retry', 'none', 6),
     'session_revoke_failed': ErrorInfo('Retry in a moment; the change is completed automatically once sign-out succeeds.', 'retry', 'partial', 3),
     'setup_script_not_found': ErrorInfo('Set the source up by hand; this type has no setup script.', 'fix_and_retry', 'none', None),
     'setup_step_unknown': ErrorInfo('Ask for one of the steps the answer lists.', 'fix_and_retry', 'none', None),
@@ -443,11 +475,23 @@ REGISTRY: dict[str, ErrorInfo] = {
     'share_in_use': ErrorInfo('Delete or move those pipelines first; paused pipelines count too.', 'do_first', 'none', None),
     'share_not_found': ErrorInfo("List the resource's shares and pick one of them.", 'fix_and_retry', 'none', None),
     'shared_readers_disabled': ErrorInfo('Create the pipe without reader_id; it then gets a reader of its own.', 'fix_and_retry', 'none', None),
+    'sheet_columns_limit_reached': ErrorInfo('Remove columns from the tab, then choose the spreadsheet again.', 'fix_and_retry', 'none', None),
+    'sheet_header_invalid': ErrorInfo("Give every column in the tab's first row a unique, non-empty name, then choose the spreadsheet again.", 'fix_and_retry', 'none', None),
+    'sheet_no_tabs': ErrorInfo('Put column names in the first row of a tab, then choose the spreadsheet again.', 'fix_and_retry', 'none', None),
+    'sheet_not_accessible': ErrorInfo('Choose the spreadsheet again with Choose spreadsheet.', 'do_first', 'none', None),
+    'sheet_not_picked': ErrorInfo("Choose the source's spreadsheet first.", 'do_first', 'none', None),
+    'sheet_pick_superseded': ErrorInfo('Choose the spreadsheet again.', 'retry', 'none', 1),
+    'sheet_pipes_exist': ErrorInfo("Connect the other spreadsheet as a new source, or delete this source's pipes first.", 'do_first', 'none', None),
+    'sheet_request_refused': ErrorInfo("Contact support with the spreadsheet's name; Google refused how the server asked for it.", 'ask_human', 'none', None),
+    'sheet_type_unsupported': ErrorInfo('Choose a Google Sheets spreadsheet; convert an Excel or CSV file in Google Drive first.', 'fix_and_retry', 'none', None),
     'shop_domain_invalid': ErrorInfo('Send shop as <store>.myshopify.com.', 'fix_and_retry', 'none', None),
     'shop_not_found': ErrorInfo('Install the app on a Shopify store first.', 'ask_human', 'none', None),
     'shopify_app_not_installed': ErrorInfo('Install the app for the shop.', 'ask_human', 'none', None),
     'shopify_hmac_invalid': ErrorInfo('Send the request with a valid Shopify HMAC.', 'fix_and_retry', 'none', None),
     'shopify_install_failed': ErrorInfo('Retry the install; contact support if it fails again.', 'retry', 'unknown', 2),
+    'shopify_pixel_limiter_unavailable': ErrorInfo('Send the next batch as usual; this one was dropped.', 'retry', 'none', 1),
+    'shopify_pixel_rate_limited': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 1),
+    'shopify_pixel_store_failed': ErrorInfo('Send the next batch as usual; this one was dropped.', 'retry', 'none', 1),
     'shopify_session_invalid': ErrorInfo('Reload the app in Shopify admin to get a new session.', 'do_first', 'none', None),
     'shopify_shop_info_unavailable': ErrorInfo('Retry in a moment.', 'retry', 'none', 3),
     'shopify_sign_in_failed': ErrorInfo('Reinstall the app.', 'ask_human', 'none', None),
@@ -468,13 +512,14 @@ REGISTRY: dict[str, ErrorInfo] = {
     'source_connection_failed': ErrorInfo('Check the connection details and credentials for the failure detail names, then try again.', 'fix_and_retry', 'none', None),
     'source_currency_unknown': ErrorInfo("Try again once the store's data has synced; contact support if it persists.", 'do_first', 'none', None),
     'source_deleting': ErrorInfo('Pick another source; this one is being deleted.', 'fix_and_retry', 'none', None),
-    'source_has_live_pipes': ErrorInfo('Send settings Databay can connect with; pipelines use this source.', 'fix_and_retry', 'none', None),
+    'source_has_live_pipes': ErrorInfo('Send settings the server can connect with; pipelines use this source.', 'fix_and_retry', 'none', None),
     'source_host_changed_live_pipe': ErrorInfo('Delete and re-create the pipe to stream from the new host.', 'do_first', 'none', None),
     'source_in_use': ErrorInfo('Delete the pipelines listed in pipes first, or cascade-delete.', 'do_first', 'none', None),
     'source_name_taken': ErrorInfo('Choose a name no other source in your organization uses.', 'fix_and_retry', 'none', None),
     'source_needs_attention': ErrorInfo('Fix the setup checks in blocking_requirements on the source database, then check the source again.', 'ask_human', 'none', None),
     'source_needs_reauth': ErrorInfo('Reconnect the source to sign in again.', 'ask_human', 'none', None),
     'source_no_stored_pass': ErrorInfo('Check the source with its active probes, on its Connect step or with the CLI, then create the pipe.', 'do_first', 'none', None),
+    'source_not_an_app': ErrorInfo('Name an app source; set up a database or file source on a canvas.', 'fix_and_retry', 'none', None),
     'source_not_connected': ErrorInfo('Reconnect the source first.', 'do_first', 'none', None),
     'source_not_renewable': ErrorInfo('Wait until the source finishes updating; a deleting or uninstalled source cannot be renewed.', 'do_first', 'none', None),
     'source_not_visible': ErrorInfo('Ask a project admin for access to the projects of these sources.', 'ask_human', 'none', None),
@@ -488,13 +533,16 @@ REGISTRY: dict[str, ErrorInfo] = {
     'source_refresh_used_today': ErrorInfo('Wait for the daily sync, or refresh again tomorrow.', 'do_first', 'none', None),
     'source_replica_identity_missing': ErrorInfo('Have the database admin give the table a primary key or a replica identity, then create the pipe again.', 'ask_human', 'none', None),
     'source_replication_slots_exhausted': ErrorInfo('Have the database admin raise max_replication_slots, or delete a pipe you no longer need on that source.', 'ask_human', 'none', None),
+    'source_request_rate_limited': ErrorInfo("You've sent a lot of requests today; try again after the Retry-After interval.", 'retry', 'none', 1),
     'source_setup_incomplete': ErrorInfo('Fix the setup checks in blocking_requirements on the source database, then check the source again.', 'ask_human', 'none', None),
+    'source_setup_taken': ErrorInfo('Start a new setup to add another source.', 'fix_and_retry', 'none', None),
     'source_table_not_found': ErrorInfo('Pick a table the source database has.', 'fix_and_retry', 'none', None),
     'source_teardown_failed': ErrorInfo("Check the source's pipelines and its database, then delete the source again.", 'ask_human', 'partial', None),
     'source_type_not_offered': ErrorInfo('Pick a source type this deployment offers.', 'fix_and_retry', 'none', None),
     'source_uninstalled': ErrorInfo("Reinstall the source's app.", 'ask_human', 'none', None),
     'source_updating': ErrorInfo('Retry once the source reports connected.', 'retry', 'none', 5),
     'source_wal_level_not_logical': ErrorInfo('Have the database admin set wal_level to logical and restart PostgreSQL, then create the pipe again.', 'ask_human', 'none', None),
+    'spend_alert_not_available': ErrorInfo('Choose a paid plan first; a spend alert needs a plan that bills usage.', 'do_first', 'none', None),
     'staff_action_unknown': ErrorInfo('Pick one of the actions this install lists.', 'fix_and_retry', 'none', None),
     'staff_read_not_served': ErrorInfo('Ask an engineer to check which service serves this section on this install.', 'ask_human', 'none', None),
     'staff_read_unavailable': ErrorInfo('Try again in a minute; reading changed nothing.', 'retry', 'none', 3),
@@ -504,16 +552,21 @@ REGISTRY: dict[str, ErrorInfo] = {
     'stream_not_found': ErrorInfo('Pick a stream the source has.', 'fix_and_retry', 'none', None),
     'subscription_changed': ErrorInfo('Retry; the subscription changed while this ran.', 'retry', 'none', 3),
     'support_delivery_failed': ErrorInfo('Retry; the message was not sent.', 'retry', 'none', 2),
-    'surface_disabled': ErrorInfo('Contact support, or whoever runs your Databay server, to turn project scoping on for this surface.', 'ask_human', 'none', None),
+    'surface_disabled': ErrorInfo('Contact support, or whoever runs your server, to turn project scoping on for this surface.', 'ask_human', 'none', None),
     'table_check_unavailable': ErrorInfo('The query was not run; retry in a moment.', 'retry', 'none', 3),
     'table_checks_failed': ErrorInfo('Run the SQL shown for each table named, or remove it from this set, then try again.', 'ask_human', 'none', None),
     'table_not_found': ErrorInfo('Pick a table the warehouse has.', 'fix_and_retry', 'none', None),
+    'template_draft_conflict': ErrorInfo('Reload the draft, reapply your change, then save again.', 'fix_and_retry', 'none', None),
     'token_invalid': ErrorInfo('Sign in again, or send a valid API key.', 'do_first', 'none', None),
     'token_refresh_failed': ErrorInfo('Sign in again.', 'do_first', 'none', None),
     'token_rejected': ErrorInfo('Check that the token has not expired and has the needed scopes.', 'fix_and_retry', 'none', None),
     'token_stale': ErrorInfo('Sign in again to get a token with your current roles.', 'do_first', 'none', None),
     'too_many_currencies': ErrorInfo('Filter the card to fewer currencies.', 'fix_and_retry', 'none', None),
     'too_many_properties': ErrorInfo('Sync fewer properties in this connection.', 'fix_and_retry', 'none', None),
+    'trial_already_used': ErrorInfo('Add a payment method and choose a plan; each organization and email gets one trial.', 'ask_human', 'none', None),
+    'trial_not_available': ErrorInfo('Reload the plans page; a trial starts only from the free or paused plan with a verified email.', 'ask_human', 'none', None),
+    'turn_in_progress': ErrorInfo('Wait for the running turn to finish, then send the message again.', 'do_first', 'none', None),
+    'turn_not_retryable': ErrorInfo('Send the message again as a new message.', 'fix_and_retry', 'none', None),
     'unknown_dataset': ErrorInfo('Pick a dataset from the dataset list.', 'fix_and_retry', 'none', None),
     'unknown_feature': ErrorInfo('Use a feature name from the feature list.', 'fix_and_retry', 'none', None),
     'unknown_meter': ErrorInfo('Use a meter name the plan has.', 'fix_and_retry', 'none', None),
@@ -525,20 +578,23 @@ REGISTRY: dict[str, ErrorInfo] = {
     'unknown_warehouse_schema': ErrorInfo('Name one of your warehouses in the schema path.', 'fix_and_retry', 'none', None),
     'unsupported_currency': ErrorInfo('Pick another reporting currency.', 'fix_and_retry', 'none', None),
     'unsupported_sink': ErrorInfo('Contact support; this source needs a single-node warehouse, which this deployment does not have.', 'ask_human', 'none', None),
-    'unsupported_sink_type': ErrorInfo('Register a ClickHouse warehouse.', 'fix_and_retry', 'none', None),
     'user_in_other_org': ErrorInfo('Invite another email address; a person can belong to one organization only.', 'fix_and_retry', 'none', None),
     'username_missing': ErrorInfo('Ask an admin to set a username on your account, then sign in again.', 'ask_human', 'none', None),
-    'verification_email_unavailable': ErrorInfo('Try again in a minute.', 'retry', 'none', 3),
+    'variable_mapping_invalid': ErrorInfo('Map this variable to a field of a matching type.', 'fix_and_retry', 'none', None),
+    'variable_parent_unjoinable': ErrorInfo('Pick a parent from the same data as the filter, or remove the parent.', 'fix_and_retry', 'none', None),
+    'variable_source_missing': ErrorInfo("Pick another source for the variable's list, or type the value.", 'fix_and_retry', 'none', None),
     'version_in_use': ErrorInfo('Move the subscriptions off this version first.', 'do_first', 'none', None),
     'version_published': ErrorInfo('Create a draft from this version and change that instead.', 'do_first', 'none', None),
     'version_retired': ErrorInfo("Use the plan's current version.", 'fix_and_retry', 'none', None),
+    'warehouse_access_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
+    'warehouse_admin_refused': ErrorInfo("Ask your administrator to check the analytics server's admin account.", 'ask_human', 'none', None),
     'warehouse_credential_rejected': ErrorInfo('Ask your org admin to re-run the warehouse access reconcile.', 'ask_human', 'none', None),
-    'warehouse_name_unsafe': ErrorInfo("Ask your Databay administrator to check this warehouse's database name.", 'ask_human', 'none', None),
+    'warehouse_name_unsafe': ErrorInfo("Ask your administrator to check this warehouse's database name.", 'ask_human', 'none', None),
     'warehouse_not_in_project': ErrorInfo('Pick a warehouse available in this project.', 'fix_and_retry', 'none', None),
-    'warehouse_not_queryable': ErrorInfo("Pick a warehouse Databay manages on your organization's analytics server; only those can be queried.", 'fix_and_retry', 'none', None),
+    'warehouse_not_queryable': ErrorInfo("Pick a managed warehouse on your organization's analytics server; only those can be queried.", 'fix_and_retry', 'none', None),
     'warehouse_not_visible': ErrorInfo("Pick a warehouse from this project's list.", 'fix_and_retry', 'none', None),
     'warehouse_required': ErrorInfo("Name one of the project's warehouses.", 'fix_and_retry', 'none', None),
-    'warehouse_setup_invalid': ErrorInfo('Ask your Databay administrator to fix the warehouse settings; retrying will not help.', 'ask_human', 'none', None),
+    'warehouse_setup_invalid': ErrorInfo('Ask your administrator to fix the warehouse settings; retrying will not help.', 'ask_human', 'none', None),
     'warehouse_unavailable': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
     'warehouses_not_ready': ErrorInfo('Retry after the Retry-After interval.', 'retry', 'none', 3),
     'webhook_body_invalid': ErrorInfo('Send the webhook with every required field.', 'fix_and_retry', 'none', None),
@@ -601,6 +657,18 @@ class ActiveOrgNotStoredError(DatabayApiError):
 
 class ActorRequiredError(DatabayApiError):
     code = 'actor_required'
+
+
+class AgentConsentRequiredError(DatabayApiError):
+    code = 'agent_consent_required'
+
+
+class AgentRateLimitedError(DatabayApiError):
+    code = 'agent_rate_limited'
+
+
+class AgentUnavailableError(DatabayApiError):
+    code = 'agent_unavailable'
 
 
 class AiBusyTodayError(DatabayApiError):
@@ -687,6 +755,30 @@ class ApiKeyRevokedError(DatabayApiError):
     code = 'api_key_revoked'
 
 
+class AppSyncNeedsDestinationError(DatabayApiError):
+    code = 'app_sync_needs_destination'
+
+
+class AppSyncOtherProjectError(DatabayApiError):
+    code = 'app_sync_other_project'
+
+
+class AppSyncStoppedByPlanError(DatabayApiError):
+    code = 'app_sync_stopped_by_plan'
+
+
+class AppSyncUnresolvedError(DatabayApiError):
+    code = 'app_sync_unresolved'
+
+
+class ApprovalInterruptedError(DatabayApiError):
+    code = 'approval_interrupted'
+
+
+class ApprovalStaleError(DatabayApiError):
+    code = 'approval_stale'
+
+
 class AttachUnsupportedSourceError(DatabayApiError):
     code = 'attach_unsupported_source'
 
@@ -731,6 +823,22 @@ class BeingRemovedError(DatabayApiError):
     code = 'being_removed'
 
 
+class BillingCloseBusyError(DatabayApiError):
+    code = 'billing_close_busy'
+
+
+class BillingNotOfferedError(DatabayApiError):
+    code = 'billing_not_offered'
+
+
+class BillingRefusedError(DatabayApiError):
+    code = 'billing_refused'
+
+
+class BillingUnavailableError(DatabayApiError):
+    code = 'billing_unavailable'
+
+
 class BindingNotFoundError(DatabayApiError):
     code = 'binding_not_found'
 
@@ -741,6 +849,10 @@ class BindingPendingError(DatabayApiError):
 
 class BindingRemovingError(DatabayApiError):
     code = 'binding_removing'
+
+
+class BlockNotOpenError(DatabayApiError):
+    code = 'block_not_open'
 
 
 class BoardNotFoundError(DatabayApiError):
@@ -775,16 +887,28 @@ class CatalogueUnavailableError(DatabayApiError):
     code = 'catalogue_unavailable'
 
 
+class CellCardLimitError(DatabayApiError):
+    code = 'cell_card_limit'
+
+
+class CellMemoryExceededError(DatabayApiError):
+    code = 'cell_memory_exceeded'
+
+
+class CellOutputTooLargeError(DatabayApiError):
+    code = 'cell_output_too_large'
+
+
+class CellTimeoutError(DatabayApiError):
+    code = 'cell_timeout'
+
+
 class ChangeEventNotFoundError(DatabayApiError):
     code = 'change_event_not_found'
 
 
-class ClickhouseAdminRefusedError(DatabayApiError):
-    code = 'clickhouse_admin_refused'
-
-
-class ClickhouseUnavailableError(DatabayApiError):
-    code = 'clickhouse_unavailable'
+class CheckoutNotNeededError(DatabayApiError):
+    code = 'checkout_not_needed'
 
 
 class ClientConfigUnavailableError(DatabayApiError):
@@ -847,8 +971,32 @@ class ConflictingTableRulesError(DatabayApiError):
     code = 'conflicting_table_rules'
 
 
+class ConnectLinkExpiredError(DatabayApiError):
+    code = 'connect_link_expired'
+
+
+class ConnectLinkOtherMemberError(DatabayApiError):
+    code = 'connect_link_other_member'
+
+
+class ConnectLinkOtherOrgError(DatabayApiError):
+    code = 'connect_link_other_org'
+
+
+class ConnectLinkUsedError(DatabayApiError):
+    code = 'connect_link_used'
+
+
+class ConnectLinkWrongTargetError(DatabayApiError):
+    code = 'connect_link_wrong_target'
+
+
 class ConnectorMissingError(DatabayApiError):
     code = 'connector_missing'
+
+
+class ConnectorNotAllowedError(DatabayApiError):
+    code = 'connector_not_allowed'
 
 
 class ConsoleAnswerInvalidError(DatabayApiError):
@@ -955,6 +1103,14 @@ class DeleteBlockedError(DatabayApiError):
     code = 'delete_blocked'
 
 
+class DemoRequestTooSoonError(DatabayApiError):
+    code = 'demo_request_too_soon'
+
+
+class DemoRequestUnavailableError(DatabayApiError):
+    code = 'demo_request_unavailable'
+
+
 class DestSchemaRejectedError(DatabayApiError):
     code = 'dest_schema_rejected'
 
@@ -967,16 +1123,8 @@ class DestinationCheckRefusedError(DatabayApiError):
     code = 'destination_check_refused'
 
 
-class DestinationTableExistsError(DatabayApiError):
-    code = 'destination_table_exists'
-
-
 class DestinationTableIncompatibleError(DatabayApiError):
     code = 'destination_table_incompatible'
-
-
-class DestinationTableTakenError(DatabayApiError):
-    code = 'destination_table_taken'
 
 
 class DisableReasonTooLongError(DatabayApiError):
@@ -1071,10 +1219,6 @@ class ExternalPlanError(DatabayApiError):
     code = 'external_plan'
 
 
-class ExternalWarehousesUnsupportedError(DatabayApiError):
-    code = 'external_warehouses_unsupported'
-
-
 class ExtraIsPrimaryError(DatabayApiError):
     code = 'extra_is_primary'
 
@@ -1145,6 +1289,10 @@ class FileUnreadableError(DatabayApiError):
 
 class FileUploadNeedsAcknowledgementError(DatabayApiError):
     code = 'file_upload_needs_acknowledgement'
+
+
+class FilterNotAvailableError(DatabayApiError):
+    code = 'filter_not_available'
 
 
 class FilterTypeConflictError(DatabayApiError):
@@ -1279,6 +1427,10 @@ class ImportConflictError(DatabayApiError):
     code = 'import_conflict'
 
 
+class InsightsUnavailableError(DatabayApiError):
+    code = 'insights_unavailable'
+
+
 class InstanceNameTakenError(DatabayApiError):
     code = 'instance_name_taken'
 
@@ -1375,22 +1527,6 @@ class InvitationRateLimitedError(DatabayApiError):
     code = 'invitation_rate_limited'
 
 
-class InvitationSingleOrgError(DatabayApiError):
-    code = 'invitation_single_org'
-
-
-class JobNameExistsError(DatabayApiError):
-    code = 'job_name_exists'
-
-
-class JobNameTakenError(DatabayApiError):
-    code = 'job_name_taken'
-
-
-class JobNotFoundError(DatabayApiError):
-    code = 'job_not_found'
-
-
 class KeylessSelectionNeedsKeyError(DatabayApiError):
     code = 'keyless_selection_needs_key'
 
@@ -1401,6 +1537,10 @@ class LandedTablesUnreadableError(DatabayApiError):
 
 class LastAdminError(DatabayApiError):
     code = 'last_admin'
+
+
+class LayoutRevisionConflictError(DatabayApiError):
+    code = 'layout_revision_conflict'
 
 
 class LeftoverCheckUnavailableError(DatabayApiError):
@@ -1683,6 +1823,10 @@ class OauthNotConfiguredError(DatabayApiError):
     code = 'oauth_not_configured'
 
 
+class OauthOwnerOnlyError(DatabayApiError):
+    code = 'oauth_owner_only'
+
+
 class OauthScopesMissingError(DatabayApiError):
     code = 'oauth_scopes_missing'
 
@@ -1693,6 +1837,10 @@ class OauthSourceFieldNotEditableError(DatabayApiError):
 
 class OauthStateInvalidError(DatabayApiError):
     code = 'oauth_state_invalid'
+
+
+class OperationNotInChatError(DatabayApiError):
+    code = 'operation_not_in_chat'
 
 
 class OperatorPreviewStaleError(DatabayApiError):
@@ -1725,10 +1873,6 @@ class OrgCreateDailyLimitError(DatabayApiError):
 
 class OrgCreateLimitError(DatabayApiError):
     code = 'org_create_limit'
-
-
-class OrgCreateSingleOrgError(DatabayApiError):
-    code = 'org_create_single_org'
 
 
 class OrgDisabledError(DatabayApiError):
@@ -1823,8 +1967,16 @@ class PaygNotAllowedError(DatabayApiError):
     code = 'payg_not_allowed'
 
 
+class PaymentMethodRequiredError(DatabayApiError):
+    code = 'payment_method_required'
+
+
 class PermissionDeniedError(DatabayApiError):
     code = 'permission_denied'
+
+
+class PersonaUnknownError(DatabayApiError):
+    code = 'persona_unknown'
 
 
 class PersonalLoginDroppingError(DatabayApiError):
@@ -1899,12 +2051,24 @@ class PipesUnavailableError(DatabayApiError):
     code = 'pipes_unavailable'
 
 
+class PlanCancelledError(DatabayApiError):
+    code = 'plan_cancelled'
+
+
 class PlanExistsError(DatabayApiError):
     code = 'plan_exists'
 
 
 class PlanFileInvalidError(DatabayApiError):
     code = 'plan_file_invalid'
+
+
+class PlanInUseError(DatabayApiError):
+    code = 'plan_in_use'
+
+
+class PlanNotOfferedError(DatabayApiError):
+    code = 'plan_not_offered'
 
 
 class PlanSeedInvalidError(DatabayApiError):
@@ -2005,6 +2169,10 @@ class PropertyIdInvalidError(DatabayApiError):
 
 class PropertyNotReadableError(DatabayApiError):
     code = 'property_not_readable'
+
+
+class ProposalNotOpenError(DatabayApiError):
+    code = 'proposal_not_open'
 
 
 class ProviderUnavailableError(DatabayApiError):
@@ -2211,6 +2379,14 @@ class RuleWarehouseNotVisibleError(DatabayApiError):
     code = 'rule_warehouse_not_visible'
 
 
+class SandboxLostError(DatabayApiError):
+    code = 'sandbox_lost'
+
+
+class SandboxUnavailableError(DatabayApiError):
+    code = 'sandbox_unavailable'
+
+
 class SchemaChangeUnsupportedError(DatabayApiError):
     code = 'schema_change_unsupported'
 
@@ -2239,6 +2415,10 @@ class SchemaVersionNotFoundError(DatabayApiError):
     code = 'schema_version_not_found'
 
 
+class SdkVersionUnsupportedError(DatabayApiError):
+    code = 'sdk_version_unsupported'
+
+
 class SecretKeyMissingError(DatabayApiError):
     code = 'secret_key_missing'
 
@@ -2265,6 +2445,10 @@ class ServiceNotAvailableError(DatabayApiError):
 
 class ServiceRequiredError(DatabayApiError):
     code = 'service_required'
+
+
+class ServiceRetiredError(DatabayApiError):
+    code = 'service_retired'
 
 
 class ServiceUpdatingError(DatabayApiError):
@@ -2299,6 +2483,42 @@ class SharedReadersDisabledError(DatabayApiError):
     code = 'shared_readers_disabled'
 
 
+class SheetColumnsLimitReachedError(DatabayApiError):
+    code = 'sheet_columns_limit_reached'
+
+
+class SheetHeaderInvalidError(DatabayApiError):
+    code = 'sheet_header_invalid'
+
+
+class SheetNoTabsError(DatabayApiError):
+    code = 'sheet_no_tabs'
+
+
+class SheetNotAccessibleError(DatabayApiError):
+    code = 'sheet_not_accessible'
+
+
+class SheetNotPickedError(DatabayApiError):
+    code = 'sheet_not_picked'
+
+
+class SheetPickSupersededError(DatabayApiError):
+    code = 'sheet_pick_superseded'
+
+
+class SheetPipesExistError(DatabayApiError):
+    code = 'sheet_pipes_exist'
+
+
+class SheetRequestRefusedError(DatabayApiError):
+    code = 'sheet_request_refused'
+
+
+class SheetTypeUnsupportedError(DatabayApiError):
+    code = 'sheet_type_unsupported'
+
+
 class ShopDomainInvalidError(DatabayApiError):
     code = 'shop_domain_invalid'
 
@@ -2317,6 +2537,18 @@ class ShopifyHmacInvalidError(DatabayApiError):
 
 class ShopifyInstallFailedError(DatabayApiError):
     code = 'shopify_install_failed'
+
+
+class ShopifyPixelLimiterUnavailableError(DatabayApiError):
+    code = 'shopify_pixel_limiter_unavailable'
+
+
+class ShopifyPixelRateLimitedError(DatabayApiError):
+    code = 'shopify_pixel_rate_limited'
+
+
+class ShopifyPixelStoreFailedError(DatabayApiError):
+    code = 'shopify_pixel_store_failed'
 
 
 class ShopifySessionInvalidError(DatabayApiError):
@@ -2427,6 +2659,10 @@ class SourceNoStoredPassError(DatabayApiError):
     code = 'source_no_stored_pass'
 
 
+class SourceNotAnAppError(DatabayApiError):
+    code = 'source_not_an_app'
+
+
 class SourceNotConnectedError(DatabayApiError):
     code = 'source_not_connected'
 
@@ -2479,8 +2715,16 @@ class SourceReplicationSlotsExhaustedError(DatabayApiError):
     code = 'source_replication_slots_exhausted'
 
 
+class SourceRequestRateLimitedError(DatabayApiError):
+    code = 'source_request_rate_limited'
+
+
 class SourceSetupIncompleteError(DatabayApiError):
     code = 'source_setup_incomplete'
+
+
+class SourceSetupTakenError(DatabayApiError):
+    code = 'source_setup_taken'
 
 
 class SourceTableNotFoundError(DatabayApiError):
@@ -2505,6 +2749,10 @@ class SourceUpdatingError(DatabayApiError):
 
 class SourceWalLevelNotLogicalError(DatabayApiError):
     code = 'source_wal_level_not_logical'
+
+
+class SpendAlertNotAvailableError(DatabayApiError):
+    code = 'spend_alert_not_available'
 
 
 class StaffActionUnknownError(DatabayApiError):
@@ -2559,6 +2807,10 @@ class TableNotFoundError(DatabayApiError):
     code = 'table_not_found'
 
 
+class TemplateDraftConflictError(DatabayApiError):
+    code = 'template_draft_conflict'
+
+
 class TokenInvalidError(DatabayApiError):
     code = 'token_invalid'
 
@@ -2581,6 +2833,22 @@ class TooManyCurrenciesError(DatabayApiError):
 
 class TooManyPropertiesError(DatabayApiError):
     code = 'too_many_properties'
+
+
+class TrialAlreadyUsedError(DatabayApiError):
+    code = 'trial_already_used'
+
+
+class TrialNotAvailableError(DatabayApiError):
+    code = 'trial_not_available'
+
+
+class TurnInProgressError(DatabayApiError):
+    code = 'turn_in_progress'
+
+
+class TurnNotRetryableError(DatabayApiError):
+    code = 'turn_not_retryable'
 
 
 class UnknownDatasetError(DatabayApiError):
@@ -2627,10 +2895,6 @@ class UnsupportedSinkError(DatabayApiError):
     code = 'unsupported_sink'
 
 
-class UnsupportedSinkTypeError(DatabayApiError):
-    code = 'unsupported_sink_type'
-
-
 class UserInOtherOrgError(DatabayApiError):
     code = 'user_in_other_org'
 
@@ -2639,8 +2903,16 @@ class UsernameMissingError(DatabayApiError):
     code = 'username_missing'
 
 
-class VerificationEmailUnavailableError(DatabayApiError):
-    code = 'verification_email_unavailable'
+class VariableMappingInvalidError(DatabayApiError):
+    code = 'variable_mapping_invalid'
+
+
+class VariableParentUnjoinableError(DatabayApiError):
+    code = 'variable_parent_unjoinable'
+
+
+class VariableSourceMissingError(DatabayApiError):
+    code = 'variable_source_missing'
 
 
 class VersionInUseError(DatabayApiError):
@@ -2653,6 +2925,14 @@ class VersionPublishedError(DatabayApiError):
 
 class VersionRetiredError(DatabayApiError):
     code = 'version_retired'
+
+
+class WarehouseAccessUnavailableError(DatabayApiError):
+    code = 'warehouse_access_unavailable'
+
+
+class WarehouseAdminRefusedError(DatabayApiError):
+    code = 'warehouse_admin_refused'
 
 
 class WarehouseCredentialRejectedError(DatabayApiError):
@@ -2733,6 +3013,9 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'activation_unavailable': ActivationUnavailableError,
     'active_org_not_stored': ActiveOrgNotStoredError,
     'actor_required': ActorRequiredError,
+    'agent_consent_required': AgentConsentRequiredError,
+    'agent_rate_limited': AgentRateLimitedError,
+    'agent_unavailable': AgentUnavailableError,
     'ai_busy_today': AiBusyTodayError,
     'ai_daily_limit': AiDailyLimitError,
     'ai_plan_unknown': AiPlanUnknownError,
@@ -2754,6 +3037,12 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'api_key_project_refused': ApiKeyProjectRefusedError,
     'api_key_replay_unavailable': ApiKeyReplayUnavailableError,
     'api_key_revoked': ApiKeyRevokedError,
+    'app_sync_needs_destination': AppSyncNeedsDestinationError,
+    'app_sync_other_project': AppSyncOtherProjectError,
+    'app_sync_stopped_by_plan': AppSyncStoppedByPlanError,
+    'app_sync_unresolved': AppSyncUnresolvedError,
+    'approval_interrupted': ApprovalInterruptedError,
+    'approval_stale': ApprovalStaleError,
     'attach_unsupported_source': AttachUnsupportedSourceError,
     'auth_unavailable': AuthUnavailableError,
     'backfill_already_running': BackfillAlreadyRunningError,
@@ -2765,9 +3054,14 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'baseline_table_missing': BaselineTableMissingError,
     'baseline_unavailable': BaselineUnavailableError,
     'being_removed': BeingRemovedError,
+    'billing_close_busy': BillingCloseBusyError,
+    'billing_not_offered': BillingNotOfferedError,
+    'billing_refused': BillingRefusedError,
+    'billing_unavailable': BillingUnavailableError,
     'binding_not_found': BindingNotFoundError,
     'binding_pending': BindingPendingError,
     'binding_removing': BindingRemovingError,
+    'block_not_open': BlockNotOpenError,
     'board_not_found': BoardNotFoundError,
     'budget_below_usage': BudgetBelowUsageError,
     'built_table_restricted_upstream': BuiltTableRestrictedUpstreamError,
@@ -2776,9 +3070,12 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'card_not_found': CardNotFoundError,
     'card_revision_conflict': CardRevisionConflictError,
     'catalogue_unavailable': CatalogueUnavailableError,
+    'cell_card_limit': CellCardLimitError,
+    'cell_memory_exceeded': CellMemoryExceededError,
+    'cell_output_too_large': CellOutputTooLargeError,
+    'cell_timeout': CellTimeoutError,
     'change_event_not_found': ChangeEventNotFoundError,
-    'clickhouse_admin_refused': ClickhouseAdminRefusedError,
-    'clickhouse_unavailable': ClickhouseUnavailableError,
+    'checkout_not_needed': CheckoutNotNeededError,
     'client_config_unavailable': ClientConfigUnavailableError,
     'column_decision_stale': ColumnDecisionStaleError,
     'column_decision_unavailable': ColumnDecisionUnavailableError,
@@ -2794,7 +3091,13 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'configstore_timeout': ConfigstoreTimeoutError,
     'configstore_unavailable': ConfigstoreUnavailableError,
     'conflicting_table_rules': ConflictingTableRulesError,
+    'connect_link_expired': ConnectLinkExpiredError,
+    'connect_link_other_member': ConnectLinkOtherMemberError,
+    'connect_link_other_org': ConnectLinkOtherOrgError,
+    'connect_link_used': ConnectLinkUsedError,
+    'connect_link_wrong_target': ConnectLinkWrongTargetError,
     'connector_missing': ConnectorMissingError,
+    'connector_not_allowed': ConnectorNotAllowedError,
     'console_answer_invalid': ConsoleAnswerInvalidError,
     'console_not_scoped': ConsoleNotScopedError,
     'console_unavailable': ConsoleUnavailableError,
@@ -2821,12 +3124,12 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'dataset_unavailable': DatasetUnavailableError,
     'dataset_version_retired': DatasetVersionRetiredError,
     'delete_blocked': DeleteBlockedError,
+    'demo_request_too_soon': DemoRequestTooSoonError,
+    'demo_request_unavailable': DemoRequestUnavailableError,
     'dest_schema_rejected': DestSchemaRejectedError,
     'dest_unreachable': DestUnreachableError,
     'destination_check_refused': DestinationCheckRefusedError,
-    'destination_table_exists': DestinationTableExistsError,
     'destination_table_incompatible': DestinationTableIncompatibleError,
-    'destination_table_taken': DestinationTableTakenError,
     'disable_reason_too_long': DisableReasonTooLongError,
     'docs_article_moved': DocsArticleMovedError,
     'docs_article_not_found': DocsArticleNotFoundError,
@@ -2850,7 +3153,6 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'entitlements_unavailable': EntitlementsUnavailableError,
     'exists': ExistsError,
     'external_plan': ExternalPlanError,
-    'external_warehouses_unsupported': ExternalWarehousesUnsupportedError,
     'extra_is_primary': ExtraIsPrimaryError,
     'feature_not_in_plan': FeatureNotInPlanError,
     'feature_not_rollout': FeatureNotRolloutError,
@@ -2869,6 +3171,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'file_uncompressed_too_large': FileUncompressedTooLargeError,
     'file_unreadable': FileUnreadableError,
     'file_upload_needs_acknowledgement': FileUploadNeedsAcknowledgementError,
+    'filter_not_available': FilterNotAvailableError,
     'filter_type_conflict': FilterTypeConflictError,
     'folder_cycle': FolderCycleError,
     'folder_name_taken': FolderNameTakenError,
@@ -2902,6 +3205,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'idempotency_key_reused': IdempotencyKeyReusedError,
     'immutable_source_field': ImmutableSourceFieldError,
     'import_conflict': ImportConflictError,
+    'insights_unavailable': InsightsUnavailableError,
     'instance_name_taken': InstanceNameTakenError,
     'internal_sink_not_found': InternalSinkNotFoundError,
     'invalid_account_id': InvalidAccountIdError,
@@ -2926,13 +3230,10 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'invitation_not_found': InvitationNotFoundError,
     'invitation_not_valid': InvitationNotValidError,
     'invitation_rate_limited': InvitationRateLimitedError,
-    'invitation_single_org': InvitationSingleOrgError,
-    'job_name_exists': JobNameExistsError,
-    'job_name_taken': JobNameTakenError,
-    'job_not_found': JobNotFoundError,
     'keyless_selection_needs_key': KeylessSelectionNeedsKeyError,
     'landed_tables_unreadable': LandedTablesUnreadableError,
     'last_admin': LastAdminError,
+    'layout_revision_conflict': LayoutRevisionConflictError,
     'leftover_check_unavailable': LeftoverCheckUnavailableError,
     'leftover_not_found': LeftoverNotFoundError,
     'leftover_source_gone': LeftoverSourceGoneError,
@@ -3003,9 +3304,11 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'oauth_callback_invalid': OauthCallbackInvalidError,
     'oauth_exchange_failed': OauthExchangeFailedError,
     'oauth_not_configured': OauthNotConfiguredError,
+    'oauth_owner_only': OauthOwnerOnlyError,
     'oauth_scopes_missing': OauthScopesMissingError,
     'oauth_source_field_not_editable': OauthSourceFieldNotEditableError,
     'oauth_state_invalid': OauthStateInvalidError,
+    'operation_not_in_chat': OperationNotInChatError,
     'operator_preview_stale': OperatorPreviewStaleError,
     'operator_request_not_received': OperatorRequestNotReceivedError,
     'operator_work_failed': OperatorWorkFailedError,
@@ -3014,7 +3317,6 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'org_claim_invalid': OrgClaimInvalidError,
     'org_create_daily_limit': OrgCreateDailyLimitError,
     'org_create_limit': OrgCreateLimitError,
-    'org_create_single_org': OrgCreateSingleOrgError,
     'org_disabled': OrgDisabledError,
     'org_domain_claimed': OrgDomainClaimedError,
     'org_key_conflict': OrgKeyConflictError,
@@ -3038,7 +3340,9 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'password_mail_unavailable': PasswordMailUnavailableError,
     'password_policy_refused': PasswordPolicyRefusedError,
     'payg_not_allowed': PaygNotAllowedError,
+    'payment_method_required': PaymentMethodRequiredError,
     'permission_denied': PermissionDeniedError,
+    'persona_unknown': PersonaUnknownError,
     'personal_login_dropping': PersonalLoginDroppingError,
     'personal_login_exists': PersonalLoginExistsError,
     'personal_logins_disabled': PersonalLoginsDisabledError,
@@ -3057,8 +3361,11 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'pipeline_editor_required': PipelineEditorRequiredError,
     'pipes_present': PipesPresentError,
     'pipes_unavailable': PipesUnavailableError,
+    'plan_cancelled': PlanCancelledError,
     'plan_exists': PlanExistsError,
     'plan_file_invalid': PlanFileInvalidError,
+    'plan_in_use': PlanInUseError,
+    'plan_not_offered': PlanNotOfferedError,
     'plan_seed_invalid': PlanSeedInvalidError,
     'plan_source_limit': PlanSourceLimitError,
     'platform_credentials_missing': PlatformCredentialsMissingError,
@@ -3084,6 +3391,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'project_revision_conflict': ProjectRevisionConflictError,
     'property_id_invalid': PropertyIdInvalidError,
     'property_not_readable': PropertyNotReadableError,
+    'proposal_not_open': ProposalNotOpenError,
     'provider_unavailable': ProviderUnavailableError,
     'publication_mode_locked': PublicationModeLockedError,
     'publication_mode_not_applicable': PublicationModeNotApplicableError,
@@ -3135,6 +3443,8 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'rule_table_unknown': RuleTableUnknownError,
     'rule_warehouse_not_managed': RuleWarehouseNotManagedError,
     'rule_warehouse_not_visible': RuleWarehouseNotVisibleError,
+    'sandbox_lost': SandboxLostError,
+    'sandbox_unavailable': SandboxUnavailableError,
     'schema_change_unsupported': SchemaChangeUnsupportedError,
     'schema_query_failed': SchemaQueryFailedError,
     'schema_state_stuck_finishing': SchemaStateStuckFinishingError,
@@ -3142,6 +3452,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'schema_state_unknown_combination': SchemaStateUnknownCombinationError,
     'schema_version_contention': SchemaVersionContentionError,
     'schema_version_not_found': SchemaVersionNotFoundError,
+    'sdk_version_unsupported': SdkVersionUnsupportedError,
     'secret_key_missing': SecretKeyMissingError,
     'semantic_unavailable': SemanticUnavailableError,
     'service_account_key_invalid': ServiceAccountKeyInvalidError,
@@ -3149,6 +3460,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'service_credential_exists': ServiceCredentialExistsError,
     'service_not_available': ServiceNotAvailableError,
     'service_required': ServiceRequiredError,
+    'service_retired': ServiceRetiredError,
     'service_updating': ServiceUpdatingError,
     'session_revoke_failed': SessionRevokeFailedError,
     'setup_script_not_found': SetupScriptNotFoundError,
@@ -3157,11 +3469,23 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'share_in_use': ShareInUseError,
     'share_not_found': ShareNotFoundError,
     'shared_readers_disabled': SharedReadersDisabledError,
+    'sheet_columns_limit_reached': SheetColumnsLimitReachedError,
+    'sheet_header_invalid': SheetHeaderInvalidError,
+    'sheet_no_tabs': SheetNoTabsError,
+    'sheet_not_accessible': SheetNotAccessibleError,
+    'sheet_not_picked': SheetNotPickedError,
+    'sheet_pick_superseded': SheetPickSupersededError,
+    'sheet_pipes_exist': SheetPipesExistError,
+    'sheet_request_refused': SheetRequestRefusedError,
+    'sheet_type_unsupported': SheetTypeUnsupportedError,
     'shop_domain_invalid': ShopDomainInvalidError,
     'shop_not_found': ShopNotFoundError,
     'shopify_app_not_installed': ShopifyAppNotInstalledError,
     'shopify_hmac_invalid': ShopifyHmacInvalidError,
     'shopify_install_failed': ShopifyInstallFailedError,
+    'shopify_pixel_limiter_unavailable': ShopifyPixelLimiterUnavailableError,
+    'shopify_pixel_rate_limited': ShopifyPixelRateLimitedError,
+    'shopify_pixel_store_failed': ShopifyPixelStoreFailedError,
     'shopify_session_invalid': ShopifySessionInvalidError,
     'shopify_shop_info_unavailable': ShopifyShopInfoUnavailableError,
     'shopify_sign_in_failed': ShopifySignInFailedError,
@@ -3189,6 +3513,7 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'source_needs_attention': SourceNeedsAttentionError,
     'source_needs_reauth': SourceNeedsReauthError,
     'source_no_stored_pass': SourceNoStoredPassError,
+    'source_not_an_app': SourceNotAnAppError,
     'source_not_connected': SourceNotConnectedError,
     'source_not_renewable': SourceNotRenewableError,
     'source_not_visible': SourceNotVisibleError,
@@ -3202,13 +3527,16 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'source_refresh_used_today': SourceRefreshUsedTodayError,
     'source_replica_identity_missing': SourceReplicaIdentityMissingError,
     'source_replication_slots_exhausted': SourceReplicationSlotsExhaustedError,
+    'source_request_rate_limited': SourceRequestRateLimitedError,
     'source_setup_incomplete': SourceSetupIncompleteError,
+    'source_setup_taken': SourceSetupTakenError,
     'source_table_not_found': SourceTableNotFoundError,
     'source_teardown_failed': SourceTeardownFailedError,
     'source_type_not_offered': SourceTypeNotOfferedError,
     'source_uninstalled': SourceUninstalledError,
     'source_updating': SourceUpdatingError,
     'source_wal_level_not_logical': SourceWalLevelNotLogicalError,
+    'spend_alert_not_available': SpendAlertNotAvailableError,
     'staff_action_unknown': StaffActionUnknownError,
     'staff_read_not_served': StaffReadNotServedError,
     'staff_read_unavailable': StaffReadUnavailableError,
@@ -3222,12 +3550,17 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'table_check_unavailable': TableCheckUnavailableError,
     'table_checks_failed': TableChecksFailedError,
     'table_not_found': TableNotFoundError,
+    'template_draft_conflict': TemplateDraftConflictError,
     'token_invalid': TokenInvalidError,
     'token_refresh_failed': TokenRefreshFailedError,
     'token_rejected': TokenRejectedError,
     'token_stale': TokenStaleError,
     'too_many_currencies': TooManyCurrenciesError,
     'too_many_properties': TooManyPropertiesError,
+    'trial_already_used': TrialAlreadyUsedError,
+    'trial_not_available': TrialNotAvailableError,
+    'turn_in_progress': TurnInProgressError,
+    'turn_not_retryable': TurnNotRetryableError,
     'unknown_dataset': UnknownDatasetError,
     'unknown_feature': UnknownFeatureError,
     'unknown_meter': UnknownMeterError,
@@ -3239,13 +3572,16 @@ EXCEPTIONS: dict[str, type[DatabayApiError]] = {
     'unknown_warehouse_schema': UnknownWarehouseSchemaError,
     'unsupported_currency': UnsupportedCurrencyError,
     'unsupported_sink': UnsupportedSinkError,
-    'unsupported_sink_type': UnsupportedSinkTypeError,
     'user_in_other_org': UserInOtherOrgError,
     'username_missing': UsernameMissingError,
-    'verification_email_unavailable': VerificationEmailUnavailableError,
+    'variable_mapping_invalid': VariableMappingInvalidError,
+    'variable_parent_unjoinable': VariableParentUnjoinableError,
+    'variable_source_missing': VariableSourceMissingError,
     'version_in_use': VersionInUseError,
     'version_published': VersionPublishedError,
     'version_retired': VersionRetiredError,
+    'warehouse_access_unavailable': WarehouseAccessUnavailableError,
+    'warehouse_admin_refused': WarehouseAdminRefusedError,
     'warehouse_credential_rejected': WarehouseCredentialRejectedError,
     'warehouse_name_unsafe': WarehouseNameUnsafeError,
     'warehouse_not_in_project': WarehouseNotInProjectError,
