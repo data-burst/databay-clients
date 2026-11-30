@@ -3038,6 +3038,412 @@ Usage: `databurst dq-rule list [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+## elt-model
+
+### databurst elt-model advice
+
+Get Advice
+
+```
+Examples:
+  databurst elt-model advice <model_id>
+```
+
+Usage: `databurst elt-model advice MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model create
+
+Answer a repeated ``Idempotency-Key`` with 201 and its model as it is now; see docs/elt/models.md.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model create --data-hub-uuid <uuid> --name orders_daily --sql 'select 1 as id'
+```
+
+Usage: `databurst elt-model create [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--data-hub-uuid STRING` | yes | Data Hub Uuid |
+| `--folder STRING` |  | Folder |
+| `--name STRING` | yes | Name |
+| `--refresh STRING` |  | One of: manual, every_15m, every_1h, every_1d, after_sources. |
+| `--sql STRING` | yes | Sql |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model delete
+
+Delete Model
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databurst elt-model delete <model_id> --confirm --yes
+```
+
+Usage: `databurst elt-model delete MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--confirm` / `--no-confirm` | yes | Deleting drops the model's table or view: pass true. |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model get
+
+Get Model
+
+```
+Examples:
+  databurst elt-model get <model_id>
+```
+
+Usage: `databurst elt-model get MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model lineage
+
+Lineage
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model lineage
+```
+
+Usage: `databurst elt-model lineage [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model list
+
+List Models
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model list
+```
+
+Usage: `databurst elt-model list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model move
+
+Move Model
+
+```
+Examples:
+  databurst elt-model move <model_id> --folder marts/sales
+```
+
+Usage: `databurst elt-model move MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--folder STRING` | yes | Folder |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model preview
+
+Run the model's SELECT, at most 100 rows, as you: your grants and row filters apply.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model preview --data-hub-uuid <uuid> --name orders_daily --sql 'select 1 as id'
+```
+
+Usage: `databurst elt-model preview [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--data-hub-uuid STRING` | yes | Data Hub Uuid |
+| `--folder STRING` |  | Folder |
+| `--name STRING` | yes | Name |
+| `--sql STRING` | yes | Sql |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model rename
+
+Rename Model
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databurst elt-model rename <model_id> --name orders_by_day --yes
+```
+
+Usage: `databurst elt-model rename MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--name STRING` | yes | Name |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model run
+
+Build the model's data hub now; join the build already running or queued.
+
+```
+Examples:
+  databurst elt-model run <model_id>
+```
+
+Usage: `databurst elt-model run MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model save
+
+Save Model
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databurst elt-model save <model_id> --base-version 3 --sql 'select 1 as id' --refresh manual
+```
+
+Usage: `databurst elt-model save MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--base-version INTEGER` | yes | Base Version |
+| `--refresh STRING` | yes | One of: manual, every_15m, every_1h, every_1d, after_sources. |
+| `--sql STRING` | yes | Sql |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model storage-preview
+
+Return the SQL with its config line set to ``storage``, and the diff; save it with ``PUT /models/{id}``.
+
+```
+Examples:
+  databurst elt-model storage-preview <model_id> --storage table
+  databurst elt-model storage-preview <model_id> --storage incremental --unique-key order_id
+```
+
+Usage: `databurst elt-model storage-preview MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--storage STRING` | yes | One of: view, table, incremental, ephemeral. |
+| `--unique-key LIST` (repeat) |  | Unique Key |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## elt-model-build
+
+### databurst elt-model-build list
+
+List Builds
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model-build list
+```
+
+Usage: `databurst elt-model-build list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## elt-model-run
+
+### databurst elt-model-run list
+
+List Runs
+
+```
+Examples:
+  databurst elt-model-run list <model_id> --limit 20
+```
+
+Usage: `databurst elt-model-run list MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--limit INTEGER` |  | Limit |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## elt-model-source
+
+### databurst elt-model-source list
+
+List what the project's models can read with ``source()``, data hub by data hub, or why a data hub can't.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databurst elt-model-source list
+```
+
+Usage: `databurst elt-model-source list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## elt-model-version
+
+### databurst elt-model-version get
+
+Get Version
+
+```
+Examples:
+  databurst elt-model-version get <model_id> 2
+```
+
+Usage: `databurst elt-model-version get MODEL_ID VERSION [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `VERSION` | yes | Version |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model-version list
+
+List Versions
+
+```
+Examples:
+  databurst elt-model-version list <model_id>
+```
+
+Usage: `databurst elt-model-version list MODEL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databurst elt-model-version restore
+
+Restore Version
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databurst elt-model-version restore <model_id> 2 --base-version 3 --yes
+```
+
+Usage: `databurst elt-model-version restore MODEL_ID VERSION [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `MODEL_ID` | yes | Model Id |
+| `VERSION` | yes | Version |
+| `--base-version INTEGER` | yes | Base Version |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ## feature
 
 ### databurst feature list

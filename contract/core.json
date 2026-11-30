@@ -982,6 +982,61 @@
     "title": "AddMemberRequest",
     "type": "object"
    },
+   "Advice": {
+    "additionalProperties": false,
+    "description": "A suggested storage and refresh, never applied on its own.",
+    "properties": {
+     "build_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Build Ms"
+     },
+     "estimated": {
+      "title": "Estimated",
+      "type": "boolean"
+     },
+     "incremental_offered": {
+      "title": "Incremental Offered",
+      "type": "boolean"
+     },
+     "reason": {
+      "$ref": "#/components/schemas/AdviceReason"
+     },
+     "refresh": {
+      "$ref": "#/components/schemas/Refresh"
+     },
+     "storage": {
+      "$ref": "#/components/schemas/Storage"
+     }
+    },
+    "required": [
+     "storage",
+     "refresh",
+     "reason",
+     "build_ms",
+     "estimated",
+     "incremental_offered"
+    ],
+    "title": "Advice",
+    "type": "object"
+   },
+   "AdviceReason": {
+    "description": "Why the advice suggests what it does.",
+    "enum": [
+     "fast_enough_for_view",
+     "slow_synced_sources",
+     "slow_cdc_sources",
+     "size_unknown"
+    ],
+    "title": "AdviceReason",
+    "type": "string"
+   },
    "AiUsageResponse": {
     "description": "The caller's organization's AI questions today (``GET /api/nlq/usage``).",
     "properties": {
@@ -6858,6 +6913,44 @@
     "title": "ConnectedSourceUpdate",
     "type": "object"
    },
+   "CreateModelRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "data_hub_uuid": {
+      "minLength": 1,
+      "title": "Data Hub Uuid",
+      "type": "string"
+     },
+     "folder": {
+      "default": "",
+      "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9_-]{0,62}(/[A-Za-z0-9][A-Za-z0-9_-]{0,62}){0,4}$",
+      "title": "Folder",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[a-z_][a-z0-9_]{0,62}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "refresh": {
+      "$ref": "#/components/schemas/Refresh",
+      "default": "manual"
+     },
+     "sql": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data_hub_uuid",
+     "name",
+     "sql"
+    ],
+    "title": "CreateModelRequest",
+    "type": "object"
+   },
    "CredentialOrigin": {
     "description": "Whose Google app a Google Ads source signs in and syncs with (see docs/connectors/google-ads.md).",
     "enum": [
@@ -8576,6 +8669,80 @@
     "title": "DraftSettings",
     "type": "object"
    },
+   "EltModelVersionOut": {
+    "additionalProperties": false,
+    "properties": {
+     "author_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Author Name"
+     },
+     "author_subject": {
+      "title": "Author Subject",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "git_commit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Git Commit"
+     },
+     "refresh": {
+      "$ref": "#/components/schemas/Refresh"
+     },
+     "restored_from": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Restored From"
+     },
+     "sql": {
+      "title": "Sql",
+      "type": "string"
+     },
+     "storage": {
+      "$ref": "#/components/schemas/Storage"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "version",
+     "sql",
+     "refresh",
+     "storage",
+     "author_subject",
+     "author_name",
+     "created_at",
+     "restored_from",
+     "git_commit"
+    ],
+    "title": "EltModelVersionOut",
+    "type": "object"
+   },
    "Explain": {
     "properties": {
      "definition": {
@@ -9383,6 +9550,48 @@
     "title": "GitModelError",
     "type": "object"
    },
+   "GitOrigin": {
+    "additionalProperties": false,
+    "description": "Where a git model comes from: the commit its connection applied, and its file there.",
+    "properties": {
+     "commit": {
+      "title": "Commit",
+      "type": "string"
+     },
+     "edit_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Edit Url"
+     },
+     "line": {
+      "title": "Line",
+      "type": "integer"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "short_commit": {
+      "title": "Short Commit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "commit",
+     "short_commit",
+     "path",
+     "line",
+     "edit_url"
+    ],
+    "title": "GitOrigin",
+    "type": "object"
+   },
    "GitSyncError": {
     "additionalProperties": false,
     "description": "Why the last sync did not apply its commit; the last applied commit keeps building.",
@@ -10181,6 +10390,25 @@
      "name"
     ],
     "title": "LineageRelation",
+    "type": "object"
+   },
+   "LineageSource": {
+    "additionalProperties": false,
+    "properties": {
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "table": {
+      "title": "Table",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "table"
+    ],
+    "title": "LineageSource",
     "type": "object"
    },
    "LinkedInPagesConnectedConfig": {
@@ -12863,6 +13091,100 @@
     "title": "Mode",
     "type": "string"
    },
+   "ModelBuild": {
+    "additionalProperties": false,
+    "description": "A model's build state, for its node on the canvas.",
+    "properties": {
+     "last_finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Finished At"
+     },
+     "last_run_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Run Id"
+     },
+     "last_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Status"
+     },
+     "last_success_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Success At"
+     },
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "pending": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pending"
+     }
+    },
+    "required": [
+     "model_id",
+     "last_run_id",
+     "last_status",
+     "last_finished_at",
+     "last_success_at",
+     "pending"
+    ],
+    "title": "ModelBuild",
+    "type": "object"
+   },
+   "ModelBuilds": {
+    "additionalProperties": false,
+    "properties": {
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelBuild"
+      },
+      "title": "Models",
+      "type": "array"
+     }
+    },
+    "required": [
+     "models"
+    ],
+    "title": "ModelBuilds",
+    "type": "object"
+   },
    "ModelChange": {
     "description": "What publishing the draft does to a metric or table.",
     "enum": [
@@ -12931,6 +13253,73 @@
     "title": "ModelChangesOut",
     "type": "object"
    },
+   "ModelDeleted": {
+    "additionalProperties": false,
+    "properties": {
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "model_id",
+     "run_id"
+    ],
+    "title": "ModelDeleted",
+    "type": "object"
+   },
+   "ModelLineage": {
+    "additionalProperties": false,
+    "description": "What one model reads, from its current version's compile: the graph's edges into it.",
+    "properties": {
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "models": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Models",
+      "type": "array"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/LineageSource"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "model_id",
+     "models",
+     "sources"
+    ],
+    "title": "ModelLineage",
+    "type": "object"
+   },
+   "ModelList": {
+    "additionalProperties": false,
+    "properties": {
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelOut"
+      },
+      "title": "Models",
+      "type": "array"
+     }
+    },
+    "required": [
+     "models"
+    ],
+    "title": "ModelList",
+    "type": "object"
+   },
    "ModelMetricChange": {
     "properties": {
      "change": {
@@ -12980,6 +13369,95 @@
     "title": "ModelMetricChange",
     "type": "object"
    },
+   "ModelOut": {
+    "additionalProperties": false,
+    "description": "A model with its current version.",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "data_hub_uuid": {
+      "title": "Data Hub Uuid",
+      "type": "string"
+     },
+     "depends_on": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Depends On",
+      "type": "array"
+     },
+     "folder": {
+      "title": "Folder",
+      "type": "string"
+     },
+     "git": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/GitOrigin"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "project_id": {
+      "title": "Project Id",
+      "type": "string"
+     },
+     "refresh": {
+      "$ref": "#/components/schemas/Refresh"
+     },
+     "shadowed_by_table": {
+      "title": "Shadowed By Table",
+      "type": "boolean"
+     },
+     "sql": {
+      "title": "Sql",
+      "type": "string"
+     },
+     "storage": {
+      "$ref": "#/components/schemas/Storage"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "model_id",
+     "project_id",
+     "data_hub_uuid",
+     "name",
+     "folder",
+     "version",
+     "sql",
+     "storage",
+     "refresh",
+     "depends_on",
+     "git",
+     "shadowed_by_table",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ModelOut",
+    "type": "object"
+   },
    "ModelPush": {
     "additionalProperties": false,
     "properties": {
@@ -13004,6 +13482,262 @@
      "yaml"
     ],
     "title": "ModelPush",
+    "type": "object"
+   },
+   "ModelRenamed": {
+    "additionalProperties": false,
+    "properties": {
+     "model": {
+      "$ref": "#/components/schemas/ModelOut"
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id"
+     }
+    },
+    "required": [
+     "model",
+     "run_id"
+    ],
+    "title": "ModelRenamed",
+    "type": "object"
+   },
+   "ModelRunOut": {
+    "additionalProperties": false,
+    "description": "One build of the model's data hub that built the model, or is still to.",
+    "properties": {
+     "error_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Code"
+     },
+     "error_detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Detail"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "model_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Status"
+     },
+     "queued_at": {
+      "format": "date-time",
+      "title": "Queued At",
+      "type": "string"
+     },
+     "rows_affected": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rows Affected"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Version"
+     }
+    },
+    "required": [
+     "run_id",
+     "status",
+     "queued_at",
+     "started_at",
+     "finished_at",
+     "version",
+     "error_code",
+     "error_detail",
+     "model_status",
+     "rows_affected"
+    ],
+    "title": "ModelRunOut",
+    "type": "object"
+   },
+   "ModelRuns": {
+    "additionalProperties": false,
+    "properties": {
+     "runs": {
+      "items": {
+       "$ref": "#/components/schemas/ModelRunOut"
+      },
+      "title": "Runs",
+      "type": "array"
+     }
+    },
+    "required": [
+     "runs"
+    ],
+    "title": "ModelRuns",
+    "type": "object"
+   },
+   "ModelSaved": {
+    "additionalProperties": false,
+    "description": "A saved model, and the build its save queued.",
+    "properties": {
+     "model": {
+      "$ref": "#/components/schemas/ModelOut"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "model",
+     "run_id"
+    ],
+    "title": "ModelSaved",
+    "type": "object"
+   },
+   "ModelSourceDataHub": {
+    "additionalProperties": false,
+    "description": "A data hub the project's pipes land tables in, as the project's models can read it.",
+    "properties": {
+     "db_uuid": {
+      "title": "Db Uuid",
+      "type": "string"
+     },
+     "refused_names": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Refused Names",
+      "type": "array"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "tables": {
+      "items": {
+       "$ref": "#/components/schemas/SourceTable"
+      },
+      "title": "Tables",
+      "type": "array"
+     },
+     "unavailable": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SourceSkipReason"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "db_uuid",
+     "source",
+     "tables",
+     "unavailable",
+     "refused_names"
+    ],
+    "title": "ModelSourceDataHub",
+    "type": "object"
+   },
+   "ModelSources": {
+    "additionalProperties": false,
+    "description": "What the project's models can read with ``source()``: its ``sources.yml``, data hub by data hub.",
+    "properties": {
+     "data_hubs": {
+      "items": {
+       "$ref": "#/components/schemas/ModelSourceDataHub"
+      },
+      "title": "Data Hubs",
+      "type": "array"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SourcesProblem"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "data_hubs",
+     "problem"
+    ],
+    "title": "ModelSources",
     "type": "object"
    },
    "ModelTableChange": {
@@ -13278,6 +14012,23 @@
     "title": "ModelVersionSummary",
     "type": "object"
    },
+   "ModelVersions": {
+    "additionalProperties": false,
+    "properties": {
+     "versions": {
+      "items": {
+       "$ref": "#/components/schemas/EltModelVersionOut"
+      },
+      "title": "Versions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "versions"
+    ],
+    "title": "ModelVersions",
+    "type": "object"
+   },
    "MongoDBConnectedConfig": {
     "properties": {
      "db_name": {
@@ -13370,6 +14121,21 @@
      "prior_y"
     ],
     "title": "MoveBlockRequest",
+    "type": "object"
+   },
+   "MoveModelRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "folder": {
+      "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9_-]{0,62}(/[A-Za-z0-9][A-Za-z0-9_-]{0,62}){0,4}$",
+      "title": "Folder",
+      "type": "string"
+     }
+    },
+    "required": [
+     "folder"
+    ],
+    "title": "MoveModelRequest",
     "type": "object"
    },
    "MovePipeline": {
@@ -20008,6 +20774,86 @@
     "title": "PreviewItem",
     "type": "object"
    },
+   "PreviewOut": {
+    "additionalProperties": false,
+    "description": "The first rows of the model's SELECT, read as the signed-in person; nothing is saved or built.",
+    "properties": {
+     "column_types": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Column Types",
+      "type": "array"
+     },
+     "columns": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "elapsed_ms": {
+      "title": "Elapsed Ms",
+      "type": "integer"
+     },
+     "row_count": {
+      "title": "Row Count",
+      "type": "integer"
+     },
+     "rows": {
+      "items": {
+       "items": {},
+       "type": "array"
+      },
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "columns",
+     "column_types",
+     "rows",
+     "row_count",
+     "elapsed_ms"
+    ],
+    "title": "PreviewOut",
+    "type": "object"
+   },
+   "PreviewRequest": {
+    "additionalProperties": false,
+    "description": "SQL of a model, saved or not, to preview: ``name`` is the model it is (or will be).",
+    "properties": {
+     "data_hub_uuid": {
+      "minLength": 1,
+      "title": "Data Hub Uuid",
+      "type": "string"
+     },
+     "folder": {
+      "default": "",
+      "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9_-]{0,62}(/[A-Za-z0-9][A-Za-z0-9_-]{0,62}){0,4}$",
+      "title": "Folder",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[a-z_][a-z0-9_]{0,62}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "sql": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data_hub_uuid",
+     "name",
+     "sql"
+    ],
+    "title": "PreviewRequest",
+    "type": "object"
+   },
    "PreviewRule": {
     "properties": {
      "columns": {
@@ -20467,6 +21313,23 @@
      "dashboard_id"
     ],
     "title": "ProjectHomeSet",
+    "type": "object"
+   },
+   "ProjectLineage": {
+    "additionalProperties": false,
+    "properties": {
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelLineage"
+      },
+      "title": "Models",
+      "type": "array"
+     }
+    },
+    "required": [
+     "models"
+    ],
+    "title": "ProjectLineage",
     "type": "object"
    },
    "ProjectPeopleOut": {
@@ -22020,6 +22883,18 @@
     "title": "ReconcileState",
     "type": "string"
    },
+   "Refresh": {
+    "description": "When Databay rebuilds a stored model: dbt has no scheduler.",
+    "enum": [
+     "manual",
+     "every_15m",
+     "every_1h",
+     "every_1d",
+     "after_sources"
+    ],
+    "title": "Refresh",
+    "type": "string"
+   },
    "RegistryManifestResponse": {
     "description": "``GET /registry``: which product this deployment is, its plugins, and the source settings a client needs.",
     "properties": {
@@ -22138,6 +23013,21 @@
     "title": "RelativeDateVariable",
     "type": "object"
    },
+   "RenameModelRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[a-z_][a-z0-9_]{0,62}$",
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "RenameModelRequest",
+    "type": "object"
+   },
    "RequirementView": {
     "description": "One machine-checkable prerequisite of a source type.",
     "properties": {
@@ -22236,6 +23126,22 @@
      "prior_h"
     ],
     "title": "ResizeBlockRequest",
+    "type": "object"
+   },
+   "RestoreModelRequest": {
+    "additionalProperties": false,
+    "description": "Save ``version`` again as a new version; ``base_version`` is the version the caller sees as current.",
+    "properties": {
+     "base_version": {
+      "minimum": 1.0,
+      "title": "Base Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "base_version"
+    ],
+    "title": "RestoreModelRequest",
     "type": "object"
    },
    "RoleMetricsOut": {
@@ -22361,6 +23267,53 @@
     ],
     "title": "RuleStatus",
     "type": "string"
+   },
+   "RunNowOut": {
+    "additionalProperties": false,
+    "description": "The build Run now started or joined; ``joined`` when one was already running or queued.",
+    "properties": {
+     "joined": {
+      "title": "Joined",
+      "type": "boolean"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id",
+     "joined"
+    ],
+    "title": "RunNowOut",
+    "type": "object"
+   },
+   "SaveModelRequest": {
+    "additionalProperties": false,
+    "description": "A new version of the model's SQL and refresh, edited from ``base_version``.",
+    "properties": {
+     "base_version": {
+      "minimum": 1.0,
+      "title": "Base Version",
+      "type": "integer"
+     },
+     "refresh": {
+      "$ref": "#/components/schemas/Refresh"
+     },
+     "sql": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "base_version",
+     "sql",
+     "refresh"
+    ],
+    "title": "SaveModelRequest",
+    "type": "object"
    },
    "SchemaBuiltRelationOut": {
     "description": "A model the project built on the data hub: a rule names it with ``built_database`` and ``table_name``.",
@@ -23603,6 +24556,25 @@
     "title": "SourceCatalogEntry",
     "type": "object"
    },
+   "SourceColumn": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "type": {
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "type"
+    ],
+    "title": "SourceColumn",
+    "type": "object"
+   },
    "SourceCredentialsRenew": {
     "description": "Body of ``POST /source/{uuid}/credentials`` (manual credential renewal).\n\nThe credential fields to replace, merged into the stored config. Which keys are\naccepted depends on the source type (Meta ``access_token``, GA4\n``service_account_json``, Google Ads ``refresh_token``); everything else is 422.",
     "properties": {
@@ -23801,6 +24773,15 @@
     "title": "SourcePublicationResponse",
     "type": "object"
    },
+   "SourceSkipReason": {
+    "description": "Why elt left a table cdc supports out of ``sources.yml``.",
+    "enum": [
+     "data_hub_name_invalid",
+     "data_hub_not_ready"
+    ],
+    "title": "SourceSkipReason",
+    "type": "string"
+   },
    "SourceStatus": {
     "enum": [
      "connected",
@@ -23814,6 +24795,28 @@
     ],
     "title": "SourceStatus",
     "type": "string"
+   },
+   "SourceTable": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "$ref": "#/components/schemas/SourceColumn"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "columns"
+    ],
+    "title": "SourceTable",
+    "type": "object"
    },
    "SourceType": {
     "enum": [
@@ -23869,6 +24872,26 @@
     ],
     "title": "SourceType",
     "type": "string"
+   },
+   "SourcesProblem": {
+    "additionalProperties": false,
+    "description": "Why the project's sources can't be listed at all until its data is fixed.",
+    "properties": {
+     "detail": {
+      "title": "Detail",
+      "type": "string"
+     },
+     "error_type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "error_type",
+     "detail"
+    ],
+    "title": "SourcesProblem",
+    "type": "object"
    },
    "SqlCardSpec": {
     "additionalProperties": false,
@@ -24043,6 +25066,59 @@
      "values"
     ],
     "title": "StaticSource",
+    "type": "object"
+   },
+   "Storage": {
+    "description": "How a model is stored: dbt's materialization, read from the model's own config.",
+    "enum": [
+     "view",
+     "table",
+     "incremental",
+     "ephemeral"
+    ],
+    "title": "Storage",
+    "type": "string"
+   },
+   "StorageChange": {
+    "additionalProperties": false,
+    "description": "The SQL with its config line rewritten, and the change as a unified diff; nothing is saved.",
+    "properties": {
+     "diff": {
+      "title": "Diff",
+      "type": "string"
+     },
+     "sql": {
+      "title": "Sql",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sql",
+     "diff"
+    ],
+    "title": "StorageChange",
+    "type": "object"
+   },
+   "StorageChangeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "storage": {
+      "$ref": "#/components/schemas/Storage"
+     },
+     "unique_key": {
+      "default": [],
+      "items": {
+       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+       "type": "string"
+      },
+      "title": "Unique Key",
+      "type": "array"
+     }
+    },
+    "required": [
+     "storage"
+    ],
+    "title": "StorageChangeRequest",
     "type": "object"
    },
    "StreamCatalogResponse": {
@@ -39000,6 +40076,1160 @@
      "noun": "models",
      "project": "header",
      "verb": "sync"
+    }
+   }
+  },
+  "/api/elt/model-builds": {
+   "get": {
+    "operationId": "elt_model_build_list",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelBuilds"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Builds",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [
+      "model_id",
+      "last_status",
+      "last_finished_at",
+      "last_success_at",
+      "pending"
+     ],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model-build list"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-build",
+     "project": "header",
+     "verb": "list"
+    }
+   }
+  },
+  "/api/elt/model-lineage": {
+   "get": {
+    "operationId": "elt_model_lineage",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectLineage"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Lineage",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model lineage"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "project": "header",
+     "verb": "lineage"
+    }
+   }
+  },
+  "/api/elt/model-preview": {
+   "post": {
+    "description": "Run the model's SELECT, at most 100 rows, as you: your grants and row filters apply.",
+    "operationId": "elt_model_preview",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PreviewOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Preview",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model preview --data-hub-uuid <uuid> --name orders_daily --sql 'select 1 as id'"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "project": "header",
+     "verb": "preview"
+    }
+   }
+  },
+  "/api/elt/model-sources": {
+   "get": {
+    "description": "List what the project's models can read with ``source()``, data hub by data hub, or why a data hub can't.",
+    "operationId": "elt_model_source_list",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelSources"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Sources",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model-source list"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-source",
+     "project": "header",
+     "verb": "list"
+    }
+   }
+  },
+  "/api/elt/models": {
+   "get": {
+    "operationId": "elt_model_list",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelList"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Models",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [
+      "model_id",
+      "name",
+      "folder",
+      "storage",
+      "refresh",
+      "version"
+     ],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model list"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "project": "header",
+     "verb": "list"
+    }
+   },
+   "post": {
+    "description": "Answer a repeated ``Idempotency-Key`` with 201 and its model as it is now; see docs/elt/models.md.",
+    "operationId": "elt_model_create",
+    "parameters": [
+     {
+      "description": "On a create, repeating a request with the same key within 24 hours returns the first answer and creates nothing, and the same key with a different request is a 409 `idempotency_key_reused`. Any other route says what the key does in its own description.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "minLength": 1,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "On a create, repeating a request with the same key within 24 hours returns the first answer and creates nothing, and the same key with a different request is a 409 `idempotency_key_reused`. Any other route says what the key does in its own description.",
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateModelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelSaved"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model create --data-hub-uuid <uuid> --name orders_daily --sql 'select 1 as id'"
+     ],
+     "idempotent": true,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "project": "header",
+     "verb": "create"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}": {
+   "delete": {
+    "operationId": "elt_model_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Deleting drops the model's table or view: pass true.",
+      "in": "query",
+      "name": "confirm",
+      "required": true,
+      "schema": {
+       "description": "Deleting drops the model's table or view: pass true.",
+       "title": "Confirm",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelDeleted"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": true,
+     "examples": [
+      "databurst elt-model delete <model_id> --confirm --yes"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "delete"
+    }
+   },
+   "get": {
+    "operationId": "elt_model_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model get <model_id>"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "get"
+    }
+   },
+   "put": {
+    "operationId": "elt_model_save",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveModelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelSaved"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Save Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": true,
+     "examples": [
+      "databurst elt-model save <model_id> --base-version 3 --sql 'select 1 as id' --refresh manual"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "save"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/advice": {
+   "get": {
+    "operationId": "elt_model_advice",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Advice"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Advice",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model advice <model_id>"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "advice"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/folder": {
+   "put": {
+    "operationId": "elt_model_move",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MoveModelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Move Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model move <model_id> --folder marts/sales"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "move"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/name": {
+   "put": {
+    "operationId": "elt_model_rename",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RenameModelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelRenamed"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Rename Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": true,
+     "examples": [
+      "databurst elt-model rename <model_id> --name orders_by_day --yes"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "rename"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/run": {
+   "post": {
+    "description": "Build the model's data hub now; join the build already running or queued.",
+    "operationId": "elt_model_run",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunNowOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Run Model",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model run <model_id>"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "run"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/runs": {
+   "get": {
+    "operationId": "elt_model_run_list",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelRuns"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Runs",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [
+      "run_id",
+      "status",
+      "queued_at",
+      "finished_at",
+      "version",
+      "error_code"
+     ],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model-run list <model_id> --limit 20"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-run",
+     "verb": "list"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/storage": {
+   "post": {
+    "description": "Return the SQL with its config line set to ``storage``, and the diff; save it with ``PUT /models/{id}``.",
+    "operationId": "elt_model_storage_preview",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StorageChangeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StorageChange"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Change Storage",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model storage-preview <model_id> --storage table",
+      "databurst elt-model storage-preview <model_id> --storage incremental --unique-key order_id"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model",
+     "verb": "storage-preview"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/versions": {
+   "get": {
+    "operationId": "elt_model_version_list",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelVersions"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Versions",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [
+      "version",
+      "refresh",
+      "storage",
+      "author_name",
+      "created_at",
+      "restored_from"
+     ],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model-version list <model_id>"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-version",
+     "verb": "list"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/versions/{version}": {
+   "get": {
+    "operationId": "elt_model_version_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "version",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "title": "Version",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EltModelVersionOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Version",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "read",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": false,
+     "examples": [
+      "databurst elt-model-version get <model_id> 2"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-version",
+     "verb": "get"
+    }
+   }
+  },
+  "/api/elt/models/{model_id}/versions/{version}/restore": {
+   "post": {
+    "operationId": "elt_model_version_restore",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "model_id",
+      "required": true,
+      "schema": {
+       "minLength": 1,
+       "title": "Model Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "version",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "title": "Version",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RestoreModelRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelSaved"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Restore Version",
+    "tags": [
+     "elt"
+    ],
+    "x-databay-client": {
+     "agent": "shared",
+     "agent_shape": "direct",
+     "columns": [],
+     "destructive": true,
+     "examples": [
+      "databurst elt-model-version restore <model_id> 2 --base-version 3 --yes"
+     ],
+     "idempotent": false,
+     "kind": "exposed",
+     "noun": "elt-model-version",
+     "verb": "restore"
     }
    }
   },

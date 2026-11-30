@@ -280,6 +280,14 @@ class ReconcileState(OpenStrEnum):
     RETRYING = 'retrying'
 
 
+class Refresh(OpenStrEnum):
+    MANUAL = 'manual'
+    EVERY_15M = 'every_15m'
+    EVERY_1H = 'every_1h'
+    EVERY_1D = 'every_1d'
+    AFTER_SOURCES = 'after_sources'
+
+
 class RowFilterOp(OpenStrEnum):
     EQ = 'eq'
     NE = 'ne'
@@ -360,6 +368,13 @@ class SourceType(OpenStrEnum):
     AMAZON_SELLER = 'amazon_seller'
     AMPLITUDE = 'amplitude'
     MATOMO = 'matomo'
+
+
+class Storage(OpenStrEnum):
+    VIEW = 'view'
+    TABLE = 'table'
+    INCREMENTAL = 'incremental'
+    EPHEMERAL = 'ephemeral'
 
 
 class SyncMode(OpenStrEnum):
@@ -909,6 +924,14 @@ class FolderOut(ResponseModel):
     updated_at: datetime
 
 
+class GitOrigin(ResponseModel):
+    commit: str
+    edit_url: str | None
+    line: int
+    path: str
+    short_commit: str
+
+
 class IssuedLoginOut(ResponseModel):
     allowed_hosts: list[str] | None
     data_hub_name: str
@@ -999,6 +1022,28 @@ class MergedBlock(ResponseModel):
     position: BlockPosition
     type: str
     version: int
+
+
+class ModelOut(ResponseModel):
+    created_at: datetime
+    data_hub_uuid: str
+    depends_on: list[str]
+    folder: str
+    git: GitOrigin | None
+    model_id_: str = Field(alias='model_id')
+    name: str
+    project_id: str
+    refresh: Refresh
+    shadowed_by_table: bool
+    sql: str
+    storage: Storage
+    updated_at: datetime
+    version: int
+
+
+class ModelSaved(ResponseModel):
+    model: ModelOut
+    run_id: str
 
 
 class OrgViewDeleteOut(ResponseModel):
