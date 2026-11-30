@@ -35,7 +35,7 @@ NLQ_ASK = Operation(
                 location='body',
                 kind='string',
                 required=False,
-                description="Optional database (schema) on the selected warehouse. When set, the assistant looks for the question's tables in this database.",
+                description="Optional database (schema) on the selected data hub. When set, the assistant looks for the question's tables in this database.",
                 nullable=True,
             ),
             Param(

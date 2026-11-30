@@ -49,9 +49,9 @@ class CardFailure(ResponseModel):
 
 class CardOutcome(ResponseModel):
     card_id: str
+    data_hub_id: str
     error: CardFailure | None = None
     result: CardResult | None = None
-    warehouse_id: str
 
 
 class BoardRunResponse(ResponseModel):

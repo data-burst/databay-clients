@@ -26,7 +26,7 @@ RESOURCE_HOME_TRANSFER = Operation(
             required=True,
             description='Resource Type',
             choices=(
-                'warehouse',
+                'data_hub',
                 'source',
             ),
         ),
@@ -71,7 +71,7 @@ RESOURCE_HOME_TRANSFER = Operation(
     ),
     examples=(
         'databurst resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run',
-        'databurst resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>',
+        'databurst resource-home transfer data_hub <resource_id> --target-project-id <target_project_id>',
     ),
 )
 

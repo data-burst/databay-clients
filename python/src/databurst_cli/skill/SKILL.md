@@ -2,10 +2,10 @@
 name: databurst
 description: >-
   Drive a Databurst server with the databurst CLI: sign in, pick a project, add and check a
-  database source, create pipes that replicate its tables into a warehouse, wait for them,
-  query metrics such as net sales, define and publish metrics, query the warehouse with SQL,
+  database source, create pipes that replicate its tables into a data hub, wait for them,
+  query metrics such as net sales, define and publish metrics, query the data hub with SQL,
   build dashboards, and connect a BI tool. Use when the user asks to move or sync data with
-  Databurst, create or fix a pipe, ask for or define a metric, query a Databurst warehouse, build
+  Databurst, create or fix a pipe, ask for or define a metric, query a Databurst data hub, build
   a dashboard, connect a BI tool, or run any `databurst` command.
 ---
 
@@ -76,7 +76,7 @@ instead of guessing a flag.
 3. If `status` reports `skill_outdated`, an installed copy of this skill is from another CLI
    version: tell the user, and offer the `next` command its `skill_outdated` event names.
 
-## Replicate a database table into the warehouse
+## Replicate a database table into the data hub
 
 Run the steps in this order. Each step's check must pass before the next.
 
@@ -145,7 +145,7 @@ Run the steps in this order. Each step's check must pass before the next.
    `healthy but no rows have landed` means the pipe works and the source has sent nothing yet.
    Exit 5 means it failed: report the reason.
 
-   Exit 0 means the table holds rows (`wait.reason` `rows_landed`), or this warehouse has no
+   Exit 0 means the table holds rows (`wait.reason` `rows_landed`), or this data hub has no
    way to report a row count and the pipe is healthy (`healthy_unmeasured`). Run the `next`
    command it prints, which counts the rows:
 
@@ -154,7 +154,7 @@ Run the steps in this order. Each step's check must pass before the next.
    ```
 
    After `healthy_unmeasured`, 0 rows or a table that does not exist yet means nothing has
-   landed yet. Always pass `--db`: without it the statement runs on the org's default warehouse,
+   landed yet. Always pass `--db`: without it the statement runs on the org's default data hub,
    which may not be the pipe's. `sql` runs one read-only statement; it can also read
    `--file <path>`.
 
@@ -164,7 +164,7 @@ For a business number (net sales, orders, sessions, ad spend), query a metric be
 SQL: a metric is defined once, so its answer matches the dashboards. Work in this order:
 
 1. **List** what this project can query: `databurst metrics list --output json`. Each metric has
-   its `dimensions`, `grains`, `filter_ops`, `warehouses` and a `state`. An empty list with
+   its `dimensions`, `grains`, `filter_ops`, `data_hubs` and a `state`. An empty list with
    `state` `compiling` means the model is being built: wait a minute and list again. With
    `unavailable`, `reason` is the error code that says why (look it up in `references/errors.md`).
 2. **Describe** the one you will use, to see which dimensions and grains it takes:
@@ -173,8 +173,8 @@ SQL: a metric is defined once, so its answer matches the dashboards. Work in thi
    it is counted apart from a person's. `--by` groups by a dimension (repeat it), `--grain` by
    the time dimension, `--last 30d` or `--from`/`--to` sets the range, and `--where` filters (`channel=paid`; also
    `!=`, `>`, `>=`, `<`, `<=`; repeat it and every filter must hold), and `--order <member>:desc` with
-   `--limit 10` answers a top 10. Pass `--warehouse` only
-   when the metric is in several warehouses (`ambiguous_warehouse` names them).
+   `--limit 10` answers a top 10. Pass `--data-hub` only
+   when the metric is in several data hubs (`ambiguous_data_hub` names them).
 4. **Explain** when the user asks how a number was made, or before you rely on a surprising
    one: the same query, still with `--caller agent`, plus `--explain` adds the metric's
    definition, the SQL it ran and the tables it read. `--dry-run` answers that without running the query.
@@ -201,7 +201,7 @@ with its `model_version`).
 
 `metric_not_found` means the metric is not in this project's model; its `did_you_mean` lists
 close names you can query. If none of them fits, you may answer with `databurst sql` against the
-warehouse instead (step 5 of "Replicate a database table" shows `--db`). Label that answer `answer_path: raw_sql` when
+data hub instead (step 5 of "Replicate a database table" shows `--db`). Label that answer `answer_path: raw_sql` when
 you report it, and say it is your own query, not a defined metric, so the user knows it may
 not match the dashboards. Never use SQL to get around `permission_denied` or a metric the user
 cannot see: the SQL console applies the user's own grants and refuses the same columns.
@@ -261,21 +261,21 @@ means there is one already (pass `--replace-draft` only when the user agrees to 
 ## Dashboards
 
 Use the `dashboards`, `dashboards-card`, `dashboards-placement`, `dashboards-folder` and
-`dashboards-dataset` nouns. A card belongs to the project and runs in a warehouse of it (for a pipe's
+`dashboards-dataset` nouns. A card belongs to the project and runs in a data hub of it (for a pipe's
 table, its `sink_db_uuid`); a dashboard shows the cards placed on it. Create a dashboard, create a card
 placed on it, then run it:
 
 ```
 databurst dashboards create --name <name> --output json
-databurst dashboards-card create --board-id <board_id> --warehouse-id <sink_db_uuid> --title <title> --spec '{"spec_version": 1, "query": {"sql": "select count(*) as n from <dest_table_name>"}, "chart": {"type": "kpi", "y": ["n"]}}' --output json
+databurst dashboards-card create --board-id <board_id> --data-hub-id <sink_db_uuid> --title <title> --spec '{"spec_version": 1, "query": {"sql": "select count(*) as n from <dest_table_name>"}, "chart": {"type": "kpi", "y": ["n"]}}' --output json
 databurst dashboards run <board_id> --output json
 ```
 
 A metric card shows metrics of the project's model instead of SQL, so its numbers match `metrics
-query`. Its spec is `spec_version` 2, and its `warehouse-id` must be one of the metric's `warehouses`:
+query`. Its spec is `spec_version` 2, and its `data-hub-id` must be one of the metric's `data_hubs`:
 
 ```
-databurst dashboards-card create --board-id <board_id> --warehouse-id <warehouse_id> --title "Net sales by channel" --spec '{"spec_version": 2, "query": {"metrics": ["net_sales"], "dimensions": ["channel"], "time": {"grain": "week", "default": "last_90_days"}, "order": [{"member": "net_sales", "direction": "desc"}], "limit": 10}, "chart": {"type": "bar", "x": "channel", "y": ["net_sales"]}}' --output json
+databurst dashboards-card create --board-id <board_id> --data-hub-id <data_hub_id> --title "Net sales by channel" --spec '{"spec_version": 2, "query": {"metrics": ["net_sales"], "dimensions": ["channel"], "time": {"grain": "week", "default": "last_90_days"}, "order": [{"member": "net_sales", "direction": "desc"}], "limit": 10}, "chart": {"type": "bar", "x": "channel", "y": ["net_sales"]}}' --output json
 ```
 
 `time.from_filter` and a filter's `from_filter` read a board filter by its key, like a SQL card's
@@ -283,15 +283,15 @@ variables. `metric_card_invalid` names the part of the spec to fix.
 
 - **`run` exits 0 even when a card fails.** Check `error` on every entry of `cards`, and report
   any that is set instead of saying the dashboard works.
-- A card's SQL names a table of that warehouse without its database, or a dataset as `ds.<name>`
-  (`databurst dashboards-dataset list --warehouse-id <sink_db_uuid> --output json` lists them).
+- A card's SQL names a table of that data hub without its database, or a dataset as `ds.<name>`
+  (`databurst dashboards-dataset list --data-hub-id <sink_db_uuid> --output json` lists them).
 - A create is safe to repeat only with the `--idempotency-key` it printed.
 - Each change to a dashboard or a card takes the `--revision` its last answer gave. `revision_conflict`
   means it changed since: run `databurst dashboards get <board_id> --output json` (or
   `databurst dashboards-card get <card_id> --output json`), check whether your change is already
   there, and if not, send it again on the new revision.
 - `feature_disabled` means native dashboards are off for this organization, and
-  `warehouse_not_queryable` that this warehouse cannot run cards. Tell the user the `hint`.
+  `data_hub_not_queryable` that this data hub cannot run cards. Tell the user the `hint`.
 - `console_not_scoped` means no card can run until support or whoever runs the server turns on
   project scoping for this organization's SQL console; an organization admin cannot, whatever
   `message` says. Creating a dashboard still works, and you only learn this when a card runs.
@@ -313,7 +313,7 @@ databurst api-key-project bi-connection <key_id> <project_id> --output json
 
 The answer gives `host`, `port`, `database`, `username` and `sslmode`. The password is the key's
 secret, which only the user has: never ask for it or print it. The key sees only the metrics its
-warehouse access roles grant, and a query past the row cap comes back cut short without an error,
+data hub access roles grant, and a query past the row cap comes back cut short without an error,
 so tell the user to aggregate in the tool rather than export raw rows.
 
 ## Read a failure
@@ -355,5 +355,5 @@ the user reports a problem.
 ## Finding a command
 
 Every exposed API operation has a command. Search `references/commands.md` for the noun
-(`## pipe`, `## warehouse`, `## source`) or run `databurst <noun> <verb> --help`. Ids are
+(`## pipe`, `## data-hub`, `## source`) or run `databurst <noun> <verb> --help`. Ids are
 UUIDs from a `list` or `get` result; never invent one.

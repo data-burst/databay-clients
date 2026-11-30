@@ -23,5 +23,5 @@ class DatasetOut(ResponseModel):
 
 
 class DatasetList(ResponseModel):
+    data_hub_id: str
     datasets: list[DatasetOut]
-    warehouse_id: str

@@ -17,7 +17,7 @@ CARD_ID = "c1"
 CARD = {
     "id": CARD_ID,
     "project_id": PROJECT,
-    "warehouse_id": "w1",
+    "data_hub_id": "w1",
     "title": "N",
     "spec": SPEC,
     "revision": 1,
@@ -49,7 +49,7 @@ BOARD = {
 CARDS_PATH = f"/api/insights/projects/{PROJECT}/cards"
 
 
-CARD_BODY = {"title": "N", "warehouse_id": "w1", "spec": SPEC}
+CARD_BODY = {"title": "N", "data_hub_id": "w1", "spec": SPEC}
 
 
 def _card_file(tmp_path) -> str:
@@ -123,8 +123,8 @@ def test_a_card_spec_comes_from_stdin(cli, server, monkeypatch):
 def test_the_spec_flag_takes_json_and_refuses_anything_else(cli, server):
     server.on("POST", CARDS_PATH, answer(201, CARD))
 
-    good = cli("dashboards-card", "create", "--warehouse-id", "w1", "--title", "N", "--spec", json.dumps(SPEC))
-    bad = cli("dashboards-card", "create", "--warehouse-id", "w1", "--title", "N", "--spec", "not json")
+    good = cli("dashboards-card", "create", "--data-hub-id", "w1", "--title", "N", "--spec", json.dumps(SPEC))
+    bad = cli("dashboards-card", "create", "--data-hub-id", "w1", "--title", "N", "--spec", "not json")
 
     assert good.code == 0, good.stderr
     assert json.loads(server.calls("POST", CARDS_PATH)[0].content)["spec"] == SPEC
@@ -134,7 +134,7 @@ def test_the_spec_flag_takes_json_and_refuses_anything_else(cli, server):
 
 
 def test_a_card_create_needs_its_spec(cli, server):
-    run = cli("dashboards-card", "create", "--warehouse-id", "w1", "--title", "N")
+    run = cli("dashboards-card", "create", "--data-hub-id", "w1", "--title", "N")
 
     assert run.code == 2
     assert "--spec" in run.error()["message"]

@@ -111,6 +111,24 @@ class DBStatus(OpenStrEnum):
     DELETING = 'deleting'
 
 
+class DataHubErrorCode(OpenStrEnum):
+    DATA_HUB_UNREACHABLE = 'data_hub_unreachable'
+    DATA_HUB_TIMEOUT = 'data_hub_timeout'
+    DATA_HUB_DDL_TIMEOUT = 'data_hub_ddl_timeout'
+    DATA_HUB_ACCESS_DENIED = 'data_hub_access_denied'
+    NAME_COLLISION = 'name_collision'
+    OUTBOX_FULL = 'outbox_full'
+    PIPES_PRESENT = 'pipes_present'
+    QUOTA_REACHED = 'quota_reached'
+    NAME_TAKEN = 'name_taken'
+    NAME_RESERVED = 'name_reserved'
+    SINK_NOT_READY = 'sink_not_ready'
+    NOT_RETRYABLE = 'not_retryable'
+    RETRY_COOLDOWN = 'retry_cooldown'
+    IMPACT_UNAVAILABLE = 'impact_unavailable'
+    UNKNOWN = 'unknown'
+
+
 class FreshnessState(OpenStrEnum):
     FRESH = 'fresh'
     BEHIND = 'behind'
@@ -128,7 +146,7 @@ class HolderKind(OpenStrEnum):
 class MenuKey(OpenStrEnum):
     HOME = 'home'
     SOURCES = 'sources'
-    WAREHOUSES = 'warehouses'
+    DATA_HUBS = 'data-hubs'
     PIPELINES = 'pipelines'
     SCHEMA = 'schema'
     QUALITY = 'quality'
@@ -149,7 +167,7 @@ class Meter(OpenStrEnum):
     PIPES = 'pipes'
     SOURCES_DB = 'sources_db'
     SOURCES_SAAS = 'sources_saas'
-    WAREHOUSES_MANAGED = 'warehouses_managed'
+    DATA_HUBS_MANAGED = 'data_hubs_managed'
     PROJECTS = 'projects'
     SEATS_EDITOR = 'seats_editor'
     API_KEYS = 'api_keys'
@@ -173,13 +191,13 @@ class Meter(OpenStrEnum):
     SEMANTIC_CH_ERRORS = 'semantic_ch_errors'
     SEMANTIC_CH_READ_ROWS = 'semantic_ch_read_rows'
     SEMANTIC_CH_EXECUTION_TIME = 'semantic_ch_execution_time'
-    WAREHOUSE_CPU_SECONDS = 'warehouse_cpu_seconds'
-    WAREHOUSE_READ_BYTES = 'warehouse_read_bytes'
-    WAREHOUSE_PRINCIPALS = 'warehouse_principals'
-    WAREHOUSE_LOGIN_CH_QUERIES = 'warehouse_login_ch_queries'
-    WAREHOUSE_LOGIN_CH_ERRORS = 'warehouse_login_ch_errors'
-    WAREHOUSE_LOGIN_CH_READ_ROWS = 'warehouse_login_ch_read_rows'
-    WAREHOUSE_LOGIN_CH_EXECUTION_TIME = 'warehouse_login_ch_execution_time'
+    DATA_HUB_CPU_SECONDS = 'data_hub_cpu_seconds'
+    DATA_HUB_READ_BYTES = 'data_hub_read_bytes'
+    DATA_HUB_PRINCIPALS = 'data_hub_principals'
+    DATA_HUB_LOGIN_CH_QUERIES = 'data_hub_login_ch_queries'
+    DATA_HUB_LOGIN_CH_ERRORS = 'data_hub_login_ch_errors'
+    DATA_HUB_LOGIN_CH_READ_ROWS = 'data_hub_login_ch_read_rows'
+    DATA_HUB_LOGIN_CH_EXECUTION_TIME = 'data_hub_login_ch_execution_time'
     AGENT_SPEND = 'agent_spend'
 
 
@@ -201,7 +219,7 @@ class PipeBlockReason(OpenStrEnum):
 class PipeDestinationUnavailableCode(OpenStrEnum):
     NOT_PROVISIONED = 'not_provisioned'
     NOT_SUPPORTED = 'not_supported'
-    WAREHOUSE_UNREACHABLE = 'warehouse_unreachable'
+    DATA_HUB_UNREACHABLE = 'data_hub_unreachable'
     CONFIG_UNAVAILABLE = 'config_unavailable'
     INVALID_IDENTIFIER = 'invalid_identifier'
     INTERNAL = 'internal'
@@ -353,28 +371,10 @@ class SyncMode(OpenStrEnum):
 
 class ToolPage(OpenStrEnum):
     SOURCES = 'sources'
-    WAREHOUSES = 'warehouses'
+    DATA_HUBS = 'data-hubs'
     SCHEMA = 'schema'
     QUALITY = 'quality'
     REPORTS = 'reports'
-
-
-class WarehouseErrorCode(OpenStrEnum):
-    WAREHOUSE_UNREACHABLE = 'warehouse_unreachable'
-    WAREHOUSE_TIMEOUT = 'warehouse_timeout'
-    WAREHOUSE_DDL_TIMEOUT = 'warehouse_ddl_timeout'
-    WAREHOUSE_ACCESS_DENIED = 'warehouse_access_denied'
-    NAME_COLLISION = 'name_collision'
-    OUTBOX_FULL = 'outbox_full'
-    PIPES_PRESENT = 'pipes_present'
-    QUOTA_REACHED = 'quota_reached'
-    NAME_TAKEN = 'name_taken'
-    NAME_RESERVED = 'name_reserved'
-    SINK_NOT_READY = 'sink_not_ready'
-    NOT_RETRYABLE = 'not_retryable'
-    RETRY_COOLDOWN = 'retry_cooldown'
-    IMPACT_UNAVAILABLE = 'impact_unavailable'
-    UNKNOWN = 'unknown'
 
 
 class CardChartFormat(OpenStrEnum):
@@ -680,6 +680,7 @@ class CardOut(ResponseModel):
     boards: list[BoardRef]
     broken_mappings: list[BrokenMapping] | None = None
     created_by: str
+    data_hub_id: str
     id: str
     project_id: str
     revision: int
@@ -687,7 +688,13 @@ class CardOut(ResponseModel):
     title: str
     updated_at: datetime
     updated_by: str
-    warehouse_id: str
+
+
+class DataHubFilter(ResponseModel):
+    default: str
+    key: str
+    label: str
+    type: Literal['data_hub']
 
 
 class DateRangeFilter(ResponseModel):
@@ -763,19 +770,12 @@ class TextVariable(ResponseModel):
     type: Literal['text']
 
 
-class WarehouseFilter(ResponseModel):
-    default: str
-    key: str
-    label: str
-    type: Literal['warehouse']
-
-
 class BoardOut(ResponseModel):
     cards: list[CardOut]
     created_at: datetime
     created_by: str
     description: str | None
-    filters: list[Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | WarehouseFilter, Field(discriminator='type')]]
+    filters: list[Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | DataHubFilter, Field(discriminator='type')]]
     folder_id: str | None
     id: str
     name: str
@@ -796,10 +796,10 @@ class CardResult(ResponseModel):
     column_types: list[str]
     columns: list[str]
     computed_at: datetime
+    data_hub_id: str
     elapsed_ms: int
     row_count: int
     rows: list[list[Any]]
-    warehouse_id: str
 
 
 class CardRunRequest(RequestModel):
@@ -878,6 +878,20 @@ class ConnectedSourceResponse(ResponseModel):
     uuid: str
 
 
+class DataHubAcceptedResponse(ResponseModel):
+    name: str
+    pending_home_project_id: str | None = None
+    status: DBStatus
+    status_changed_at: datetime | None = None
+    uuid: str
+
+
+class DataHubAccessCapabilities(ResponseModel):
+    column_grants: bool
+    logins: bool
+    row_filters: bool
+
+
 class DependentPipeView(ResponseModel):
     pipe_uuid: str
     schema_name: str = ''
@@ -897,6 +911,7 @@ class FolderOut(ResponseModel):
 
 class IssuedLoginOut(ResponseModel):
     allowed_hosts: list[str] | None
+    data_hub_name: str
     database: str
     db_uuid: str
     host: str
@@ -907,7 +922,6 @@ class IssuedLoginOut(ResponseModel):
     principal_id: str
     protocol: str
     valid_until: datetime | None
-    warehouse_name: str
 
 
 class ReconcileOut(ResponseModel):
@@ -919,6 +933,7 @@ class ReconcileOut(ResponseModel):
 class LoginOut(ResponseModel):
     allowed_hosts: list[str] | None
     created_at: datetime
+    data_hub_name: str | None
     database: str | None
     db_uuid: str
     disabled_at: datetime | None
@@ -933,7 +948,6 @@ class LoginOut(ResponseModel):
     reconcile: ReconcileOut
     state: PrincipalState
     valid_until: datetime | None
-    warehouse_name: str | None
 
 
 class LoginPatch(RequestModel):
@@ -1007,11 +1021,11 @@ class OrgViewOut(ResponseModel):
 
 
 class PageCardOut(ResponseModel):
+    data_hub_id: str
     id: str
     revision: int
     spec: dict[str, Any]
     title: str
-    warehouse_id: str
 
 
 class PageDeleteOut(ResponseModel):
@@ -1039,7 +1053,7 @@ class PageRangeVariable(ResponseModel):
 
 class PageSubject(ResponseModel):
     id: str
-    kind: Literal['warehouse']
+    kind: Literal['data_hub']
 
 
 class PageOut(ResponseModel):
@@ -1064,7 +1078,7 @@ class PageOut(ResponseModel):
     revision: int
     subject: PageSubject | None
     tool_of: ToolPage | None
-    variables: list[PageRangeVariable | Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | WarehouseFilter, Field(discriminator='type')]] | None = None
+    variables: list[PageRangeVariable | Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | DataHubFilter, Field(discriminator='type')]] | None = None
     visibility: PageVisibility
 
 
@@ -1127,19 +1141,13 @@ class ProposedOut(ResponseModel):
     status: Literal['proposed']
 
 
-class WarehouseAccessCapabilities(ResponseModel):
-    column_grants: bool
-    logins: bool
-    row_filters: bool
-
-
 class PublicDBResponse(ResponseModel):
-    access_capabilities: WarehouseAccessCapabilities
+    access_capabilities: DataHubAccessCapabilities
     binding_status: str | None = None
     created_at: datetime | None = None
     created_by: str | None = None
     db_name: str | None = None
-    error_code: WarehouseErrorCode | None = None
+    error_code: DataHubErrorCode | None = None
     home_project_id: str | None = None
     host: str
     last_error: str | None = None
@@ -1167,11 +1175,3 @@ class ShareWarning(ResponseModel):
     count: int
     item_ids: list[str]
     message: str
-
-
-class WarehouseAcceptedResponse(ResponseModel):
-    name: str
-    pending_home_project_id: str | None = None
-    status: DBStatus
-    status_changed_at: datetime | None = None
-    uuid: str

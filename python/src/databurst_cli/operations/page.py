@@ -98,7 +98,7 @@ PAGE_CREATE = Operation(
     method='post',
     path='/api/insights/projects/{project_id}/pages',
     summary='Create Project Page',
-    description='Make an empty page only the caller sees, to fill and share later; `menu_view` also pins it to their menu there.\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 403 `feature_not_in_plan`: the plan has no custom pages;\n- 404 `project_not_found` / `resource_not_visible`: no such project for the caller / no such `menu_view`;\n- 409 `idempotency_key_reused`: the `Idempotency-Key` was used for a different request;\n- 422 `request_invalid` (`pages` `cap`): the project has as many pages as it can have;\n- 422 `warehouse_not_in_project`: the subject is not a warehouse the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.',
+    description='Make an empty page only the caller sees, to fill and share later; `menu_view` also pins it to their menu there.\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 403 `feature_not_in_plan`: the plan has no custom pages;\n- 404 `project_not_found` / `resource_not_visible`: no such project for the caller / no such `menu_view`;\n- 409 `idempotency_key_reused`: the `Idempotency-Key` was used for a different request;\n- 422 `request_invalid` (`pages` `cap`): the project has as many pages as it can have;\n- 422 `data_hub_not_in_project`: the subject is not a data hub the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.',
     project='path:project_id',
     destructive=False,
     idempotent=True,
@@ -135,7 +135,7 @@ PAGE_CREATE = Operation(
                 location='body',
                 kind='json',
                 required=False,
-                description='The warehouse the page is about, or null; it must be one the project sees.',
+                description='The data hub the page is about, or null; it must be one the project sees.',
                 nullable=True,
             ),
         ),
@@ -416,7 +416,7 @@ PAGE_PIN_ANSWER = Operation(
     method='post',
     path='/api/insights/projects/{project_id}/pages/{page_id}/me/answers',
     summary='Pin Page Answer',
-    description="Pin an answer to the caller's own page: a new card only they see, shown only on this page, and an `answer` block for it at `position`, placed as `add` places a block. The card runs its SQL; the question is its caption. Undo: `remove` with the key, which detaches the card.\n\n- 422 `request_invalid`: `key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;\n- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;\n- 422 `warehouse_not_in_project`: the warehouse is not one of the project's;\n- 503 `workspace_unavailable` / `semantic_unavailable`: retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's\n  own private page;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page;\n- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.",
+    description="Pin an answer to the caller's own page: a new card only they see, shown only on this page, and an `answer` block for it at `position`, placed as `add` places a block. The card runs its SQL; the question is its caption. Undo: `remove` with the key, which detaches the card.\n\n- 422 `request_invalid`: `key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;\n- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;\n- 422 `data_hub_not_in_project`: the data hub is not one of the project's;\n- 503 `workspace_unavailable` / `semantic_unavailable`: retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's\n  own private page;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page;\n- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.",
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -448,6 +448,13 @@ PAGE_PIN_ANSWER = Operation(
                 description="The card's chart, as a card spec's `chart`.",
             ),
             Param(
+                name='data_hub_id',
+                location='body',
+                kind='string',
+                required=True,
+                description='A data hub of the project.',
+            ),
+            Param(
                 name='key',
                 location='body',
                 kind='string',
@@ -475,13 +482,6 @@ PAGE_PIN_ANSWER = Operation(
                 required=True,
                 description="The answer's query; the card runs it as is.",
             ),
-            Param(
-                name='warehouse_id',
-                location='body',
-                kind='string',
-                required=True,
-                description='A warehouse of the project.',
-            ),
         ),
     ),
     response=Response(
@@ -490,7 +490,7 @@ PAGE_PIN_ANSWER = Operation(
         shape='object',
     ),
     examples=(
-        'databurst page pin-answer <project_id> <page-id> --key u_notes0000001 --question \'Sales by week\' --sql \'SELECT ...\' --warehouse-id <warehouse-id> --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 8}\'',
+        'databurst page pin-answer <project_id> <page-id> --key u_notes0000001 --question \'Sales by week\' --sql \'SELECT ...\' --data-hub-id <data-hub-id> --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 8}\'',
     ),
 )
 
@@ -501,7 +501,7 @@ PAGE_PIN_CARD = Operation(
     method='post',
     path='/api/insights/projects/{project_id}/pages/{page_id}/cards',
     summary='Pin Page Card',
-    description="Pin a card to the page for everyone: a new card with its own chart, shown only on this page, and a `card` block for it at `position` on the project layer, placed as a save places it. It applies at the page's current revision and writes a version. The same key with the same title, warehouse and spec answers the card it pinned, `changed: false`. Undo: save the page without the block, which detaches the card.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, pin to it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 409 `layout_revision_conflict`: another change landed while this one was written; retry;\n- 422 `request_invalid`: the body or the spec's shape does not parse; `project_key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;\n- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;\n- 422 `filter_type_conflict`: the card reads one of the page's variables as another type;\n- 422 `warehouse_not_in_project`: the warehouse is not one of the project's;\n- 503 `workspace_unavailable` / `semantic_unavailable`: retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page.",
+    description="Pin a card to the page for everyone: a new card with its own chart, shown only on this page, and a `card` block for it at `position` on the project layer, placed as a save places it. It applies at the page's current revision and writes a version. The same key with the same title, data hub and spec answers the card it pinned, `changed: false`. Undo: save the page without the block, which detaches the card.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, pin to it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 409 `layout_revision_conflict`: another change landed while this one was written; retry;\n- 422 `request_invalid`: the body or the spec's shape does not parse; `project_key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;\n- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;\n- 422 `filter_type_conflict`: the card reads one of the page's variables as another type;\n- 422 `data_hub_not_in_project`: the data hub is not one of the project's;\n- 503 `workspace_unavailable` / `semantic_unavailable`: retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page.",
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -526,11 +526,18 @@ PAGE_PIN_CARD = Operation(
         schema='PinCardRequest',
         fields=(
             Param(
+                name='data_hub_id',
+                location='body',
+                kind='string',
+                required=True,
+                description='A data hub of the project.',
+            ),
+            Param(
                 name='key',
                 location='body',
                 kind='string',
                 required=True,
-                description="A key of the page's project layer for the new `card` block, `p_` and 12 lowercase letters or digits. The same key with the same title, warehouse and spec answers the card it pinned.",
+                description="A key of the page's project layer for the new `card` block, `p_` and 12 lowercase letters or digits. The same key with the same title, data hub and spec answers the card it pinned.",
             ),
             Param(
                 name='position',
@@ -545,13 +552,6 @@ PAGE_PIN_CARD = Operation(
                 kind='string',
                 required=True,
                 description="The card's title.",
-            ),
-            Param(
-                name='warehouse_id',
-                location='body',
-                kind='string',
-                required=True,
-                description='A warehouse of the project.',
             ),
         ),
         discriminator='spec_version',
@@ -601,8 +601,8 @@ PAGE_PIN_CARD = Operation(
         shape='object',
     ),
     examples=(
-        'databurst page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title \'Net sales\' --warehouse-id <warehouse-id> --query \'{"metrics": ["net_sales"], "time": {"grain": "week"}}\' --chart \'{"type": "line", "x": "week", "y": ["net_sales"]}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
-        'databurst page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query \'{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}\' --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
+        'databurst page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title \'Net sales\' --data-hub-id <data-hub-id> --query \'{"metrics": ["net_sales"], "time": {"grain": "week"}}\' --chart \'{"type": "line", "x": "week", "y": ["net_sales"]}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
+        'databurst page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --data-hub-id <data-hub-id> --query \'{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}\' --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
     ),
 )
 
@@ -866,7 +866,7 @@ PAGE_RESTORE = Operation(
     method='post',
     path='/api/insights/projects/{project_id}/pages/{page_id}/restore',
     summary='Restore Project Page',
-    description="Restore a version's name, subject, filters and blocks as the page's next revision; a deleted page comes back. Who sees the page does not change.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, restore it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 404 `resource_not_visible`: no such version, or the purge removed it;\n- 422 `request_invalid`: `card_not_usable` (a card the version shows is gone or private), or `pages` `cap` (restoring a deleted page into a full project);\n- 422 `warehouse_not_in_project`: the version's subject is no longer a warehouse the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page;\n- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.\n\nAn AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.",
+    description="Restore a version's name, subject, filters and blocks as the page's next revision; a deleted page comes back. Who sees the page does not change.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, restore it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 404 `resource_not_visible`: no such version, or the purge removed it;\n- 422 `request_invalid`: `card_not_usable` (a card the version shows is gone or private), or `pages` `cap` (restoring a deleted page into a full project);\n- 422 `data_hub_not_in_project`: the version's subject is no longer a data hub the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person's private page;\n- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.\n\nAn AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.",
     project='path:project_id',
     destructive=True,
     idempotent=False,
@@ -923,7 +923,7 @@ PAGE_RUN_CARD = Operation(
     method='post',
     path='/api/insights/projects/{project_id}/pages/{page_id}/cards/{card_id}/run',
     summary='Run Page Card Route',
-    description="Run a card on the caller's own layout of the page, with `filters.range`, else their date range, else the page's.\n\nOpen on the persona Homes and tool pages on every plan, custom dashboards switched off included; any other page\nneeds custom dashboards' read access (404 while it is switched off).\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found` / `resource_not_visible`: no such project or page for the caller;\n- 404 `card_not_found`: the card is not on the caller's layout of the page, or they can't see it;\n- and every refusal a card run answers (`invalid_filter_value`, `warehouse_not_in_project`, ...).",
+    description="Run a card on the caller's own layout of the page, with `filters.range`, else their date range, else the page's.\n\nOpen on the persona Homes and tool pages on every plan, custom dashboards switched off included; any other page\nneeds custom dashboards' read access (404 while it is switched off).\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found` / `resource_not_visible`: no such project or page for the caller;\n- 404 `card_not_found`: the card is not on the caller's layout of the page, or they can't see it;\n- and every refusal a card run answers (`invalid_filter_value`, `data_hub_not_in_project`, ...).",
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -987,7 +987,7 @@ PAGE_SAVE = Operation(
     method='put',
     path='/api/insights/projects/{project_id}/pages/{page_id}',
     summary='Save Project Page',
-    description='Save the page for everyone in the project, as "Edit for everyone" drafted it: its name (null for a Home or tool page), subject, filters and whole project layer, at the revision read. People\'s own layouts stay on top. Saves by the same person and client within ten minutes extend one version.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page\'s creator, save it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 422 `request_invalid`: `name`, `key_layer`, `key_taken`, `not_on_page`, `unknown_block`, `retired_block`, `missing_input`, `invalid_input`, `too_large`, `outside_grid`, `below_min_width`, `below_min_height`, `card_not_usable`, `tool_block_on_page`, `own_tool_block`, `tool_block_not_here`, `blocks` `cap`, `tool_page_subject` (a tool page takes no subject), `agent_built_in`, `agent_personal_only` (only a person hides the agent block);\n- 403 `feature_not_in_plan`: a block it adds or changes needs a feature the plan withholds (`feature`);\n- 422 `warehouse_not_in_project`: the subject is not a warehouse the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person\'s private page;\n- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.\n\nAn AI connector\'s call is checked the same way and answers 202: the change waits for the person to accept it.',
+    description='Save the page for everyone in the project, as "Edit for everyone" drafted it: its name (null for a Home or tool page), subject, filters and whole project layer, at the revision read. People\'s own layouts stay on top. Saves by the same person and client within ten minutes extend one version.\n\n- 403 `project_forbidden`: only people who can edit the project, or a private page\'s creator, save it;\n- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;\n- 422 `request_invalid`: `name`, `key_layer`, `key_taken`, `not_on_page`, `unknown_block`, `retired_block`, `missing_input`, `invalid_input`, `too_large`, `outside_grid`, `below_min_width`, `below_min_height`, `card_not_usable`, `tool_block_on_page`, `own_tool_block`, `tool_block_not_here`, `blocks` `cap`, `tool_page_subject` (a tool page takes no subject), `agent_built_in`, `agent_personal_only` (only a person hides the agent block);\n- 403 `feature_not_in_plan`: a block it adds or changes needs a feature the plan withholds (`feature`);\n- 422 `data_hub_not_in_project`: the subject is not a data hub the project sees;\n- 503 `workspace_unavailable`: the subject cannot be checked now; retry;\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: no such page in the project, or another person\'s private page;\n- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.\n\nAn AI connector\'s call is checked the same way and answers 202: the change waits for the person to accept it.',
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -1046,7 +1046,7 @@ PAGE_SAVE = Operation(
                 location='body',
                 kind='json',
                 required=True,
-                description='The warehouse the page is about, or null; it must be one the project sees.',
+                description='The data hub the page is about, or null; it must be one the project sees.',
                 nullable=True,
             ),
             Param(
@@ -1054,7 +1054,7 @@ PAGE_SAVE = Operation(
                 location='body',
                 kind='json',
                 required=False,
-                description="The page's whole variable list, in order: its `range` date range (no `default`: all time), then any board variable but a warehouse. Absent keeps the page's own, with `filters` setting `range`. A variable deleted or retyped clears its key from everyone's picks.",
+                description="The page's whole variable list, in order: its `range` date range (no `default`: all time), then any board variable but a data hub. Absent keeps the page's own, with `filters` setting `range`. A variable deleted or retyped clears its key from everyone's picks.",
                 nullable=True,
             ),
         ),
@@ -1265,7 +1265,7 @@ PAGE_TOOL = Operation(
     method='get',
     path='/api/insights/projects/{project_id}/pages/tools/{tool}',
     summary='Read Tool Page',
-    description="Read the project's page of a tool (`sources`, `warehouses`, `schema`, `quality`, `reports`) as the caller sees it.\n\nThe answer is `page get`'s, with `tool_of`; its `id` is what the other page commands take.\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: the tool has no page yet;\n- 422 `request_invalid` (`tool`): no such tool.",
+    description="Read the project's page of a tool (`sources`, `data-hubs`, `schema`, `quality`, `reports`) as the caller sees it.\n\nThe answer is `page get`'s, with `tool_of`; its `id` is what the other page commands take.\n\n- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;\n- 404 `project_not_found`: no such project, or the caller cannot view it;\n- 404 `resource_not_visible`: the tool has no page yet;\n- 422 `request_invalid` (`tool`): no such tool.",
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -1286,7 +1286,7 @@ PAGE_TOOL = Operation(
             description='The tool, as its menu key.',
             choices=(
                 'sources',
-                'warehouses',
+                'data-hubs',
                 'schema',
                 'quality',
                 'reports',
@@ -1300,7 +1300,7 @@ PAGE_TOOL = Operation(
         shape='object',
     ),
     examples=(
-        'databurst page tool <project_id> warehouses',
+        'databurst page tool <project_id> data-hubs',
     ),
 )
 

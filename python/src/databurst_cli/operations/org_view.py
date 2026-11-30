@@ -38,7 +38,7 @@ ORG_VIEW_CREATE = Operation(
                 choices=(
                     'home',
                     'sources',
-                    'warehouses',
+                    'data-hubs',
                     'pipelines',
                     'schema',
                     'quality',
@@ -229,7 +229,7 @@ ORG_VIEW_SAVE = Operation(
                 choices=(
                     'home',
                     'sources',
-                    'warehouses',
+                    'data-hubs',
                     'pipelines',
                     'schema',
                     'quality',

@@ -52,7 +52,7 @@ METRICS_LIST = Operation(
     method='get',
     path='/api/semantic/projects/{project_id}/metrics',
     summary='Get Metrics',
-    description='List the metrics you can query, each with its dimensions, grains, warehouses and state.',
+    description='List the metrics you can query, each with its dimensions, grains, data hubs and state.',
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -114,6 +114,14 @@ METRICS_QUERY = Operation(
     body=Body(
         schema='MetricQuery',
         fields=(
+            Param(
+                name='data_hub',
+                location='body',
+                kind='string',
+                required=False,
+                description='Data Hub',
+                nullable=True,
+            ),
             Param(
                 name='dimensions',
                 location='body',
@@ -187,14 +195,6 @@ METRICS_QUERY = Operation(
                 location='body',
                 kind='json',
                 required=False,
-                nullable=True,
-            ),
-            Param(
-                name='warehouse',
-                location='body',
-                kind='string',
-                required=False,
-                description='Warehouse',
                 nullable=True,
             ),
         ),

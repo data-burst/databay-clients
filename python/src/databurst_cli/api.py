@@ -32,6 +32,14 @@ if TYPE_CHECKING:
     from databurst_cli.resources.dashboards_folder import DashboardsFolderResource
     from databurst_cli.resources.dashboards_home import DashboardsHomeResource
     from databurst_cli.resources.dashboards_placement import DashboardsPlacementResource
+    from databurst_cli.resources.data_hub import DataHubResource
+    from databurst_cli.resources.data_hub_access_assignment import DataHubAccessAssignmentResource
+    from databurst_cli.resources.data_hub_access_role import DataHubAccessRoleResource
+    from databurst_cli.resources.data_hub_access_settings import DataHubAccessSettingsResource
+    from databurst_cli.resources.data_hub_login import DataHubLoginResource
+    from databurst_cli.resources.data_hub_principal import DataHubPrincipalResource
+    from databurst_cli.resources.data_hub_service_account import DataHubServiceAccountResource
+    from databurst_cli.resources.data_hub_service_account_credential import DataHubServiceAccountCredentialResource
     from databurst_cli.resources.db import DbResource
     from databurst_cli.resources.db_column import DbColumnResource
     from databurst_cli.resources.docs_article import DocsArticleResource
@@ -98,14 +106,6 @@ if TYPE_CHECKING:
     from databurst_cli.resources.transform_type import TransformTypeResource
     from databurst_cli.resources.usage import UsageResource
     from databurst_cli.resources.view import ViewResource
-    from databurst_cli.resources.warehouse import WarehouseResource
-    from databurst_cli.resources.warehouse_access_assignment import WarehouseAccessAssignmentResource
-    from databurst_cli.resources.warehouse_access_role import WarehouseAccessRoleResource
-    from databurst_cli.resources.warehouse_access_settings import WarehouseAccessSettingsResource
-    from databurst_cli.resources.warehouse_login import WarehouseLoginResource
-    from databurst_cli.resources.warehouse_principal import WarehousePrincipalResource
-    from databurst_cli.resources.warehouse_service_account import WarehouseServiceAccountResource
-    from databurst_cli.resources.warehouse_service_account_credential import WarehouseServiceAccountCredentialResource
 
 
 class Api:
@@ -243,6 +243,54 @@ class Api:
         from databurst_cli.resources.dashboards_placement import DashboardsPlacementResource
 
         return DashboardsPlacementResource(self._session)
+
+    @cached_property
+    def data_hub(self) -> DataHubResource:
+        from databurst_cli.resources.data_hub import DataHubResource
+
+        return DataHubResource(self._session)
+
+    @cached_property
+    def data_hub_access_assignment(self) -> DataHubAccessAssignmentResource:
+        from databurst_cli.resources.data_hub_access_assignment import DataHubAccessAssignmentResource
+
+        return DataHubAccessAssignmentResource(self._session)
+
+    @cached_property
+    def data_hub_access_role(self) -> DataHubAccessRoleResource:
+        from databurst_cli.resources.data_hub_access_role import DataHubAccessRoleResource
+
+        return DataHubAccessRoleResource(self._session)
+
+    @cached_property
+    def data_hub_access_settings(self) -> DataHubAccessSettingsResource:
+        from databurst_cli.resources.data_hub_access_settings import DataHubAccessSettingsResource
+
+        return DataHubAccessSettingsResource(self._session)
+
+    @cached_property
+    def data_hub_login(self) -> DataHubLoginResource:
+        from databurst_cli.resources.data_hub_login import DataHubLoginResource
+
+        return DataHubLoginResource(self._session)
+
+    @cached_property
+    def data_hub_principal(self) -> DataHubPrincipalResource:
+        from databurst_cli.resources.data_hub_principal import DataHubPrincipalResource
+
+        return DataHubPrincipalResource(self._session)
+
+    @cached_property
+    def data_hub_service_account(self) -> DataHubServiceAccountResource:
+        from databurst_cli.resources.data_hub_service_account import DataHubServiceAccountResource
+
+        return DataHubServiceAccountResource(self._session)
+
+    @cached_property
+    def data_hub_service_account_credential(self) -> DataHubServiceAccountCredentialResource:
+        from databurst_cli.resources.data_hub_service_account_credential import DataHubServiceAccountCredentialResource
+
+        return DataHubServiceAccountCredentialResource(self._session)
 
     @cached_property
     def db(self) -> DbResource:
@@ -639,51 +687,3 @@ class Api:
         from databurst_cli.resources.view import ViewResource
 
         return ViewResource(self._session)
-
-    @cached_property
-    def warehouse(self) -> WarehouseResource:
-        from databurst_cli.resources.warehouse import WarehouseResource
-
-        return WarehouseResource(self._session)
-
-    @cached_property
-    def warehouse_access_assignment(self) -> WarehouseAccessAssignmentResource:
-        from databurst_cli.resources.warehouse_access_assignment import WarehouseAccessAssignmentResource
-
-        return WarehouseAccessAssignmentResource(self._session)
-
-    @cached_property
-    def warehouse_access_role(self) -> WarehouseAccessRoleResource:
-        from databurst_cli.resources.warehouse_access_role import WarehouseAccessRoleResource
-
-        return WarehouseAccessRoleResource(self._session)
-
-    @cached_property
-    def warehouse_access_settings(self) -> WarehouseAccessSettingsResource:
-        from databurst_cli.resources.warehouse_access_settings import WarehouseAccessSettingsResource
-
-        return WarehouseAccessSettingsResource(self._session)
-
-    @cached_property
-    def warehouse_login(self) -> WarehouseLoginResource:
-        from databurst_cli.resources.warehouse_login import WarehouseLoginResource
-
-        return WarehouseLoginResource(self._session)
-
-    @cached_property
-    def warehouse_principal(self) -> WarehousePrincipalResource:
-        from databurst_cli.resources.warehouse_principal import WarehousePrincipalResource
-
-        return WarehousePrincipalResource(self._session)
-
-    @cached_property
-    def warehouse_service_account(self) -> WarehouseServiceAccountResource:
-        from databurst_cli.resources.warehouse_service_account import WarehouseServiceAccountResource
-
-        return WarehouseServiceAccountResource(self._session)
-
-    @cached_property
-    def warehouse_service_account_credential(self) -> WarehouseServiceAccountCredentialResource:
-        from databurst_cli.resources.warehouse_service_account_credential import WarehouseServiceAccountCredentialResource
-
-        return WarehouseServiceAccountCredentialResource(self._session)

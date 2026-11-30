@@ -13,7 +13,7 @@ DASHBOARDS_DATASET_LIST = Operation(
     method='get',
     path='/api/insights/projects/{project_id}/datasets',
     summary='List the datasets cards can read',
-    description='List the datasets cards can read as ``ds.<name>``, and whether each landed on the warehouse; never rows.',
+    description='List the datasets cards can read as ``ds.<name>``, and whether each landed on the data hub; never rows.',
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -27,11 +27,11 @@ DASHBOARDS_DATASET_LIST = Operation(
             description='Project Id',
         ),
         Param(
-            name='warehouse_id',
+            name='data_hub_id',
             location='query',
             kind='string',
             required=True,
-            description='A warehouse of the project.',
+            description='A data hub of the project.',
         ),
     ),
     body=None,
@@ -41,7 +41,7 @@ DASHBOARDS_DATASET_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databurst dashboards-dataset list --warehouse-id <warehouse_id>',
+        'databurst dashboards-dataset list --data-hub-id <data_hub_id>',
     ),
 )
 

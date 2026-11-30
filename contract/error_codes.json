@@ -276,6 +276,12 @@
    "side_effects": "partial",
    "max_retries": null
   },
+  "data_hub_version_too_old": {
+   "hint": "Ask support to upgrade the data hub, then restart the pipe, or leave the column out.",
+   "action": "fix_and_retry",
+   "side_effects": "unknown",
+   "max_retries": null
+  },
   "decimal_too_wide": {
    "hint": "Create a new pipe that leaves the column out, or cast it to a narrower type in a view.",
    "action": "fix_and_retry",
@@ -289,7 +295,7 @@
    "max_retries": null
   },
   "dest_unreachable": {
-   "hint": "Retry the pipe; if it keeps failing, check the destination warehouse's connection details.",
+   "hint": "Retry the pipe; if it keeps failing, check the destination data hub's connection details.",
    "action": "retry",
    "side_effects": "unknown",
    "max_retries": 3
@@ -659,17 +665,11 @@
    "action": "retry",
    "side_effects": "unknown",
    "max_retries": 3
-  },
-  "warehouse_version_too_old": {
-   "hint": "Ask support to upgrade the warehouse, then restart the pipe, or leave the column out.",
-   "action": "fix_and_retry",
-   "side_effects": "unknown",
-   "max_retries": null
   }
  },
  "error_codes": {
   "access_capability_unsupported": {
-   "hint": "Remove the columns or row filter, or pick a warehouse that supports them.",
+   "hint": "Remove the columns or row filter, or pick a data hub that supports them.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -681,13 +681,13 @@
    "max_retries": 3
   },
   "access_management_unsupported": {
-   "hint": "Pick a warehouse whose type supports access roles and logins.",
+   "hint": "Pick a data hub whose type supports access roles and logins.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
   "access_pending": {
-   "hint": "Try again in a moment; your warehouse access is still being set up.",
+   "hint": "Try again in a moment; your data hub access is still being set up.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 5
@@ -743,12 +743,6 @@
   "actor_required": {
    "hint": "Name an acting user who belongs to an organization.",
    "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "agent_consent_required": {
-   "hint": "Ask an organization admin to turn on the agent, then try again.",
-   "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
@@ -818,15 +812,15 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "ambiguous_org": {
-   "hint": "Sign in again; if this persists, an operator must remove the extra organization.",
-   "action": "do_first",
+  "ambiguous_data_hub": {
+   "hint": "Name one of the listed data hubs and ask again.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
-  "ambiguous_warehouse": {
-   "hint": "Name one of the listed warehouses and ask again.",
-   "action": "fix_and_retry",
+  "ambiguous_org": {
+   "hint": "Sign in again; if this persists, an operator must remove the extra organization.",
+   "action": "do_first",
    "side_effects": "none",
    "max_retries": null
   },
@@ -891,7 +885,7 @@
    "max_retries": null
   },
   "app_sync_needs_destination": {
-   "hint": "Pick a warehouse for this project, then sync the app again.",
+   "hint": "Pick a data hub for this project, then sync the app again.",
    "action": "do_first",
    "side_effects": "partial",
    "max_retries": null
@@ -1304,6 +1298,12 @@
    "side_effects": "complete",
    "max_retries": null
   },
+  "credential_data_hub_not_granted": {
+   "hint": "Pick a data hub one of your access roles reads, or ask a project admin for a role that reads it.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "credential_key_not_allowed": {
    "hint": "Send only the credential keys this source type accepts.",
    "action": "fix_and_retry",
@@ -1312,12 +1312,6 @@
   },
   "credential_value_blank": {
    "hint": "Fill in every credential value.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "credential_warehouse_not_granted": {
-   "hint": "Pick a warehouse one of your access roles reads, or ask a project admin for a role that reads it.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -1334,14 +1328,14 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "cross_org": {
-   "hint": "Pick a project of your own organization.",
+  "cross_data_hub_reference": {
+   "hint": "Drop the database name before the table.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
-  "cross_warehouse_reference": {
-   "hint": "Drop the database name before the table.",
+  "cross_org": {
+   "hint": "Pick a project of your own organization.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -1381,6 +1375,72 @@
    "action": "retry",
    "side_effects": "none",
    "max_retries": 2
+  },
+  "data_hub_access_unavailable": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
+  },
+  "data_hub_admin_refused": {
+   "hint": "Ask your administrator to check the analytics server's admin account.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_credential_rejected": {
+   "hint": "Ask your org admin to re-run the data hub access reconcile.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_name_unsafe": {
+   "hint": "Ask your administrator to check this data hub's database name.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_not_in_project": {
+   "hint": "Pick a data hub available in this project.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_not_queryable": {
+   "hint": "Pick a managed data hub on your organization's analytics server; only those can be queried.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_not_visible": {
+   "hint": "Pick a data hub from this project's list.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_required": {
+   "hint": "Name one of the project's data hubs.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_setup_invalid": {
+   "hint": "Ask your administrator to fix the data hub settings; retrying will not help.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "data_hub_unavailable": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
+  },
+  "data_hubs_not_ready": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
   },
   "database_connection_failed": {
    "hint": "Check the host, port, credentials and firewall rules for the failure detail names, then try again.",
@@ -1431,13 +1491,13 @@
    "max_retries": null
   },
   "dest_unreachable": {
-   "hint": "Retry; if it keeps failing, check the destination warehouse's connection details.",
+   "hint": "Retry; if it keeps failing, check the destination data hub's connection details.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 3
   },
   "destination_check_refused": {
-   "hint": "Fix the warehouse's connection settings or its user's access as detail says, then retry.",
+   "hint": "Fix the data hub's connection settings or its user's access as detail says, then retry.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -1911,7 +1971,7 @@
    "max_retries": null
   },
   "internal_sink_not_found": {
-   "hint": "Wait for the organization's managed warehouse to be set up; contact support if it does not appear.",
+   "hint": "Wait for the organization's managed data hub to be set up; contact support if it does not appear.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -1995,7 +2055,7 @@
    "max_retries": null
   },
   "invalid_tenant_identifier": {
-   "hint": "Contact support; the organization's name cannot be mapped to a warehouse database.",
+   "hint": "Contact support; the organization's name cannot be mapped to a data hub database.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2055,7 +2115,7 @@
    "max_retries": null
   },
   "landed_tables_unreadable": {
-   "hint": "Fix the warehouse's connection settings or its user's access as detail says, then retry.",
+   "hint": "Fix the data hub's connection settings or its user's access as detail says, then retry.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2091,7 +2151,7 @@
    "max_retries": null
   },
   "lineage_unreadable": {
-   "hint": "Ask your administrator to check the warehouse's query log.",
+   "hint": "Ask your administrator to check the data hub's query log.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2114,7 +2174,7 @@
    "side_effects": "unknown",
    "max_retries": 3
   },
-  "managed_warehouse_sink_locked": {
+  "managed_data_hub_sink_locked": {
    "hint": "Send the request again without sink_db_uuid.",
    "action": "fix_and_retry",
    "side_effects": "none",
@@ -2199,7 +2259,7 @@
    "max_retries": null
   },
   "metric_not_granted": {
-   "hint": "Ask an admin for a warehouse access role that includes this metric.",
+   "hint": "Ask an admin for a data hub access role that includes this metric.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2245,6 +2305,12 @@
    "action": "retry",
    "side_effects": "none",
    "max_retries": 3
+  },
+  "model_data_hub_unusable": {
+   "hint": "Pick a data hub this project uses and that is ready, then save again.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
   },
   "model_in_git": {
    "hint": "Edit this model in its repository; the server syncs the change.",
@@ -2318,12 +2384,6 @@
    "side_effects": "none",
    "max_retries": 3
   },
-  "model_warehouse_unusable": {
-   "hint": "Pick a warehouse this project uses and that is ready, then save again.",
-   "action": "do_first",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "multi_property_off": {
    "hint": "Connect one property per connection.",
    "action": "fix_and_retry",
@@ -2331,19 +2391,19 @@
    "max_retries": null
   },
   "name_collision": {
-   "hint": "Contact support; the warehouse's analytics server name belongs to another warehouse.",
+   "hint": "Contact support; the data hub's analytics server name belongs to another data hub.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
   "name_reserved": {
-   "hint": "Pick another warehouse name.",
+   "hint": "Pick another data hub name.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
   "name_taken": {
-   "hint": "Pick another warehouse name.",
+   "hint": "Pick another data hub name.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2351,6 +2411,12 @@
   "new_columns_unsupported": {
    "hint": "Use add for new columns; asking first is not available for this pipe or organization.",
    "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "no_data_hub_access": {
+   "hint": "Ask a project admin for access to the dashboard's data hub.",
+   "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
@@ -2384,12 +2450,6 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "no_warehouse_access": {
-   "hint": "Ask a project admin for access to the dashboard's warehouse.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "not_blocking": {
    "hint": "Name only checks that block the source.",
    "action": "fix_and_retry",
@@ -2415,7 +2475,7 @@
    "max_retries": null
   },
   "not_retryable": {
-   "hint": "Read status; only a failed warehouse can be retried.",
+   "hint": "Read status; only a failed data hub can be retried.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2612,14 +2672,14 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "organization_required": {
-   "hint": "Ask an admin to add you to an organization, then sign in again.",
+  "organization_data_hub_unmapped": {
+   "hint": "Contact support; the organization maps to no data hub database.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
-  "organization_warehouse_unmapped": {
-   "hint": "Contact support; the organization maps to no warehouse database.",
+  "organization_required": {
+   "hint": "Ask an admin to add you to an organization, then sign in again.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2727,13 +2787,13 @@
    "max_retries": null
   },
   "personal_login_dropping": {
-   "hint": "Your previous login for this warehouse is still being removed; try again in a minute.",
+   "hint": "Your previous login for this data hub is still being removed; try again in a minute.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 3
   },
   "personal_login_exists": {
-   "hint": "Rotate your existing login for this warehouse to get a new password.",
+   "hint": "Rotate your existing login for this data hub to get a new password.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2823,7 +2883,7 @@
    "max_retries": null
   },
   "pipes_present": {
-   "hint": "Delete the pipelines that use the warehouse first.",
+   "hint": "Delete the pipelines that use the data hub first.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -3099,7 +3159,7 @@
    "max_retries": null
   },
   "reader_conflict": {
-   "hint": "Ask your administrator to check this warehouse's reader.",
+   "hint": "Ask your administrator to check this data hub's reader.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -3123,7 +3183,7 @@
    "max_retries": null
   },
   "reader_password_missing": {
-   "hint": "Ask your administrator to rotate this warehouse's reader.",
+   "hint": "Ask your administrator to rotate this data hub's reader.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -3249,7 +3309,7 @@
    "max_retries": null
   },
   "retry_cooldown": {
-   "hint": "Wait retry_after_s, then retry the warehouse.",
+   "hint": "Wait retry_after_s, then retry the data hub.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 1
@@ -3267,7 +3327,7 @@
    "max_retries": null
   },
   "row_count_unavailable": {
-   "hint": "Try again in a moment; until the warehouse answers, the count is unknown.",
+   "hint": "Try again in a moment; until the data hub answers, the count is unknown.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 2
@@ -3279,7 +3339,7 @@
    "max_retries": null
   },
   "rule_built_relation_unknown": {
-   "hint": "Pick a model from the warehouse's built models.",
+   "hint": "Pick a model from the data hub's built models.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3290,14 +3350,26 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "rule_data_hub_not_managed": {
+   "hint": "Pick a managed data hub of your organization.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "rule_data_hub_not_visible": {
+   "hint": "Share the data hub with this project first, or pick one it can see.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "rule_duplicate_table": {
-   "hint": "Name each table once per warehouse in an access role.",
+   "hint": "Name each table once per data hub in an access role.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
   "rule_overlap": {
-   "hint": "Keep either one whole-warehouse rule or table rules for each warehouse in a role.",
+   "hint": "Keep either one rule for the whole data hub or table rules for each data hub in a role.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3309,20 +3381,8 @@
    "max_retries": null
   },
   "rule_table_unknown": {
-   "hint": "Pick a table the warehouse has.",
+   "hint": "Pick a table the data hub has.",
    "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "rule_warehouse_not_managed": {
-   "hint": "Pick a managed warehouse of your organization.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "rule_warehouse_not_visible": {
-   "hint": "Share the warehouse with this project first, or pick one it can see.",
-   "action": "do_first",
    "side_effects": "none",
    "max_retries": null
   },
@@ -3411,7 +3471,7 @@
    "max_retries": null
   },
   "service_credential_exists": {
-   "hint": "Rotate the service account's credential for this warehouse to get a new password.",
+   "hint": "Rotate the service account's credential for this data hub to get a new password.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3627,7 +3687,7 @@
    "max_retries": 1
   },
   "sink_column_type_required": {
-   "hint": "Retry without sink_column_type; the warehouse picks the column type.",
+   "hint": "Retry without sink_column_type; the data hub picks the column type.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3639,13 +3699,13 @@
    "max_retries": null
   },
   "sink_not_found": {
-   "hint": "List the warehouses and pick one you can see.",
+   "hint": "List the data hubs and pick one you can see.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
   "sink_not_ready": {
-   "hint": "Wait until the destination warehouse is ready (retry it if it failed), then create the pipe again.",
+   "hint": "Wait until the destination data hub is ready (retry it if it failed), then create the pipe again.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -3657,7 +3717,7 @@
    "max_retries": 2
   },
   "sink_user_exists": {
-   "hint": "Renew your warehouse user's password instead.",
+   "hint": "Renew your data hub user's password instead.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3771,7 +3831,7 @@
    "max_retries": null
   },
   "source_operation_unsupported": {
-   "hint": "Skip this operation; this source or warehouse type cannot do it.",
+   "hint": "Skip this operation; this source or data hub type cannot do it.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3963,7 +4023,7 @@
    "max_retries": null
   },
   "table_not_found": {
-   "hint": "Pick a table the warehouse has.",
+   "hint": "Pick a table the data hub has.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -4034,6 +4094,18 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "unknown_data_hub": {
+   "hint": "Name only data hubs you have in the SQL.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "unknown_data_hub_schema": {
+   "hint": "Name one of your data hubs in the schema path.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "unknown_dataset": {
    "hint": "Pick a dataset from the dataset list.",
    "action": "fix_and_retry",
@@ -4076,18 +4148,6 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "unknown_warehouse": {
-   "hint": "Name only warehouses you have in the SQL.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "unknown_warehouse_schema": {
-   "hint": "Name one of your warehouses in the schema path.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "unsupported_currency": {
    "hint": "Pick another reporting currency.",
    "action": "fix_and_retry",
@@ -4095,7 +4155,7 @@
    "max_retries": null
   },
   "unsupported_sink": {
-   "hint": "Contact support; this source needs a single-node warehouse, which this deployment does not have.",
+   "hint": "Contact support; this source needs a single-node data hub, which this deployment does not have.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -4147,72 +4207,6 @@
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
-  },
-  "warehouse_access_unavailable": {
-   "hint": "Retry after the Retry-After interval.",
-   "action": "retry",
-   "side_effects": "none",
-   "max_retries": 3
-  },
-  "warehouse_admin_refused": {
-   "hint": "Ask your administrator to check the analytics server's admin account.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_credential_rejected": {
-   "hint": "Ask your org admin to re-run the warehouse access reconcile.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_name_unsafe": {
-   "hint": "Ask your administrator to check this warehouse's database name.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_not_in_project": {
-   "hint": "Pick a warehouse available in this project.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_not_queryable": {
-   "hint": "Pick a managed warehouse on your organization's analytics server; only those can be queried.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_not_visible": {
-   "hint": "Pick a warehouse from this project's list.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_required": {
-   "hint": "Name one of the project's warehouses.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_setup_invalid": {
-   "hint": "Ask your administrator to fix the warehouse settings; retrying will not help.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "warehouse_unavailable": {
-   "hint": "Retry after the Retry-After interval.",
-   "action": "retry",
-   "side_effects": "none",
-   "max_retries": 3
-  },
-  "warehouses_not_ready": {
-   "hint": "Retry after the Retry-After interval.",
-   "action": "retry",
-   "side_effects": "none",
-   "max_retries": 3
   },
   "webhook_body_invalid": {
    "hint": "Send the webhook with every required field.",

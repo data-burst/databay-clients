@@ -39,6 +39,13 @@ DASHBOARDS_CARD_CREATE = Operation(
                 nullable=True,
             ),
             Param(
+                name='data_hub_id',
+                location='body',
+                kind='string',
+                required=True,
+                description="The data hub of the project the card's query runs in.",
+            ),
+            Param(
                 name='spec',
                 location='body',
                 kind='json',
@@ -51,13 +58,6 @@ DASHBOARDS_CARD_CREATE = Operation(
                 kind='string',
                 required=True,
                 description='Title',
-            ),
-            Param(
-                name='warehouse_id',
-                location='body',
-                kind='string',
-                required=True,
-                description="The warehouse of the project the card's query runs in.",
             ),
         ),
     ),
@@ -209,7 +209,7 @@ DASHBOARDS_CARD_LIST = Operation(
     columns=(
         'id',
         'title',
-        'warehouse_id',
+        'data_hub_id',
         'updated_at',
     ),
 )
@@ -243,7 +243,14 @@ DASHBOARDS_CARD_PREVIEW = Operation(
                 location='body',
                 kind='json',
                 required=False,
-                description='Board filters (date_range, select, and at most one warehouse filter whose default is a warehouse of the project); 422 invalid_filters when they do not fit.',
+                description='Board filters (date_range, select, and at most one data hub filter whose default is a data hub of the project); 422 invalid_filters when they do not fit.',
+            ),
+            Param(
+                name='data_hub_id',
+                location='body',
+                kind='string',
+                required=True,
+                description='The data hub of the project the card reads.',
             ),
             Param(
                 name='filters',
@@ -258,13 +265,6 @@ DASHBOARDS_CARD_PREVIEW = Operation(
                 kind='json',
                 required=True,
                 description='A card spec: {spec_version: 1, query: {sql, ...}, chart: {type, ...}}; 422 invalid_spec when it does not fit.',
-            ),
-            Param(
-                name='warehouse_id',
-                location='body',
-                kind='string',
-                required=True,
-                description='The warehouse of the project the card reads.',
             ),
         ),
     ),
@@ -335,7 +335,7 @@ DASHBOARDS_CARD_UPDATE = Operation(
     method='patch',
     path='/api/insights/cards/{card_id}',
     summary='Change a card',
-    description="Change a card's title, query, chart or warehouse, everywhere it sits.",
+    description="Change a card's title, query, chart or data hub, everywhere it sits.",
     project=None,
     destructive=False,
     idempotent=False,
@@ -352,6 +352,14 @@ DASHBOARDS_CARD_UPDATE = Operation(
     body=Body(
         schema='CardPatch',
         fields=(
+            Param(
+                name='data_hub_id',
+                location='body',
+                kind='string',
+                required=False,
+                description="The data hub of the project the card's query runs in.",
+                nullable=True,
+            ),
             Param(
                 name='revision',
                 location='body',
@@ -373,14 +381,6 @@ DASHBOARDS_CARD_UPDATE = Operation(
                 kind='string',
                 required=False,
                 description='Title',
-                nullable=True,
-            ),
-            Param(
-                name='warehouse_id',
-                location='body',
-                kind='string',
-                required=False,
-                description="The warehouse of the project the card's query runs in.",
                 nullable=True,
             ),
         ),
