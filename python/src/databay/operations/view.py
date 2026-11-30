@@ -35,7 +35,7 @@ VIEW_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay view get',
+        'databurst view get',
     ),
     columns=(
         'view_id',
@@ -64,7 +64,7 @@ VIEW_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay view list',
+        'databurst view list',
     ),
 )
 
@@ -99,7 +99,7 @@ VIEW_SELECT = Operation(
         shape='object',
     ),
     examples=(
-        'databay view select --view persona:marketer',
+        'databurst view select --view persona:marketer',
     ),
 )
 

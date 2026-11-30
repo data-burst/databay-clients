@@ -26,7 +26,7 @@ SOURCE_CATALOG_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay source-catalog list',
+        'databurst source-catalog list',
     ),
     columns=(
         'type',
@@ -161,7 +161,7 @@ SOURCE_CATALOG_SETUP_SCRIPT = Operation(
         kind='text',
     ),
     examples=(
-        'databay source-catalog setup-script postgres --username databay --db-name shop --provider rds',
+        'databurst source-catalog setup-script postgres --username databay --db-name shop --provider rds',
     ),
 )
 

@@ -34,7 +34,7 @@ WAREHOUSE_ACCESS_ASSIGNMENT_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-access-assignment list <project_id>',
+        'databurst warehouse-access-assignment list <project_id>',
     ),
     columns=(
         'holder_kind',
@@ -100,7 +100,7 @@ WAREHOUSE_ACCESS_ASSIGNMENT_PREVIEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-assignment preview <project_id> --file preview.json',
+        'databurst warehouse-access-assignment preview <project_id> --file preview.json',
     ),
 )
 
@@ -176,7 +176,7 @@ WAREHOUSE_ACCESS_ASSIGNMENT_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-assignment set <project_id> --file assignment.json',
+        'databurst warehouse-access-assignment set <project_id> --file assignment.json',
     ),
 )
 

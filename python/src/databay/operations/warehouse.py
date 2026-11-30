@@ -37,7 +37,7 @@ WAREHOUSE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse create --name <name>',
+        'databurst warehouse create --name <name>',
     ),
     wait=Wait(
         status_operation='warehouse_get',
@@ -91,7 +91,7 @@ WAREHOUSE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse delete <db_uuid> --yes',
+        'databurst warehouse delete <db_uuid> --yes',
     ),
 )
 
@@ -123,7 +123,7 @@ WAREHOUSE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse get <db_uuid>',
+        'databurst warehouse get <db_uuid>',
     ),
     resumes=Wait(
         status_operation='warehouse_get',
@@ -177,7 +177,7 @@ WAREHOUSE_IMPACT = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse impact <db_uuid>',
+        'databurst warehouse impact <db_uuid>',
     ),
 )
 
@@ -201,7 +201,7 @@ WAREHOUSE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse list',
+        'databurst warehouse list',
     ),
     columns=(
         'uuid',
@@ -249,7 +249,7 @@ WAREHOUSE_RENAME = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse rename <db_uuid> --name marketing',
+        'databurst warehouse rename <db_uuid> --name marketing',
     ),
 )
 
@@ -281,7 +281,7 @@ WAREHOUSE_RETRY = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse retry <db_uuid> --wait',
+        'databurst warehouse retry <db_uuid> --wait',
     ),
     wait=Wait(
         status_operation='warehouse_get',
@@ -327,7 +327,7 @@ WAREHOUSE_STATS = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse stats',
+        'databurst warehouse stats',
     ),
 )
 

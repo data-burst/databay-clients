@@ -27,7 +27,7 @@ ORG_LIST = Operation(
         rows='/organizations',
     ),
     examples=(
-        'databay org list',
+        'databurst org list',
     ),
     columns=(
         'organization',
@@ -45,7 +45,7 @@ ORG_SWITCH = Operation(
     method='put',
     path='/api/auth/me/active-org',
     summary='Put Active Org',
-    description="Store one of the caller's organizations as active; the token in hand still names the previous one.\n\nRefresh the token (refresh-token grant at the identity provider's token endpoint; `databay org switch`\ndoes it) and the new token names this one. Refusals:\n\n- 403 `org_not_member`: the caller does not belong to that organization;\n- 403 `org_disabled`: the organization is disabled, so no token could name it;\n- 403 `api_key_not_allowed`: the caller is an org API key, which belongs to one organization;\n- 503 `auth_unavailable`: the identity provider could not be read or written; retry later;\n- 500 `active_org_not_stored`: the identity provider dropped the choice; nothing was switched.",
+    description="Store one of the caller's organizations as active; the token in hand still names the previous one.\n\nRefresh the token (refresh-token grant at the identity provider's token endpoint; `databurst org switch`\ndoes it) and the new token names this one. Refusals:\n\n- 403 `org_not_member`: the caller does not belong to that organization;\n- 403 `org_disabled`: the organization is disabled, so no token could name it;\n- 403 `api_key_not_allowed`: the caller is an org API key, which belongs to one organization;\n- 503 `auth_unavailable`: the identity provider could not be read or written; retry later;\n- 500 `active_org_not_stored`: the identity provider dropped the choice; nothing was switched.",
     project=None,
     destructive=False,
     idempotent=False,
@@ -69,7 +69,7 @@ ORG_SWITCH = Operation(
         shape='object',
     ),
     examples=(
-        'databay org switch <organization>',
+        'databurst org switch <organization>',
     ),
 )
 

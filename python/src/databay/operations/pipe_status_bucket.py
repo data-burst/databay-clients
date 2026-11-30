@@ -26,7 +26,7 @@ PIPE_STATUS_BUCKET_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-status-bucket list',
+        'databurst pipe-status-bucket list',
     ),
 )
 

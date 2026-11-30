@@ -34,7 +34,7 @@ CANVAS_GRAPH_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas-graph get',
+        'databurst canvas-graph get',
     ),
 )
 
@@ -92,7 +92,7 @@ CANVAS_GRAPH_PUT = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas-graph put --file graph.json --yes',
+        'databurst canvas-graph put --file graph.json --yes',
     ),
 )
 

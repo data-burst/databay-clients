@@ -66,7 +66,7 @@ NLQ_ASK = Operation(
         model='nlq:NlqAskResponse',
     ),
     examples=(
-        'databay nlq ask --database-uuid <db_uuid> --question "How many orders did we get last week?"',
+        'databurst nlq ask --database-uuid <db_uuid> --question "How many orders did we get last week?"',
     ),
 )
 
@@ -90,7 +90,7 @@ NLQ_USAGE = Operation(
         shape='object',
     ),
     examples=(
-        'databay nlq usage',
+        'databurst nlq usage',
     ),
 )
 

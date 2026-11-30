@@ -34,7 +34,7 @@ DASHBOARDS_HOME_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-home get',
+        'databurst dashboards-home get',
     ),
 )
 
@@ -77,7 +77,7 @@ DASHBOARDS_HOME_PIN = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-home pin --card-id <card_id>',
+        'databurst dashboards-home pin --card-id <card_id>',
     ),
 )
 
@@ -121,7 +121,7 @@ DASHBOARDS_HOME_PIN_MANY = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-home pin-many --file <card_ids_json_file>',
+        'databurst dashboards-home pin-many --file <card_ids_json_file>',
     ),
 )
 
@@ -164,7 +164,7 @@ DASHBOARDS_HOME_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-home set --dashboard-id <board_id> --yes',
+        'databurst dashboards-home set --dashboard-id <board_id> --yes',
     ),
 )
 

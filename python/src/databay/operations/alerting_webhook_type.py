@@ -26,7 +26,7 @@ ALERTING_WEBHOOK_TYPE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay alerting-webhook-type list',
+        'databurst alerting-webhook-type list',
     ),
 )
 

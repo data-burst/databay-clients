@@ -26,7 +26,7 @@ PIPE_SOURCE_TYPE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay pipe-source-type list',
+        'databurst pipe-source-type list',
     ),
 )
 

@@ -34,7 +34,7 @@ DOCS_ARTICLE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay docs-article get postgres-setup',
+        'databurst docs-article get postgres-setup',
     ),
 )
 
@@ -58,7 +58,7 @@ DOCS_ARTICLE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay docs-article list',
+        'databurst docs-article list',
     ),
 )
 
@@ -90,7 +90,7 @@ DOCS_ARTICLE_SEARCH = Operation(
         shape='object',
     ),
     examples=(
-        'databay docs-article search --q wal_level',
+        'databurst docs-article search --q wal_level',
     ),
 )
 

@@ -45,7 +45,7 @@ DASHBOARDS_PLACEMENT_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-placement create <board_id> --card-id <card_id>',
+        'databurst dashboards-placement create <board_id> --card-id <card_id>',
     ),
 )
 
@@ -84,7 +84,7 @@ DASHBOARDS_PLACEMENT_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-placement delete <board_id> <card_id>',
+        'databurst dashboards-placement delete <board_id> <card_id>',
     ),
 )
 
@@ -141,7 +141,7 @@ DASHBOARDS_PLACEMENT_RUN = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-placement run <board_id> <card_id>',
+        'databurst dashboards-placement run <board_id> <card_id>',
     ),
 )
 

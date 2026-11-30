@@ -26,7 +26,7 @@ BLOCK_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay block list',
+        'databurst block list',
     ),
 )
 

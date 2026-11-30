@@ -70,7 +70,7 @@ WAREHOUSE_LOGIN_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-login create <project_id> --db-uuid <db_uuid>',
+        'databurst warehouse-login create <project_id> --db-uuid <db_uuid>',
     ),
 )
 
@@ -107,7 +107,7 @@ WAREHOUSE_LOGIN_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay warehouse-login delete <project_id> <principal_id> --yes',
+        'databurst warehouse-login delete <project_id> <principal_id> --yes',
     ),
 )
 
@@ -139,7 +139,7 @@ WAREHOUSE_LOGIN_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-login list <project_id>',
+        'databurst warehouse-login list <project_id>',
     ),
     columns=(
         'principal_id',
@@ -170,7 +170,7 @@ WAREHOUSE_LOGIN_LIST_MINE = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-login list-mine',
+        'databurst warehouse-login list-mine',
     ),
     columns=(
         'principal_id',
@@ -202,7 +202,7 @@ WAREHOUSE_LOGIN_POLICY = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-login policy',
+        'databurst warehouse-login policy',
     ),
 )
 
@@ -253,7 +253,7 @@ WAREHOUSE_LOGIN_ROTATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-login rotate <project_id> <principal_id> --yes',
+        'databurst warehouse-login rotate <project_id> <principal_id> --yes',
     ),
 )
 
@@ -313,7 +313,7 @@ WAREHOUSE_LOGIN_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z',
+        'databurst warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z',
     ),
 )
 

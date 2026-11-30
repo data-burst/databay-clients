@@ -68,7 +68,7 @@ DASHBOARDS_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards create --name <name>',
+        'databurst dashboards create --name <name>',
     ),
 )
 
@@ -105,7 +105,7 @@ DASHBOARDS_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay dashboards delete <board_id> --revision <revision> --yes',
+        'databurst dashboards delete <board_id> --revision <revision> --yes',
     ),
 )
 
@@ -157,7 +157,7 @@ DASHBOARDS_DUPLICATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards duplicate <board_id> --name <name>',
+        'databurst dashboards duplicate <board_id> --name <name>',
     ),
 )
 
@@ -189,7 +189,7 @@ DASHBOARDS_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards get <board_id>',
+        'databurst dashboards get <board_id>',
     ),
 )
 
@@ -221,7 +221,7 @@ DASHBOARDS_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards list',
+        'databurst dashboards list',
     ),
 )
 
@@ -301,7 +301,7 @@ DASHBOARDS_REPLACE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards replace <board_id> --file <board_json_file> --yes',
+        'databurst dashboards replace <board_id> --file <board_json_file> --yes',
     ),
 )
 
@@ -351,7 +351,7 @@ DASHBOARDS_RUN = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards run <board_id>',
+        'databurst dashboards run <board_id>',
     ),
 )
 
@@ -425,7 +425,7 @@ DASHBOARDS_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards update <board_id> --revision <revision> --name <name>',
+        'databurst dashboards update <board_id> --revision <revision> --name <name>',
     ),
 )
 

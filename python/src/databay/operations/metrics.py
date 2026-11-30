@@ -41,7 +41,7 @@ METRICS_DESCRIBE = Operation(
         shape='object',
     ),
     examples=(
-        'databay metrics describe net_sales',
+        'databurst metrics describe net_sales',
     ),
 )
 
@@ -73,7 +73,7 @@ METRICS_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay metrics list',
+        'databurst metrics list',
     ),
 )
 
@@ -205,9 +205,9 @@ METRICS_QUERY = Operation(
         shape='object',
     ),
     examples=(
-        'databay metrics query net_sales --grain day --last 30d',
-        'databay metrics query channel_sessions --by channel --grain week --last 90d --where channel=Direct',
-        'databay metrics query net_sales --grain day --last 30d --explain',
+        'databurst metrics query net_sales --grain day --last 30d',
+        'databurst metrics query channel_sessions --by channel --grain week --last 90d --where channel=Direct',
+        'databurst metrics query net_sales --grain day --last 30d --explain',
     ),
 )
 

@@ -56,7 +56,7 @@ API_KEY_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key create --name ci-nightly --role reader --project-ids <project_id>',
+        'databurst api-key create --name ci-nightly --role reader --project-ids <project_id>',
     ),
 )
 
@@ -88,7 +88,7 @@ API_KEY_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key get <key_id>',
+        'databurst api-key get <key_id>',
     ),
 )
 
@@ -113,7 +113,7 @@ API_KEY_LIST = Operation(
         rows='/keys',
     ),
     examples=(
-        'databay api-key list',
+        'databurst api-key list',
     ),
     columns=(
         'id',
@@ -153,7 +153,7 @@ API_KEY_REVOKE = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key revoke <key_id> --yes',
+        'databurst api-key revoke <key_id> --yes',
     ),
 )
 
@@ -185,7 +185,7 @@ API_KEY_ROTATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key rotate <key_id> --yes',
+        'databurst api-key rotate <key_id> --yes',
     ),
 )
 

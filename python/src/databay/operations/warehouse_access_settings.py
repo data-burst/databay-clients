@@ -34,7 +34,7 @@ WAREHOUSE_ACCESS_SETTINGS_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-settings get <project_id>',
+        'databurst warehouse-access-settings get <project_id>',
     ),
 )
 
@@ -66,7 +66,7 @@ WAREHOUSE_ACCESS_SETTINGS_GET_DEFAULT_ROLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-settings get-default-role <project_id>',
+        'databurst warehouse-access-settings get-default-role <project_id>',
     ),
 )
 
@@ -109,7 +109,7 @@ WAREHOUSE_ACCESS_SETTINGS_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-settings set <project_id> --personal-logins-enabled --yes',
+        'databurst warehouse-access-settings set <project_id> --personal-logins-enabled --yes',
     ),
 )
 
@@ -160,7 +160,7 @@ WAREHOUSE_ACCESS_SETTINGS_SET_DEFAULT_ROLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-settings set-default-role <project_id> --file default-role.json',
+        'databurst warehouse-access-settings set-default-role <project_id> --file default-role.json',
     ),
 )
 

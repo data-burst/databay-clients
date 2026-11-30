@@ -34,7 +34,7 @@ DB_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay db delete <db_uuid> --yes',
+        'databurst db delete <db_uuid> --yes',
     ),
 )
 
@@ -66,7 +66,7 @@ DB_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay db get <db_uuid>',
+        'databurst db get <db_uuid>',
     ),
 )
 
@@ -98,7 +98,7 @@ DB_GET_BY_NAME = Operation(
         shape='object',
     ),
     examples=(
-        'databay db get-by-name analytics',
+        'databurst db get-by-name analytics',
     ),
 )
 
@@ -122,7 +122,7 @@ DB_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay db list',
+        'databurst db list',
     ),
     columns=(
         'uuid',

@@ -26,7 +26,7 @@ INSTAGRAM_SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay instagram-source list',
+        'databurst instagram-source list',
     ),
     columns=(
         'uuid',

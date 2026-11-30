@@ -45,7 +45,7 @@ SQL_EXECUTE = Operation(
         shape='object',
     ),
     examples=(
-        'databay sql --db <db_uuid> "select count(*) from analytics.orders"',
+        'databurst sql --db <db_uuid> "select count(*) from analytics.orders"',
     ),
 )
 

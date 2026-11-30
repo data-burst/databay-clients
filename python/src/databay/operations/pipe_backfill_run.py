@@ -63,7 +63,7 @@ PIPE_BACKFILL_RUN_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-backfill-run list <pipe_uuid>',
+        'databurst pipe-backfill-run list <pipe_uuid>',
     ),
 )
 

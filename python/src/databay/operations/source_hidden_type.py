@@ -86,7 +86,7 @@ SOURCE_HIDDEN_TYPE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-hidden-type list --type shopify --type ga4',
+        'databurst source-hidden-type list --type shopify --type ga4',
     ),
 )
 

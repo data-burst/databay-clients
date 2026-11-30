@@ -49,7 +49,7 @@ SOURCE_PUBLICATION_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-publication check <source_uuid> --publication-mode customer_managed',
+        'databurst source-publication check <source_uuid> --publication-mode customer_managed',
     ),
 )
 
@@ -81,7 +81,7 @@ SOURCE_PUBLICATION_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-publication get <source_uuid>',
+        'databurst source-publication get <source_uuid>',
     ),
 )
 
@@ -128,7 +128,7 @@ SOURCE_PUBLICATION_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-publication set <source_uuid> --publication-mode customer_managed',
+        'databurst source-publication set <source_uuid> --publication-mode customer_managed',
     ),
 )
 

@@ -26,7 +26,7 @@ PROVISIONING_STATUS = Operation(
         shape='object',
     ),
     examples=(
-        'databay provisioning status',
+        'databurst provisioning status',
     ),
 )
 

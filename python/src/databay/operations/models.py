@@ -37,7 +37,7 @@ MODELS_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay models check --ref main',
+        'databurst models check --ref main',
     ),
     columns=(
         'commit',
@@ -75,7 +75,7 @@ MODELS_SYNC = Operation(
         shape='object',
     ),
     examples=(
-        'databay models sync',
+        'databurst models sync',
     ),
     columns=(
         'applied_commit',
@@ -104,7 +104,7 @@ MODELS_SYNC_STATUS = Operation(
         shape='object',
     ),
     examples=(
-        'databay models sync-status',
+        'databurst models sync-status',
     ),
     columns=(
         'repo_url',

@@ -27,7 +27,7 @@ APP_SIGN_IN_LIST = Operation(
         rows='/apps',
     ),
     examples=(
-        'databay app-sign-in list',
+        'databurst app-sign-in list',
     ),
     columns=(
         'app',

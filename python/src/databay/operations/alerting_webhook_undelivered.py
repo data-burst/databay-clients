@@ -34,7 +34,7 @@ ALERTING_WEBHOOK_UNDELIVERED_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay alerting-webhook-undelivered list --include-replayed',
+        'databurst alerting-webhook-undelivered list --include-replayed',
     ),
 )
 
@@ -64,7 +64,7 @@ ALERTING_WEBHOOK_UNDELIVERED_REPLAY = Operation(
         kind='empty',
     ),
     examples=(
-        'databay alerting-webhook-undelivered replay <alert_uuid>',
+        'databurst alerting-webhook-undelivered replay <alert_uuid>',
     ),
 )
 

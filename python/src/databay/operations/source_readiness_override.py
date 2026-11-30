@@ -34,7 +34,7 @@ SOURCE_READINESS_OVERRIDE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-readiness-override delete <source_uuid> --yes',
+        'databurst source-readiness-override delete <source_uuid> --yes',
     ),
 )
 
@@ -86,7 +86,7 @@ SOURCE_READINESS_OVERRIDE_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-readiness-override set <source_uuid> --reason "checked REPLICA IDENTITY by hand"',
+        'databurst source-readiness-override set <source_uuid> --reason "checked REPLICA IDENTITY by hand"',
     ),
 )
 

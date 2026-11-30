@@ -26,7 +26,7 @@ PLAN_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay plan list',
+        'databurst plan list',
     ),
 )
 

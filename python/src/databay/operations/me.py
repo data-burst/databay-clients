@@ -48,7 +48,7 @@ ME_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay me get',
+        'databurst me get',
     ),
 )
 

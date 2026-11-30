@@ -21095,6 +21095,11 @@
       "title": "Plans",
       "type": "array"
      },
+     "signup_plan": {
+      "description": "The plan key every new organization starts on; sign-up sends it where no plan choice is shown.",
+      "title": "Signup Plan",
+      "type": "string"
+     },
      "trial_days": {
       "anyOf": [
        {
@@ -21108,7 +21113,7 @@
       "title": "Trial Days"
      },
      "trial_mode": {
-      "description": "free_month: an org admin starts one free cycle; trial: a trial from sign-up, a card due after trial_days.",
+      "description": "free_month: an org admin starts one free cycle; trial: an org admin starts a trial from the free plan, a card due after trial_days.",
       "enum": [
        "free_month",
        "trial"
@@ -21126,7 +21131,8 @@
      "plans",
      "trial_mode",
      "trial_days",
-     "trial_plan"
+     "trial_plan",
+     "signup_plan"
     ],
     "title": "PublicPlans",
     "type": "object"
@@ -26042,7 +26048,7 @@
   }
  },
  "info": {
-  "title": "Databay client API (core)",
+  "title": "Databurst client API (core)",
   "version": "unreleased"
  },
  "openapi": "3.1.0",
@@ -26086,7 +26092,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay api-key list"
+      "databurst api-key list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26167,7 +26173,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay api-key create --name ci-nightly --role reader --project-ids <project_id>"
+      "databurst api-key create --name ci-nightly --role reader --project-ids <project_id>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -26231,7 +26237,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay api-key revoke <key_id> --yes"
+      "databurst api-key revoke <key_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26292,7 +26298,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay api-key get <key_id>"
+      "databurst api-key get <key_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26367,7 +26373,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay api-key-project remove <key_id> <project_id> --yes"
+      "databurst api-key-project remove <key_id> <project_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26441,7 +26447,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay api-key-project add <key_id> <project_id>"
+      "databurst api-key-project add <key_id> <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26517,7 +26523,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay api-key-project bi-connection <key_id> <project_id>"
+      "databurst api-key-project bi-connection <key_id> <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26582,7 +26588,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay api-key rotate <key_id> --yes"
+      "databurst api-key rotate <key_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26669,7 +26675,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay me get"
+      "databurst me get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26680,7 +26686,7 @@
   },
   "/api/auth/me/active-org": {
    "put": {
-    "description": "Store one of the caller's organizations as active; the token in hand still names the previous one.\n\nRefresh the token (refresh-token grant at the identity provider's token endpoint; `databay org switch`\ndoes it) and the new token names this one. Refusals:\n\n- 403 `org_not_member`: the caller does not belong to that organization;\n- 403 `org_disabled`: the organization is disabled, so no token could name it;\n- 403 `api_key_not_allowed`: the caller is an org API key, which belongs to one organization;\n- 503 `auth_unavailable`: the identity provider could not be read or written; retry later;\n- 500 `active_org_not_stored`: the identity provider dropped the choice; nothing was switched.",
+    "description": "Store one of the caller's organizations as active; the token in hand still names the previous one.\n\nRefresh the token (refresh-token grant at the identity provider's token endpoint; `databurst org switch`\ndoes it) and the new token names this one. Refusals:\n\n- 403 `org_not_member`: the caller does not belong to that organization;\n- 403 `org_disabled`: the organization is disabled, so no token could name it;\n- 403 `api_key_not_allowed`: the caller is an org API key, which belongs to one organization;\n- 503 `auth_unavailable`: the identity provider could not be read or written; retry later;\n- 500 `active_org_not_stored`: the identity provider dropped the choice; nothing was switched.",
     "operationId": "org_switch",
     "requestBody": {
      "content": {
@@ -26730,7 +26736,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org switch <organization>"
+      "databurst org switch <organization>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26777,7 +26783,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay org list"
+      "databurst org list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26817,7 +26823,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay provisioning status"
+      "databurst provisioning status"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26857,7 +26863,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-member list"
+      "databurst org-member list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -26938,7 +26944,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-member add --email ana@example.com --role editor"
+      "databurst org-member add --email ana@example.com --role editor"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -27020,7 +27026,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay org-member remove <user_id>"
+      "databurst org-member remove <user_id>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -27112,7 +27118,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay org-member set-role <user_id> --role reader"
+      "databurst org-member set-role <user_id> --role reader"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -27173,7 +27179,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay app-sync list"
+      "databurst app-sync list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27272,7 +27278,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source sync-app <source_uuid> --acknowledge-org-visible false"
+      "databurst source sync-app <source_uuid> --acknowledge-org-visible false"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27358,7 +27364,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay backfill-run create --pipe-uuid <pipe_uuid> --yes"
+      "databurst backfill-run create --pipe-uuid <pipe_uuid> --yes"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -27423,7 +27429,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay backfill-reason-code list"
+      "databurst backfill-reason-code list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27527,8 +27533,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay backfill-run list",
-      "databay backfill-run list --state running"
+      "databurst backfill-run list",
+      "databurst backfill-run list --state running"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27593,7 +27599,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay backfill-run cancel <run_uuid> --yes"
+      "databurst backfill-run cancel <run_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27656,7 +27662,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay backfill-run get <run_uuid>"
+      "databurst backfill-run get <run_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27700,7 +27706,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas list"
+      "databurst canvas list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27770,7 +27776,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas activate --revision 7 --item-ids <item_id>"
+      "databurst canvas activate --revision 7 --item-ids <item_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27831,7 +27837,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas-graph get"
+      "databurst canvas-graph get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27916,7 +27922,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay canvas-graph put --file graph.json --yes"
+      "databurst canvas-graph put --file graph.json --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -27990,7 +27996,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas-table-check start --source-id <source_id> --file <file>"
+      "databurst canvas-table-check start --source-id <source_id> --file <file>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28061,7 +28067,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas-table-check get <project_id> <run_id>"
+      "databurst canvas-table-check get <project_id> <run_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28123,7 +28129,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay canvas volumes"
+      "databurst canvas volumes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28415,8 +28421,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe list",
-      "databay pipe list --status error"
+      "databurst pipe list",
+      "databurst pipe list --status error"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28508,7 +28514,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders"
+      "databurst pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -28603,7 +28609,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-leftover list"
+      "databurst pipe-leftover list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28665,7 +28671,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-leftover check <leftover_id>"
+      "databurst pipe-leftover check <leftover_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28726,7 +28732,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-leftover dismiss <leftover_id>"
+      "databurst pipe-leftover dismiss <leftover_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28814,7 +28820,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-stuck-delete list --source-id <source_id>"
+      "databurst pipe-stuck-delete list --source-id <source_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28880,7 +28886,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-config-option get --source-type postgres"
+      "databurst pipe-config-option get --source-type postgres"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -28947,7 +28953,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay sink-data-type list <db_uuid>"
+      "databurst sink-data-type list <db_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29009,7 +29015,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-destination check --file check.json"
+      "databurst pipe-destination check --file check.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29154,7 +29160,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-destination preview --source-id <uuid> --schema-name public --table-name orders"
+      "databurst pipe-destination preview --source-id <uuid> --schema-name public --table-name orders"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29252,7 +29258,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe rollup --by source --keys <source_id>"
+      "databurst pipe rollup --by source --keys <source_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29299,7 +29305,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-source-type list"
+      "databurst pipe-source-type list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29341,7 +29347,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-status-bucket list"
+      "databurst pipe-status-bucket list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29416,8 +29422,8 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe delete <pipe_uuid> --yes",
-      "databay pipe delete <pipe_uuid> --yes --drop-destination"
+      "databurst pipe delete <pipe_uuid> --yes",
+      "databurst pipe delete <pipe_uuid> --yes --drop-destination"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29477,7 +29483,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe get <pipe_uuid>"
+      "databurst pipe get <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29548,7 +29554,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe update <pipe_uuid> --new-columns ask"
+      "databurst pipe update <pipe_uuid> --new-columns ask"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29663,7 +29669,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-backfill-run list <pipe_uuid>"
+      "databurst pipe-backfill-run list <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29726,7 +29732,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe-destination get <pipe_uuid>"
+      "databurst pipe-destination get <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29814,7 +29820,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe move <pipe_uuid> --target-project-id <project_id> --yes"
+      "databurst pipe move <pipe_uuid> --target-project-id <project_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29876,7 +29882,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe pause <pipe_uuid> --yes"
+      "databurst pipe pause <pipe_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -29958,7 +29964,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes"
+      "databurst pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -30021,7 +30027,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe restart <pipe_uuid> --yes"
+      "databurst pipe restart <pipe_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30084,7 +30090,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe resume <pipe_uuid>"
+      "databurst pipe resume <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30147,7 +30153,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay pipe retry <pipe_uuid> --yes"
+      "databurst pipe retry <pipe_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30234,7 +30240,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay pipe status <pipe_uuid>"
+      "databurst pipe status <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30280,7 +30286,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay transform-type list"
+      "databurst transform-type list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30359,7 +30365,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook notify --title \"Nightly load done\" --body \"orders: 1200 rows\" --tags pipe-lifecycle"
+      "databurst alerting-webhook notify --title \"Nightly load done\" --body \"orders: 1200 rows\" --tags pipe-lifecycle"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30429,7 +30435,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook-undelivered list --include-replayed"
+      "databurst alerting-webhook-undelivered list --include-replayed"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30488,7 +30494,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook-undelivered replay <alert_uuid>"
+      "databurst alerting-webhook-undelivered replay <alert_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30540,7 +30546,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook list"
+      "databurst alerting-webhook list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30624,7 +30630,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook create --type discord --name <name> --url-env <url_env>"
+      "databurst alerting-webhook create --type discord --name <name> --url-env <url_env>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -30670,7 +30676,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook-tag list"
+      "databurst alerting-webhook-tag list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30714,7 +30720,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook-type list"
+      "databurst alerting-webhook-type list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30770,7 +30776,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay alerting-webhook delete <webhook_uuid> --yes"
+      "databurst alerting-webhook delete <webhook_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30833,7 +30839,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay alerting-webhook get <webhook_uuid>"
+      "databurst alerting-webhook get <webhook_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30908,7 +30914,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes"
+      "databurst alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -30978,7 +30984,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay announcement list --locale en"
+      "databurst announcement list --locale en"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31010,7 +31016,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay announcement mark-all-read"
+      "databurst announcement mark-all-read"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31064,7 +31070,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay announcement mark-unread <announcement_uuid>"
+      "databurst announcement mark-unread <announcement_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31116,7 +31122,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay announcement mark-read <announcement_uuid>"
+      "databurst announcement mark-read <announcement_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31159,7 +31165,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay app-sign-in list"
+      "databurst app-sign-in list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31243,7 +31249,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay connect-link create --app google_ads"
+      "databurst connect-link create --app google_ads"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -31319,7 +31325,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay connect-link get <link_id>"
+      "databurst connect-link get <link_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31367,7 +31373,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse list"
+      "databurst warehouse list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31448,7 +31454,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse create --name <name>"
+      "databurst warehouse create --name <name>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -31509,7 +31515,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse stats"
+      "databurst warehouse stats"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31573,7 +31579,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse delete <db_uuid> --yes"
+      "databurst warehouse delete <db_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31634,7 +31640,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse get <db_uuid>"
+      "databurst warehouse get <db_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31706,7 +31712,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse rename <db_uuid> --name marketing"
+      "databurst warehouse rename <db_uuid> --name marketing"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31770,7 +31776,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse impact <db_uuid>"
+      "databurst warehouse impact <db_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31834,7 +31840,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse retry <db_uuid> --wait"
+      "databurst warehouse retry <db_uuid> --wait"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31905,7 +31911,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay db list"
+      "databurst db list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -31969,7 +31975,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay db get-by-name analytics"
+      "databurst db get-by-name analytics"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32037,7 +32043,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay db delete <db_uuid> --yes"
+      "databurst db delete <db_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32100,7 +32106,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay db get <db_uuid>"
+      "databurst db get <db_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32191,7 +32197,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay db-column list <db_uuid> analytics orders"
+      "databurst db-column list <db_uuid> analytics orders"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32250,7 +32256,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay docs-article get postgres-setup"
+      "databurst docs-article get postgres-setup"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32286,7 +32292,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay docs-article list"
+      "databurst docs-article list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32347,7 +32353,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay docs-article search --q wal_level"
+      "databurst docs-article search --q wal_level"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32383,7 +32389,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay feature list"
+      "databurst feature list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32431,7 +32437,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay google-ads-source list"
+      "databurst google-ads-source list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32479,7 +32485,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay google-analytics-source list"
+      "databurst google-analytics-source list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32528,7 +32534,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay instagram-source list"
+      "databurst instagram-source list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32589,7 +32595,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN"
+      "databurst instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32637,7 +32643,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay linkedin-source list"
+      "databurst linkedin-source list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32698,7 +32704,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN"
+      "databurst linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32746,7 +32752,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay meta-ads-source list"
+      "databurst meta-ads-source list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32787,7 +32793,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay notebook-credential issue"
+      "databurst notebook-credential issue"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32859,8 +32865,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay notebook-credential get-binding",
-      "databay notebook-credential get-binding --project-id <project_id>"
+      "databurst notebook-credential get-binding",
+      "databurst notebook-credential get-binding --project-id <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32900,7 +32906,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay notebook-credential renew --yes"
+      "databurst notebook-credential renew --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -32945,7 +32951,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay org-settings get-app-sync"
+      "databurst org-settings get-app-sync"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33013,7 +33019,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-settings set-app-sync --app-sync on"
+      "databurst org-settings set-app-sync --app-sync on"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33085,7 +33091,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-assignment list <project_id>"
+      "databurst warehouse-access-assignment list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33160,7 +33166,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-assignment set <project_id> --file assignment.json"
+      "databurst warehouse-access-assignment set <project_id> --file assignment.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33224,7 +33230,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-settings get-default-role <project_id>"
+      "databurst warehouse-access-settings get-default-role <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33296,7 +33302,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-settings set-default-role <project_id> --file default-role.json"
+      "databurst warehouse-access-settings set-default-role <project_id> --file default-role.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33370,7 +33376,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-principal list-project <project_id>"
+      "databurst warehouse-principal list-project <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33446,7 +33452,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role list-mine <project_id>"
+      "databurst warehouse-access-role list-mine <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33520,7 +33526,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-login list <project_id>"
+      "databurst warehouse-login list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33615,7 +33621,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-login create <project_id> --db-uuid <db_uuid>"
+      "databurst warehouse-login create <project_id> --db-uuid <db_uuid>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -33683,7 +33689,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-login delete <project_id> <principal_id> --yes"
+      "databurst warehouse-login delete <project_id> <principal_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33766,7 +33772,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z"
+      "databurst warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -33878,7 +33884,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-login rotate <project_id> <principal_id> --yes"
+      "databurst warehouse-login rotate <project_id> <principal_id> --yes"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -33955,7 +33961,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-assignment preview <project_id> --file preview.json"
+      "databurst warehouse-access-assignment preview <project_id> --file preview.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34040,7 +34046,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-principal disable <project_id> <principal_id> --reason \"left the team\" --yes"
+      "databurst warehouse-principal disable <project_id> <principal_id> --reason \"left the team\" --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34115,7 +34121,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-principal enable <project_id> <principal_id>"
+      "databurst warehouse-principal enable <project_id> <principal_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34188,7 +34194,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role list <project_id>"
+      "databurst warehouse-access-role list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34280,7 +34286,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role create <project_id> --name analysts"
+      "databurst warehouse-access-role create <project_id> --name analysts"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -34348,7 +34354,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-access-role delete <project_id> <role_id> --yes"
+      "databurst warehouse-access-role delete <project_id> <role_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34431,7 +34437,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role update <project_id> <role_id> --name finance --revision 1"
+      "databurst warehouse-access-role update <project_id> <role_id> --name finance --revision 1"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34506,7 +34512,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role get-metrics <project_id> <role_id>"
+      "databurst warehouse-access-role get-metrics <project_id> <role_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34592,7 +34598,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json"
+      "databurst warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34680,7 +34686,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role set-rules <project_id> <role_id> --file rules.json"
+      "databurst warehouse-access-role set-rules <project_id> <role_id> --file rules.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34768,7 +34774,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes"
+      "databurst warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34841,7 +34847,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account list <project_id>"
+      "databurst warehouse-service-account list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -34936,7 +34942,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account create <project_id> --file service-account.json"
+      "databurst warehouse-service-account create <project_id> --file service-account.json"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -35004,7 +35010,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-service-account delete <project_id> <service_account_id> --yes"
+      "databurst warehouse-service-account delete <project_id> <service_account_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35087,7 +35093,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account update <project_id> <service_account_id> --name reporting"
+      "databurst warehouse-service-account update <project_id> <service_account_id> --name reporting"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35172,7 +35178,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account-credential list <project_id> <service_account_id>"
+      "databurst warehouse-service-account-credential list <project_id> <service_account_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35278,7 +35284,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>"
+      "databurst warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -35357,7 +35363,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes"
+      "databurst warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35451,7 +35457,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json"
+      "databurst warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35557,7 +35563,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes"
+      "databurst warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -35621,7 +35627,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-settings get <project_id>"
+      "databurst warehouse-access-settings get <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35693,7 +35699,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay warehouse-access-settings set <project_id> --personal-logins-enabled --yes"
+      "databurst warehouse-access-settings set <project_id> --personal-logins-enabled --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35767,7 +35773,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-access-role list-tables <project_id> <db_uuid>"
+      "databurst warehouse-access-role list-tables <project_id> <db_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35809,7 +35815,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay provision ensure-defaults"
+      "databurst provision ensure-defaults"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35845,7 +35851,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay registry get"
+      "databurst registry get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35893,7 +35899,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay shopify-store list"
+      "databurst shopify-store list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -35944,8 +35950,8 @@
      ],
      "destructive": false,
      "examples": [
-      "databay source list",
-      "databay source list --project <project_id>"
+      "databurst source list",
+      "databurst source list --project <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36034,16 +36040,16 @@
      ],
      "destructive": false,
      "examples": [
-      "databay source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
-      "databay source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
-      "databay source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
-      "databay source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
-      "databay source create shopify --name <name> --access-token-env <access_token_env>",
-      "databay source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>",
-      "databay source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>",
-      "databay source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>",
-      "databay source create instagram --name <name> --access-token-env <access_token_env>",
-      "databay source create linkedin_pages --name <name> --access-token-env <access_token_env>"
+      "databurst source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
+      "databurst source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
+      "databurst source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
+      "databurst source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>",
+      "databurst source create shopify --name <name> --access-token-env <access_token_env>",
+      "databurst source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>",
+      "databurst source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>",
+      "databurst source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>",
+      "databurst source create instagram --name <name> --access-token-env <access_token_env>",
+      "databurst source create linkedin_pages --name <name> --access-token-env <access_token_env>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -36093,7 +36099,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay source-catalog list"
+      "databurst source-catalog list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36228,7 +36234,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-catalog setup-script postgres --username databay --db-name shop --provider rds"
+      "databurst source-catalog setup-script postgres --username databay --db-name shop --provider rds"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36313,8 +36319,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-check-run start --source-id <source_id> --active-probes",
-      "databay source-check-run start --file <file>"
+      "databurst source-check-run start --source-id <source_id> --active-probes",
+      "databurst source-check-run start --file <file>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -36379,7 +36385,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-check-run get <run_id>"
+      "databurst source-check-run get <run_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36448,7 +36454,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-hidden-type list --type shopify --type ga4"
+      "databurst source-hidden-type list --type shopify --type ga4"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36511,7 +36517,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-name check --name <name>"
+      "databurst source-name check --name <name>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36617,7 +36623,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD"
+      "databurst source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36683,7 +36689,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source delete <source_uuid> --yes"
+      "databurst source delete <source_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36746,7 +36752,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source get <source_uuid>"
+      "databurst source get <source_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36831,8 +36837,8 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source update <source_uuid> --name \"Orders replica\" --yes",
-      "databay source update <source_uuid> --password-env PGPASSWORD --yes"
+      "databurst source update <source_uuid> --name \"Orders replica\" --yes",
+      "databurst source update <source_uuid> --password-env PGPASSWORD --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36897,7 +36903,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source cascade-delete <source_uuid> --yes"
+      "databurst source cascade-delete <source_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -36970,7 +36976,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-check-run latest <source_uuid>"
+      "databurst source-check-run latest <source_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37092,7 +37098,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-check-run tables <source_uuid> <run_id> --group in"
+      "databurst source-check-run tables <source_uuid> <run_id> --group in"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37169,7 +37175,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source renew-credentials <source_uuid> --credentials-stdin --yes"
+      "databurst source renew-credentials <source_uuid> --credentials-stdin --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37234,7 +37240,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source force-delete <source_uuid> --yes"
+      "databurst source force-delete <source_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37325,7 +37331,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-pipe list <source_uuid> --page 2 --page-size 50"
+      "databurst source-pipe list <source_uuid> --page 2 --page-size 50"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37390,7 +37396,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source recheck <source_uuid>"
+      "databurst source recheck <source_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37464,7 +37470,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-publication get <source_uuid>"
+      "databurst source-publication get <source_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37539,7 +37545,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-publication set <source_uuid> --publication-mode customer_managed"
+      "databurst source-publication set <source_uuid> --publication-mode customer_managed"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37616,7 +37622,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-publication check <source_uuid> --publication-mode customer_managed"
+      "databurst source-publication check <source_uuid> --publication-mode customer_managed"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37681,7 +37687,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay source-readiness-override delete <source_uuid> --yes"
+      "databurst source-readiness-override delete <source_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37756,7 +37762,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-readiness-override set <source_uuid> --reason \"checked REPLICA IDENTITY by hand\""
+      "databurst source-readiness-override set <source_uuid> --reason \"checked REPLICA IDENTITY by hand\""
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37830,7 +37836,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-table check <source_uuid> public"
+      "databurst source-table check <source_uuid> public"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37904,7 +37910,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source setup-script <source_uuid>"
+      "databurst source setup-script <source_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -37980,7 +37986,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-setup-choice get <source_uuid> publication"
+      "databurst source-setup-choice get <source_uuid> publication"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38066,7 +38072,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-setup-choice set <source_uuid> publication --value customer_managed"
+      "databurst source-setup-choice set <source_uuid> publication --value customer_managed"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38154,7 +38160,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-setup-choice check <source_uuid> publication --value customer_managed"
+      "databurst source-setup-choice check <source_uuid> publication --value customer_managed"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38237,8 +38243,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-stream list <source_uuid>",
-      "databay source-stream list <source_uuid> --namespace public"
+      "databurst source-stream list <source_uuid>",
+      "databurst source-stream list <source_uuid> --namespace public"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38325,7 +38331,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay source-stream get <source_uuid> --namespace public --stream orders"
+      "databurst source-stream get <source_uuid> --namespace public --stream orders"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38389,7 +38395,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay sql --db <db_uuid> \"select count(*) from analytics.orders\""
+      "databurst sql --db <db_uuid> \"select count(*) from analytics.orders\""
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38430,7 +38436,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay warehouse-login policy"
+      "databurst warehouse-login policy"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38481,7 +38487,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-login list-mine"
+      "databurst warehouse-login list-mine"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38532,7 +38538,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay warehouse-principal list"
+      "databurst warehouse-principal list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38606,7 +38612,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dq-rule list"
+      "databurst dq-rule list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38688,8 +38694,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dq-rule dag <rule_uuid>",
-      "databay dq-rule dag <rule_uuid> --start-date 2026-10-01"
+      "databurst dq-rule dag <rule_uuid>",
+      "databurst dq-rule dag <rule_uuid> --start-date 2026-10-01"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38772,7 +38778,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>"
+      "databurst dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -38839,7 +38845,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dq-result list <rule_uuid>"
+      "databurst dq-result list <rule_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38885,7 +38891,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay models sync-status"
+      "databurst models sync-status"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -38950,7 +38956,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay models check --ref main"
+      "databurst models check --ref main"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39004,7 +39010,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay models sync"
+      "databurst models sync"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39040,7 +39046,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay plan list"
+      "databurst plan list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39103,7 +39109,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-budget list <project_id>"
+      "databurst project-budget list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39175,7 +39181,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-budget set <project_id> --meter rows_landed --limit 5000000"
+      "databurst project-budget set <project_id> --meter rows_landed --limit 5000000"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39216,7 +39222,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay usage get"
+      "databurst usage get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39256,7 +39262,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay block list"
+      "databurst block list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39322,7 +39328,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay dashboards delete <board_id> --revision <revision> --yes"
+      "databurst dashboards delete <board_id> --revision <revision> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39381,7 +39387,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards get <board_id>"
+      "databurst dashboards get <board_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39450,7 +39456,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards update <board_id> --revision <revision> --name <name>"
+      "databurst dashboards update <board_id> --revision <revision> --name <name>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39519,7 +39525,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay dashboards replace <board_id> --file <board_json_file> --yes"
+      "databurst dashboards replace <board_id> --file <board_json_file> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39599,7 +39605,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-placement run <board_id> <card_id>"
+      "databurst dashboards-placement run <board_id> <card_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39690,7 +39696,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards duplicate <board_id> --name <name>"
+      "databurst dashboards duplicate <board_id> --name <name>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -39781,7 +39787,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-placement create <board_id> --card-id <card_id>"
+      "databurst dashboards-placement create <board_id> --card-id <card_id>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -39851,7 +39857,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-placement delete <board_id> <card_id>"
+      "databurst dashboards-placement delete <board_id> <card_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39922,7 +39928,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards run <board_id>"
+      "databurst dashboards run <board_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -39988,7 +39994,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay dashboards-card delete <card_id> --revision <revision> --yes"
+      "databurst dashboards-card delete <card_id> --revision <revision> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40047,7 +40053,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-card get <card_id>"
+      "databurst dashboards-card get <card_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40116,7 +40122,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-card update <card_id> --revision <revision> --title <title>"
+      "databurst dashboards-card update <card_id> --revision <revision> --title <title>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40187,7 +40193,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-card run <card_id>"
+      "databurst dashboards-card run <card_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40241,7 +40247,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay dashboards-folder delete <folder_id> --yes"
+      "databurst dashboards-folder delete <folder_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40310,7 +40316,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-folder update <folder_id> --name <name>"
+      "databurst dashboards-folder update <folder_id> --name <name>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40370,7 +40376,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay menu hide --view persona:marketer --key sql"
+      "databurst menu hide --view persona:marketer --key sql"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40430,7 +40436,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses"
+      "databurst menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40490,7 +40496,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay menu pin --view persona:marketer --key pipelines"
+      "databurst menu pin --view persona:marketer --key pipelines"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40550,7 +40556,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay menu reset --view persona:marketer --yes"
+      "databurst menu reset --view persona:marketer --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40610,7 +40616,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay menu unhide --view persona:marketer --key sql"
+      "databurst menu unhide --view persona:marketer --key sql"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40670,7 +40676,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay menu unpin --view persona:marketer --key pipelines"
+      "databurst menu unpin --view persona:marketer --key pipelines"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40710,7 +40716,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay proposal list"
+      "databurst proposal list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40774,7 +40780,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay proposal get <proposal-id>"
+      "databurst proposal get <proposal-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40858,7 +40864,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay proposal accept <proposal-id> --yes"
+      "databurst proposal accept <proposal-id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40922,7 +40928,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay proposal dismiss <proposal-id>"
+      "databurst proposal dismiss <proposal-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -40998,7 +41004,7 @@
      ],
      "destructive": false,
      "examples": [
-      "databay view get"
+      "databurst view get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41056,7 +41062,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay view select --view persona:marketer"
+      "databurst view select --view persona:marketer"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41148,7 +41154,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-view create --name Marketing --base persona:marketer --main home --main reports --main ask"
+      "databurst org-view create --name Marketing --base persona:marketer --main home --main reports --main ask"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -41236,7 +41242,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay org-view delete <view-id> --revision 3 --yes"
+      "databurst org-view delete <view-id> --revision 3 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41299,7 +41305,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-view get <view-id>"
+      "databurst org-view get <view-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41381,7 +41387,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3"
+      "databurst org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41479,7 +41485,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-view set-home <view-id> --page-id <page-id> --revision 3"
+      "databurst org-view set-home <view-id> --page-id <page-id> --revision 3"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41565,7 +41571,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay org-view restore <view-id> --version 2 --revision 4 --yes"
+      "databurst org-view restore <view-id> --version 2 --revision 4 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41630,7 +41636,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-view versions <view-id>"
+      "databurst org-view versions <view-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41670,7 +41676,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay member views"
+      "databurst member views"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41755,7 +41761,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay member set-view <user-id> --view persona:marketer"
+      "databurst member set-view <user-id> --view persona:marketer"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -41849,7 +41855,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards create --name <name>"
+      "databurst dashboards create --name <name>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -41983,8 +41989,8 @@
      ],
      "destructive": false,
      "examples": [
-      "databay dashboards-card list --limit 20",
-      "databay dashboards-card list --q revenue --placement unplaced"
+      "databurst dashboards-card list --limit 20",
+      "databurst dashboards-card list --q revenue --placement unplaced"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42076,7 +42082,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-card create --file <card_json_file>"
+      "databurst dashboards-card create --file <card_json_file>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -42150,7 +42156,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-card preview --file <preview_json_file>"
+      "databurst dashboards-card preview --file <preview_json_file>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42227,7 +42233,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-dataset list --warehouse-id <warehouse_id>"
+      "databurst dashboards-dataset list --warehouse-id <warehouse_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42291,7 +42297,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards list"
+      "databurst dashboards list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42383,7 +42389,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-folder create --name <name>"
+      "databurst dashboards-folder create --name <name>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -42447,7 +42453,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-home get"
+      "databurst dashboards-home get"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42519,7 +42525,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay dashboards-home set --dashboard-id <board_id> --yes"
+      "databurst dashboards-home set --dashboard-id <board_id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42613,7 +42619,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-home pin --card-id <card_id>"
+      "databurst dashboards-home pin --card-id <card_id>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -42707,7 +42713,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay dashboards-home pin-many --file <card_ids_json_file>"
+      "databurst dashboards-home pin-many --file <card_ids_json_file>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -42771,7 +42777,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page list"
+      "databurst page list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42863,7 +42869,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page create --name \"Weekly sales\""
+      "databurst page create --name \"Weekly sales\""
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -42927,7 +42933,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page list-deleted"
+      "databurst page list-deleted"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -42991,7 +42997,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page home"
+      "databurst page home"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43065,7 +43071,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page tool <project_id> warehouses"
+      "databurst page tool <project_id> warehouses"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43164,7 +43170,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay page delete <project_id> <page-id> --revision 3 --yes"
+      "databurst page delete <project_id> <page-id> --revision 3 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43239,7 +43245,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page get <project_id> <page-id>"
+      "databurst page get <project_id> <page-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43333,7 +43339,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page save <project_id> <page-id> --file page.json"
+      "databurst page save <project_id> <page-id> --file page.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43420,8 +43426,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title 'Net sales' --warehouse-id <warehouse-id> --query '{\"metrics\": [\"net_sales\"], \"time\": {\"grain\": \"week\"}}' --chart '{\"type\": \"line\", \"x\": \"week\", \"y\": [\"net_sales\"]}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 7}'",
-      "databay page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query '{\"sql\": \"SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day\"}' --chart '{\"type\": \"table\"}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 7}'"
+      "databurst page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title 'Net sales' --warehouse-id <warehouse-id> --query '{\"metrics\": [\"net_sales\"], \"time\": {\"grain\": \"week\"}}' --chart '{\"type\": \"line\", \"x\": \"week\", \"y\": [\"net_sales\"]}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 7}'",
+      "databurst page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query '{\"sql\": \"SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day\"}' --chart '{\"type\": \"table\"}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 7}'"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43518,7 +43524,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page run-card <project_id> <page-id> <card-id>"
+      "databurst page run-card <project_id> <page-id> <card-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43604,7 +43610,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position '{\"x\": 0, \"y\": 0, \"w\": 3, \"h\": 3}' --inputs '{\"text\": \"Hi\"}'"
+      "databurst page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position '{\"x\": 0, \"y\": 0, \"w\": 3, \"h\": 3}' --inputs '{\"text\": \"Hi\"}'"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43690,7 +43696,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page pin-answer <project_id> <page-id> --key u_notes0000001 --question 'Sales by week' --sql 'SELECT ...' --warehouse-id <warehouse-id> --chart '{\"type\": \"table\"}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 8}'"
+      "databurst page pin-answer <project_id> <page-id> --key u_notes0000001 --question 'Sales by week' --sql 'SELECT ...' --warehouse-id <warehouse-id> --chart '{\"type\": \"table\"}' --position '{\"x\": 0, \"y\": 0, \"w\": 6, \"h\": 8}'"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43776,7 +43782,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs '{\"text\": \"Hi\"}' --prior-inputs '{\"text\": \"Hello\"}'"
+      "databurst page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs '{\"text\": \"Hi\"}' --prior-inputs '{\"text\": \"Hello\"}'"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43862,7 +43868,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18"
+      "databurst page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -43948,7 +43954,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating"
+      "databurst page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44034,7 +44040,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page remove-block <project_id> <page-id> --key agent"
+      "databurst page remove-block <project_id> <page-id> --key agent"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44110,7 +44116,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay page reset <project_id> <page-id> --yes"
+      "databurst page reset <project_id> <page-id> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44196,7 +44202,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12"
+      "databurst page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44282,7 +44288,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page show-block <project_id> <page-id> --key agent"
+      "databurst page show-block <project_id> <page-id> --key agent"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44378,7 +44384,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes"
+      "databurst page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44455,7 +44461,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page versions <project_id> <page-id>"
+      "databurst page versions <project_id> <page-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44551,7 +44557,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes"
+      "databurst page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44628,7 +44634,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay page visibility-impact <project_id> <page-id>"
+      "databurst page visibility-impact <project_id> <page-id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44669,7 +44675,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay view list"
+      "databurst view list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44754,7 +44760,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay nlq ask --database-uuid <db_uuid> --question \"How many orders did we get last week?\""
+      "databurst nlq ask --database-uuid <db_uuid> --question \"How many orders did we get last week?\""
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44794,7 +44800,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay nlq usage"
+      "databurst nlq usage"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44858,7 +44864,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-version current <pipe_uuid>"
+      "databurst schema-version current <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -44942,8 +44948,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-change pending <pipe_uuid>",
-      "databay schema-change pending <pipe_uuid> --status applied --status ignored"
+      "databurst schema-change pending <pipe_uuid>",
+      "databurst schema-change pending <pipe_uuid> --status applied --status ignored"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45010,7 +45016,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-history get <pipe_uuid>"
+      "databurst schema-history get <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45084,7 +45090,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-version get <pipe_uuid> 3"
+      "databurst schema-version get <pipe_uuid> 3"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45152,7 +45158,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-version list <pipe_uuid>"
+      "databurst schema-version list <pipe_uuid>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45270,8 +45276,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-change state",
-      "databay schema-change state --pipe-uuid <pipe_uuid> --state stopped"
+      "databurst schema-change state",
+      "databurst schema-change state --pipe-uuid <pipe_uuid> --state stopped"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45338,8 +45344,8 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay schema-change apply <event_uuid> --yes",
-      "databay schema-change apply <event_uuid> --backfill --yes"
+      "databurst schema-change apply <event_uuid> --yes",
+      "databurst schema-change apply <event_uuid> --backfill --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45396,7 +45402,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay schema-change ignore <event_uuid> --yes"
+      "databurst schema-change ignore <event_uuid> --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45488,8 +45494,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-change list",
-      "databay schema-change list --status detected"
+      "databurst schema-change list",
+      "databurst schema-change list --status detected"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45564,7 +45570,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-history list"
+      "databurst schema-history list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45645,7 +45651,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>"
+      "databurst schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -45720,7 +45726,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay schema-history summary"
+      "databurst schema-history summary"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45789,7 +45795,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metrics list"
+      "databurst metrics list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45884,9 +45890,9 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metrics query net_sales --grain day --last 30d",
-      "databay metrics query channel_sessions --by channel --grain week --last 90d --where channel=Direct",
-      "databay metrics query net_sales --grain day --last 30d --explain"
+      "databurst metrics query net_sales --grain day --last 30d",
+      "databurst metrics query channel_sessions --by channel --grain week --last 90d --where channel=Direct",
+      "databurst metrics query net_sales --grain day --last 30d --explain"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -45966,7 +45972,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metrics describe net_sales"
+      "databurst metrics describe net_sales"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46023,7 +46029,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models changes"
+      "databurst metric-models changes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46090,7 +46096,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models show-draft"
+      "databurst metric-models show-draft"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46158,7 +46164,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models push --yaml \"$(cat metrics.yml)\""
+      "databurst metric-models push --yaml \"$(cat metrics.yml)\""
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46222,7 +46228,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models metric-list"
+      "databurst metric-models metric-list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46293,7 +46299,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models metric-add --file metric.json"
+      "databurst metric-models metric-add --file metric.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46378,7 +46384,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay metric-models metric-remove <project_id> order_total --revision 5 --yes"
+      "databurst metric-models metric-remove <project_id> order_total --revision 5 --yes"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46460,7 +46466,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models metric-update <project_id> order_total --file metric.json"
+      "databurst metric-models metric-update <project_id> order_total --file metric.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46544,7 +46550,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models set-breakdowns <project_id> orders --file breakdowns.json"
+      "databurst metric-models set-breakdowns <project_id> orders --file breakdowns.json"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46617,7 +46623,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models import-dbt --dry-run"
+      "databurst metric-models import-dbt --dry-run"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46697,7 +46703,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models publish"
+      "databurst metric-models publish"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46764,7 +46770,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models show-published"
+      "databurst metric-models show-published"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46831,7 +46837,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models validate --yaml \"$(cat metrics.yml)\""
+      "databurst metric-models validate --yaml \"$(cat metrics.yml)\""
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46895,7 +46901,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay metric-models list"
+      "databurst metric-models list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -46959,7 +46965,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay org-offboarding get <user_id>"
+      "databurst org-offboarding get <user_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47002,7 +47008,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project list"
+      "databurst project list"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47082,7 +47088,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project create --name <name> --access restricted"
+      "databurst project create --name <name> --access restricted"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -47180,8 +47186,8 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project delete <project_id>",
-      "databay project delete <project_id> --force --target-project-id <target> --manifest-version <version>"
+      "databurst project delete <project_id>",
+      "databurst project delete <project_id> --force --target-project-id <target> --manifest-version <version>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47240,7 +47246,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project get <project_id>"
+      "databurst project get <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47309,8 +47315,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project update <project_id> --name \"Marketing analytics\" --access organization",
-      "databay project update <project_id> --new-columns-default ask"
+      "databurst project update <project_id> --name \"Marketing analytics\" --access organization",
+      "databurst project update <project_id> --new-columns-default ask"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47372,7 +47378,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-member contacts <project_id>"
+      "databurst project-member contacts <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47445,7 +47451,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project delete-preview <project_id> --target-project-id <target_project_id>"
+      "databurst project delete-preview <project_id> --target-project-id <target_project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47507,7 +47513,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project delete-retry <project_id>"
+      "databurst project delete-retry <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47604,7 +47610,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-member search <project_id> --q ana"
+      "databurst project-member search <project_id> --q ana"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47669,7 +47675,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-member list <project_id>"
+      "databurst project-member list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47732,7 +47738,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project-member remove <project_id> <user_id>"
+      "databurst project-member remove <project_id> <user_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47810,7 +47816,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project-member set <project_id> <user_id> --role editor"
+      "databurst project-member set <project_id> <user_id> --role editor"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47886,7 +47892,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project-privilege revoke <project_id> <user_id> semantic.model.publish"
+      "databurst project-privilege revoke <project_id> <user_id> semantic.model.publish"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -47968,7 +47974,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-privilege grant <project_id> <user_id> semantic.model.publish"
+      "databurst project-privilege grant <project_id> <user_id> semantic.model.publish"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48030,7 +48036,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project my-access <project_id>"
+      "databurst project my-access <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48103,7 +48109,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-member people <project_id> --first 0"
+      "databurst project-member people <project_id> --first 0"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48169,7 +48175,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-privilege list <project_id>"
+      "databurst project-privilege list <project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48256,8 +48262,8 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run",
-      "databay resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>"
+      "databurst resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run",
+      "databurst resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48333,7 +48339,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-share list source <resource_id>"
+      "databurst project-share list source <resource_id>"
      ],
      "idempotent": false,
      "kind": "exposed",
@@ -48447,7 +48453,7 @@
      "columns": [],
      "destructive": false,
      "examples": [
-      "databay project-share create source <resource_id> --target-project-id <target_project_id>"
+      "databurst project-share create source <resource_id> --target-project-id <target_project_id>"
      ],
      "idempotent": true,
      "kind": "exposed",
@@ -48534,7 +48540,7 @@
      "columns": [],
      "destructive": true,
      "examples": [
-      "databay project-share revoke source <resource_id> <target_project_id>"
+      "databurst project-share revoke source <resource_id> <target_project_id>"
      ],
      "idempotent": false,
      "kind": "exposed",

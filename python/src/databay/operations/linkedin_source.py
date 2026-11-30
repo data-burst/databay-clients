@@ -26,7 +26,7 @@ LINKEDIN_SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay linkedin-source list',
+        'databurst linkedin-source list',
     ),
     columns=(
         'uuid',

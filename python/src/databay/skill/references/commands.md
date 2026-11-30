@@ -17,7 +17,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook create --type discord --name <name> --url-env <url_env>
+  databurst alerting-webhook create --type discord --name <name> --url-env <url_env>
 ```
 
 Usage: `databay alerting-webhook create [OPTIONS]`
@@ -48,7 +48,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay alerting-webhook delete <webhook_uuid> --yes
+  databurst alerting-webhook delete <webhook_uuid> --yes
 ```
 
 Usage: `databay alerting-webhook delete WEBHOOK_UUID [OPTIONS]`
@@ -71,7 +71,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook get <webhook_uuid>
+  databurst alerting-webhook get <webhook_uuid>
 ```
 
 Usage: `databay alerting-webhook get WEBHOOK_UUID [OPTIONS]`
@@ -95,7 +95,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook list
+  databurst alerting-webhook list
 ```
 
 Usage: `databay alerting-webhook list [OPTIONS]`
@@ -116,7 +116,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook notify --title "Nightly load done" --body "orders: 1200 rows" --tags pipe-lifecycle
+  databurst alerting-webhook notify --title "Nightly load done" --body "orders: 1200 rows" --tags pipe-lifecycle
 ```
 
 Usage: `databay alerting-webhook notify [OPTIONS]`
@@ -147,7 +147,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes
+  databurst alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes
 ```
 
 Usage: `databay alerting-webhook update WEBHOOK_UUID [OPTIONS]`
@@ -182,7 +182,7 @@ A webhook with no tags is a catch-all and receives every stream, so tags only na
 
 ```
 Examples:
-  databay alerting-webhook-tag list
+  databurst alerting-webhook-tag list
 ```
 
 Usage: `databay alerting-webhook-tag list [OPTIONS]`
@@ -202,7 +202,7 @@ Get Alerting Webhook Types
 
 ```
 Examples:
-  databay alerting-webhook-type list
+  databurst alerting-webhook-type list
 ```
 
 Usage: `databay alerting-webhook-type list [OPTIONS]`
@@ -227,7 +227,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook-undelivered list --include-replayed
+  databurst alerting-webhook-undelivered list --include-replayed
 ```
 
 Usage: `databay alerting-webhook-undelivered list [OPTIONS]`
@@ -254,7 +254,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay alerting-webhook-undelivered replay <alert_uuid>
+  databurst alerting-webhook-undelivered replay <alert_uuid>
 ```
 
 Usage: `databay alerting-webhook-undelivered replay ALERT_UUID [OPTIONS]`
@@ -276,7 +276,7 @@ List Announcements
 
 ```
 Examples:
-  databay announcement list --locale en
+  databurst announcement list --locale en
 ```
 
 Usage: `databay announcement list [OPTIONS]`
@@ -295,7 +295,7 @@ Mark All Announcements Read
 
 ```
 Examples:
-  databay announcement mark-all-read
+  databurst announcement mark-all-read
 ```
 
 Usage: `databay announcement mark-all-read [OPTIONS]`
@@ -313,7 +313,7 @@ Mark Announcement Read
 
 ```
 Examples:
-  databay announcement mark-read <announcement_uuid>
+  databurst announcement mark-read <announcement_uuid>
 ```
 
 Usage: `databay announcement mark-read ANNOUNCEMENT_UUID [OPTIONS]`
@@ -332,7 +332,7 @@ Mark Announcement Unread
 
 ```
 Examples:
-  databay announcement mark-unread <announcement_uuid>
+  databurst announcement mark-unread <announcement_uuid>
 ```
 
 Usage: `databay announcement mark-unread ANNOUNCEMENT_UUID [OPTIONS]`
@@ -353,7 +353,7 @@ Create a key for CI or an agent; its secret is shown once, in this answer.
 
 ```
 Examples:
-  databay api-key create --name ci-nightly --role reader --project-ids <project_id>
+  databurst api-key create --name ci-nightly --role reader --project-ids <project_id>
 ```
 
 Usage: `databay api-key create [OPTIONS]`
@@ -376,7 +376,7 @@ Get Key
 
 ```
 Examples:
-  databay api-key get <key_id>
+  databurst api-key get <key_id>
 ```
 
 Usage: `databay api-key get KEY_ID [OPTIONS]`
@@ -395,7 +395,7 @@ Every key of the organization, revoked ones included; never a secret.
 
 ```
 Examples:
-  databay api-key list
+  databurst api-key list
 ```
 
 Usage: `databay api-key list [OPTIONS]`
@@ -415,7 +415,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay api-key revoke <key_id> --yes
+  databurst api-key revoke <key_id> --yes
 ```
 
 Usage: `databay api-key revoke KEY_ID [OPTIONS]`
@@ -437,7 +437,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay api-key rotate <key_id> --yes
+  databurst api-key rotate <key_id> --yes
 ```
 
 Usage: `databay api-key rotate KEY_ID [OPTIONS]`
@@ -461,7 +461,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay api-key-project add <key_id> <project_id>
+  databurst api-key-project add <key_id> <project_id>
 ```
 
 Usage: `databay api-key-project add KEY_ID [PROJECT_ID] [OPTIONS]`
@@ -484,7 +484,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay api-key-project bi-connection <key_id> <project_id>
+  databurst api-key-project bi-connection <key_id> <project_id>
 ```
 
 Usage: `databay api-key-project bi-connection KEY_ID [PROJECT_ID] [OPTIONS]`
@@ -509,7 +509,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay api-key-project remove <key_id> <project_id> --yes
+  databurst api-key-project remove <key_id> <project_id> --yes
 ```
 
 Usage: `databay api-key-project remove KEY_ID [PROJECT_ID] [OPTIONS]`
@@ -536,7 +536,7 @@ Databay's app isn't offered yet, as Meta Ads on core). Never a reason to ask for
 
 ```
 Examples:
-  databay app-sign-in list
+  databurst app-sign-in list
 ```
 
 Usage: `databay app-sign-in list [OPTIONS]`
@@ -558,7 +558,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay app-sync list
+  databurst app-sync list
 ```
 
 Usage: `databay app-sync list [PROJECT_ID] [OPTIONS]`
@@ -583,7 +583,7 @@ new codes are added without a version bump.
 
 ```
 Examples:
-  databay backfill-reason-code list
+  databurst backfill-reason-code list
 ```
 
 Usage: `databay backfill-reason-code list [OPTIONS]`
@@ -611,7 +611,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay backfill-run cancel <run_uuid> --yes
+  databurst backfill-run cancel <run_uuid> --yes
 ```
 
 Usage: `databay backfill-run cancel RUN_UUID [OPTIONS]`
@@ -639,7 +639,7 @@ Answers at once: `next` names the command that waits for it.
 
 ```
 Examples:
-  databay backfill-run create --pipe-uuid <pipe_uuid> --yes
+  databurst backfill-run create --pipe-uuid <pipe_uuid> --yes
 ```
 
 Usage: `databay backfill-run create [OPTIONS]`
@@ -669,7 +669,7 @@ Poll it until it reaches a terminal state.
 
 ```
 Examples:
-  databay backfill-run get <run_uuid>
+  databurst backfill-run get <run_uuid>
 ```
 
 Usage: `databay backfill-run get RUN_UUID [OPTIONS]`
@@ -690,8 +690,8 @@ Every backfill this organization has run, newest first.
 
 ```
 Examples:
-  databay backfill-run list
-  databay backfill-run list --state running
+  databurst backfill-run list
+  databurst backfill-run list --state running
 ```
 
 Usage: `databay backfill-run list [OPTIONS]`
@@ -716,7 +716,7 @@ List every block type a page can hold: its inputs, minimum and default size and 
 
 ```
 Examples:
-  databay block list
+  databurst block list
 ```
 
 Usage: `databay block list [OPTIONS]`
@@ -738,7 +738,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay canvas activate --revision 7 --item-ids <item_id>
+  databurst canvas activate --revision 7 --item-ids <item_id>
 ```
 
 Usage: `databay canvas activate [PROJECT_ID] [OPTIONS]`
@@ -765,7 +765,7 @@ One entry for every project the caller can view: canvas revision, live pipes and
 
 ```
 Examples:
-  databay canvas list
+  databurst canvas list
 ```
 
 Usage: `databay canvas list [OPTIONS]`
@@ -785,7 +785,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay canvas volumes
+  databurst canvas volumes
 ```
 
 Usage: `databay canvas volumes [PROJECT_ID] [OPTIONS]`
@@ -809,7 +809,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay canvas-graph get
+  databurst canvas-graph get
 ```
 
 Usage: `databay canvas-graph get [PROJECT_ID] [OPTIONS]`
@@ -833,7 +833,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay canvas-graph put --file graph.json --yes
+  databurst canvas-graph put --file graph.json --yes
 ```
 
 Usage: `databay canvas-graph put [PROJECT_ID] [OPTIONS]`
@@ -863,7 +863,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay canvas-table-check get <project_id> <run_id>
+  databurst canvas-table-check get <project_id> <run_id>
 ```
 
 Usage: `databay canvas-table-check get PROJECT_ID RUN_ID [OPTIONS]`
@@ -893,7 +893,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay canvas-table-check start --source-id <source_id> --file <file>
+  databurst canvas-table-check start --source-id <source_id> --file <file>
 ```
 
 Usage: `databay canvas-table-check start [PROJECT_ID] [OPTIONS]`
@@ -924,7 +924,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay connect-link create --app google_ads
+  databurst connect-link create --app google_ads
 ```
 
 Usage: `databay connect-link create [OPTIONS]`
@@ -947,7 +947,7 @@ Your connect link's state: `pending`, `connected` (`source_id`), `failed` (`fail
 
 ```
 Examples:
-  databay connect-link get <link_id>
+  databurst connect-link get <link_id>
 ```
 
 Usage: `databay connect-link get LINK_ID [OPTIONS]`
@@ -970,7 +970,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards create --name <name>
+  databurst dashboards create --name <name>
 ```
 
 Usage: `databay dashboards create [PROJECT_ID] [OPTIONS]`
@@ -998,7 +998,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay dashboards delete <board_id> --revision <revision> --yes
+  databurst dashboards delete <board_id> --revision <revision> --yes
 ```
 
 Usage: `databay dashboards delete BOARD_ID [OPTIONS]`
@@ -1019,7 +1019,7 @@ Copy the board into its own project, named ``"<name> (copy)"`` unless ``name`` i
 
 ```
 Examples:
-  databay dashboards duplicate <board_id> --name <name>
+  databurst dashboards duplicate <board_id> --name <name>
 ```
 
 Usage: `databay dashboards duplicate BOARD_ID [OPTIONS]`
@@ -1042,7 +1042,7 @@ Return a dashboard with its filters, cards and placements; ``revision`` is what 
 
 ```
 Examples:
-  databay dashboards get <board_id>
+  databurst dashboards get <board_id>
 ```
 
 Usage: `databay dashboards get BOARD_ID [OPTIONS]`
@@ -1063,7 +1063,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards list
+  databurst dashboards list
 ```
 
 Usage: `databay dashboards list [PROJECT_ID] [OPTIONS]`
@@ -1085,7 +1085,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay dashboards replace <board_id> --file <board_json_file> --yes
+  databurst dashboards replace <board_id> --file <board_json_file> --yes
 ```
 
 Usage: `databay dashboards replace BOARD_ID [OPTIONS]`
@@ -1116,7 +1116,7 @@ A filter value the dashboard can't apply refuses the whole run: 422 `invalid_fil
 
 ```
 Examples:
-  databay dashboards run <board_id>
+  databurst dashboards run <board_id>
 ```
 
 Usage: `databay dashboards run BOARD_ID [OPTIONS]`
@@ -1138,7 +1138,7 @@ Rename the board or move it to another folder of its project.
 
 ```
 Examples:
-  databay dashboards update <board_id> --revision <revision> --name <name>
+  databurst dashboards update <board_id> --revision <revision> --name <name>
 ```
 
 Usage: `databay dashboards update BOARD_ID [OPTIONS]`
@@ -1166,7 +1166,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-card create --file <card_json_file>
+  databurst dashboards-card create --file <card_json_file>
 ```
 
 Usage: `databay dashboards-card create [PROJECT_ID] [OPTIONS]`
@@ -1194,7 +1194,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay dashboards-card delete <card_id> --revision <revision> --yes
+  databurst dashboards-card delete <card_id> --revision <revision> --yes
 ```
 
 Usage: `databay dashboards-card delete CARD_ID [OPTIONS]`
@@ -1215,7 +1215,7 @@ Return a card with the dashboards it sits on; ``revision`` is what a change to i
 
 ```
 Examples:
-  databay dashboards-card get <card_id>
+  databurst dashboards-card get <card_id>
 ```
 
 Usage: `databay dashboards-card get CARD_ID [OPTIONS]`
@@ -1238,8 +1238,8 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-card list --limit 20
-  databay dashboards-card list --q revenue --placement unplaced
+  databurst dashboards-card list --limit 20
+  databurst dashboards-card list --q revenue --placement unplaced
 ```
 
 Usage: `databay dashboards-card list [PROJECT_ID] [OPTIONS]`
@@ -1268,7 +1268,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-card preview --file <preview_json_file>
+  databurst dashboards-card preview --file <preview_json_file>
 ```
 
 Usage: `databay dashboards-card preview [PROJECT_ID] [OPTIONS]`
@@ -1293,7 +1293,7 @@ Run a card for the viewer with its variables' defaults, outside any dashboard.
 
 ```
 Examples:
-  databay dashboards-card run <card_id>
+  databurst dashboards-card run <card_id>
 ```
 
 Usage: `databay dashboards-card run CARD_ID [OPTIONS]`
@@ -1315,7 +1315,7 @@ Change a card's title, query, chart or warehouse, everywhere it sits.
 
 ```
 Examples:
-  databay dashboards-card update <card_id> --revision <revision> --title <title>
+  databurst dashboards-card update <card_id> --revision <revision> --title <title>
 ```
 
 Usage: `databay dashboards-card update CARD_ID [OPTIONS]`
@@ -1343,7 +1343,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-dataset list --warehouse-id <warehouse_id>
+  databurst dashboards-dataset list --warehouse-id <warehouse_id>
 ```
 
 Usage: `databay dashboards-dataset list [PROJECT_ID] [OPTIONS]`
@@ -1368,7 +1368,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-folder create --name <name>
+  databurst dashboards-folder create --name <name>
 ```
 
 Usage: `databay dashboards-folder create [PROJECT_ID] [OPTIONS]`
@@ -1394,7 +1394,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay dashboards-folder delete <folder_id> --yes
+  databurst dashboards-folder delete <folder_id> --yes
 ```
 
 Usage: `databay dashboards-folder delete FOLDER_ID [OPTIONS]`
@@ -1414,7 +1414,7 @@ Rename a folder, or move it under another folder of its project.
 
 ```
 Examples:
-  databay dashboards-folder update <folder_id> --name <name>
+  databurst dashboards-folder update <folder_id> --name <name>
 ```
 
 Usage: `databay dashboards-folder update FOLDER_ID [OPTIONS]`
@@ -1440,7 +1440,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-home get
+  databurst dashboards-home get
 ```
 
 Usage: `databay dashboards-home get [PROJECT_ID] [OPTIONS]`
@@ -1465,7 +1465,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-home pin --card-id <card_id>
+  databurst dashboards-home pin --card-id <card_id>
 ```
 
 Usage: `databay dashboards-home pin [PROJECT_ID] [OPTIONS]`
@@ -1494,7 +1494,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay dashboards-home pin-many --file <card_ids_json_file>
+  databurst dashboards-home pin-many --file <card_ids_json_file>
 ```
 
 Usage: `databay dashboards-home pin-many [PROJECT_ID] [OPTIONS]`
@@ -1521,7 +1521,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay dashboards-home set --dashboard-id <board_id> --yes
+  databurst dashboards-home set --dashboard-id <board_id> --yes
 ```
 
 Usage: `databay dashboards-home set [PROJECT_ID] [OPTIONS]`
@@ -1546,7 +1546,7 @@ Place an existing card of the dashboard's project below its other cards; 409 whe
 
 ```
 Examples:
-  databay dashboards-placement create <board_id> --card-id <card_id>
+  databurst dashboards-placement create <board_id> --card-id <card_id>
 ```
 
 Usage: `databay dashboards-placement create BOARD_ID [OPTIONS]`
@@ -1568,7 +1568,7 @@ Take a card off the dashboard; the card stays in the project and on its other da
 
 ```
 Examples:
-  databay dashboards-placement delete <board_id> <card_id>
+  databurst dashboards-placement delete <board_id> <card_id>
 ```
 
 Usage: `databay dashboards-placement delete BOARD_ID CARD_ID [OPTIONS]`
@@ -1588,7 +1588,7 @@ Run one card that sits on the dashboard for the viewer, with the dashboard's fil
 
 ```
 Examples:
-  databay dashboards-placement run <board_id> <card_id>
+  databurst dashboards-placement run <board_id> <card_id>
 ```
 
 Usage: `databay dashboards-placement run BOARD_ID CARD_ID [OPTIONS]`
@@ -1624,7 +1624,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay db delete <db_uuid> --yes
+  databurst db delete <db_uuid> --yes
 ```
 
 Usage: `databay db delete DB_UUID [OPTIONS]`
@@ -1647,7 +1647,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay db get <db_uuid>
+  databurst db get <db_uuid>
 ```
 
 Usage: `databay db get DB_UUID [OPTIONS]`
@@ -1669,7 +1669,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay db get-by-name analytics
+  databurst db get-by-name analytics
 ```
 
 Usage: `databay db get-by-name DB_NAME [OPTIONS]`
@@ -1695,7 +1695,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay db list
+  databurst db list
 ```
 
 Usage: `databay db list [OPTIONS]`
@@ -1722,7 +1722,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay db-column list <db_uuid> analytics orders
+  databurst db-column list <db_uuid> analytics orders
 ```
 
 Usage: `databay db-column list DB_UUID SCHEMA_NAME TABLE_NAME [OPTIONS]`
@@ -1746,7 +1746,7 @@ One article. Generated articles are served without touching the database.
 
 ```
 Examples:
-  databay docs-article get postgres-setup
+  databurst docs-article get postgres-setup
 ```
 
 Usage: `databay docs-article get SLUG [OPTIONS]`
@@ -1765,7 +1765,7 @@ Return the section tree plus the reserved-slug set, in one call.
 
 ```
 Examples:
-  databay docs-article list
+  databurst docs-article list
 ```
 
 Usage: `databay docs-article list [OPTIONS]`
@@ -1786,7 +1786,7 @@ bodies.
 
 ```
 Examples:
-  databay docs-article search --q wal_level
+  databurst docs-article search --q wal_level
 ```
 
 Usage: `databay docs-article search [OPTIONS]`
@@ -1807,7 +1807,7 @@ Get Completeness Results
 
 ```
 Examples:
-  databay dq-result list <rule_uuid>
+  databurst dq-result list <rule_uuid>
 ```
 
 Usage: `databay dq-result list RULE_UUID [OPTIONS]`
@@ -1828,7 +1828,7 @@ Create Completeness Rule
 
 ```
 Examples:
-  databay dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>
+  databurst dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>
 ```
 
 Usage: `databay dq-rule create [OPTIONS]`
@@ -1854,8 +1854,8 @@ Generate Dag
 
 ```
 Examples:
-  databay dq-rule dag <rule_uuid>
-  databay dq-rule dag <rule_uuid> --start-date 2026-10-01
+  databurst dq-rule dag <rule_uuid>
+  databurst dq-rule dag <rule_uuid> --start-date 2026-10-01
 ```
 
 Usage: `databay dq-rule dag RULE_UUID [OPTIONS]`
@@ -1877,7 +1877,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay dq-rule list
+  databurst dq-rule list
 ```
 
 Usage: `databay dq-rule list [OPTIONS]`
@@ -1898,7 +1898,7 @@ Return every top-level feature's enabled state, support config, and the build ca
 
 ```
 Examples:
-  databay feature list
+  databurst feature list
 ```
 
 Usage: `databay feature list [OPTIONS]`
@@ -1920,7 +1920,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay google-ads-source list
+  databurst google-ads-source list
 ```
 
 Usage: `databay google-ads-source list [OPTIONS]`
@@ -1943,7 +1943,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay google-analytics-source list
+  databurst google-analytics-source list
 ```
 
 Usage: `databay google-analytics-source list [OPTIONS]`
@@ -1964,7 +1964,7 @@ List the Instagram accounts a pasted token reaches (manual form); the token is n
 
 ```
 Examples:
-  databay instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN
+  databurst instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN
 ```
 
 Usage: `databay instagram-account list [OPTIONS]`
@@ -1989,7 +1989,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay instagram-source list
+  databurst instagram-source list
 ```
 
 Usage: `databay instagram-source list [OPTIONS]`
@@ -2010,7 +2010,7 @@ List the Pages a pasted token's member administers (manual form); the token is n
 
 ```
 Examples:
-  databay linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN
+  databurst linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN
 ```
 
 Usage: `databay linkedin-account list [OPTIONS]`
@@ -2035,7 +2035,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay linkedin-source list
+  databurst linkedin-source list
 ```
 
 Usage: `databay linkedin-source list [OPTIONS]`
@@ -2056,7 +2056,7 @@ Me
 
 ```
 Examples:
-  databay me get
+  databurst me get
 ```
 
 Usage: `databay me get [OPTIONS]`
@@ -2086,7 +2086,7 @@ Setting the view the member is on answers `changed: false`.
 
 ```
 Examples:
-  databay member set-view <user-id> --view persona:marketer
+  databurst member set-view <user-id> --view persona:marketer
 ```
 
 Usage: `databay member set-view USER_ID [OPTIONS]`
@@ -2109,7 +2109,7 @@ List the members with a stored view: the view each is on, and the admin who set 
 
 ```
 Examples:
-  databay member views
+  databurst member views
 ```
 
 Usage: `databay member views [OPTIONS]`
@@ -2135,7 +2135,7 @@ Hide an item of the view's menu; it moves to the Hidden list. Hiding a hidden it
 
 ```
 Examples:
-  databay menu hide --view persona:marketer --key sql
+  databurst menu hide --view persona:marketer --key sql
 ```
 
 Usage: `databay menu hide [OPTIONS]`
@@ -2166,7 +2166,7 @@ Place an item right after `after` in its own section, a page within the Pages gr
 
 ```
 Examples:
-  databay menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses
+  databurst menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses
 ```
 
 Usage: `databay menu move [OPTIONS]`
@@ -2198,7 +2198,7 @@ A page key (`page:<id>`) goes last in the Pages group: a live page of `project_i
 
 ```
 Examples:
-  databay menu pin --view persona:marketer --key pipelines
+  databurst menu pin --view persona:marketer --key pipelines
 ```
 
 Usage: `databay menu pin [OPTIONS]`
@@ -2226,7 +2226,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay menu reset --view persona:marketer --yes
+  databurst menu reset --view persona:marketer --yes
 ```
 
 Usage: `databay menu reset [OPTIONS]`
@@ -2253,7 +2253,7 @@ Show a hidden item again, where it was. An item that is not hidden answers `chan
 
 ```
 Examples:
-  databay menu unhide --view persona:marketer --key sql
+  databurst menu unhide --view persona:marketer --key sql
 ```
 
 Usage: `databay menu unhide [OPTIONS]`
@@ -2282,7 +2282,7 @@ An item they did not add answers `changed: false`.
 
 ```
 Examples:
-  databay menu unpin --view persona:marketer --key pipelines
+  databurst menu unpin --view persona:marketer --key pipelines
 ```
 
 Usage: `databay menu unpin [OPTIONS]`
@@ -2308,7 +2308,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay meta-ads-source list
+  databurst meta-ads-source list
 ```
 
 Usage: `databay meta-ads-source list [OPTIONS]`
@@ -2331,7 +2331,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models changes
+  databurst metric-models changes
 ```
 
 Usage: `databay metric-models changes [PROJECT_ID] [OPTIONS]`
@@ -2353,7 +2353,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models import-dbt --dry-run
+  databurst metric-models import-dbt --dry-run
 ```
 
 Usage: `databay metric-models import-dbt [PROJECT_ID] [OPTIONS]`
@@ -2380,7 +2380,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models list
+  databurst metric-models list
 ```
 
 Usage: `databay metric-models list [PROJECT_ID] [OPTIONS]`
@@ -2402,7 +2402,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models metric-add --file metric.json
+  databurst metric-models metric-add --file metric.json
 ```
 
 Usage: `databay metric-models metric-add [PROJECT_ID] [OPTIONS]`
@@ -2428,7 +2428,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models metric-list
+  databurst metric-models metric-list
 ```
 
 Usage: `databay metric-models metric-list [PROJECT_ID] [OPTIONS]`
@@ -2452,7 +2452,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay metric-models metric-remove <project_id> order_total --revision 5 --yes
+  databurst metric-models metric-remove <project_id> order_total --revision 5 --yes
 ```
 
 Usage: `databay metric-models metric-remove PROJECT_ID METRIC_NAME [OPTIONS]`
@@ -2477,7 +2477,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models metric-update <project_id> order_total --file metric.json
+  databurst metric-models metric-update <project_id> order_total --file metric.json
 ```
 
 Usage: `databay metric-models metric-update PROJECT_ID METRIC_NAME [OPTIONS]`
@@ -2504,7 +2504,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models publish
+  databurst metric-models publish
 ```
 
 Usage: `databay metric-models publish [PROJECT_ID] [OPTIONS]`
@@ -2528,7 +2528,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models push --yaml "$(cat metrics.yml)"
+  databurst metric-models push --yaml "$(cat metrics.yml)"
 ```
 
 Usage: `databay metric-models push [PROJECT_ID] [OPTIONS]`
@@ -2553,7 +2553,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models set-breakdowns <project_id> orders --file breakdowns.json
+  databurst metric-models set-breakdowns <project_id> orders --file breakdowns.json
 ```
 
 Usage: `databay metric-models set-breakdowns PROJECT_ID TABLE [OPTIONS]`
@@ -2579,7 +2579,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models show-draft
+  databurst metric-models show-draft
 ```
 
 Usage: `databay metric-models show-draft [PROJECT_ID] [OPTIONS]`
@@ -2601,7 +2601,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models show-published
+  databurst metric-models show-published
 ```
 
 Usage: `databay metric-models show-published [PROJECT_ID] [OPTIONS]`
@@ -2623,7 +2623,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metric-models validate --yaml "$(cat metrics.yml)"
+  databurst metric-models validate --yaml "$(cat metrics.yml)"
 ```
 
 Usage: `databay metric-models validate [PROJECT_ID] [OPTIONS]`
@@ -2649,7 +2649,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay metrics list
+  databurst metrics list
 ```
 
 Usage: `databay metrics list [PROJECT_ID] [OPTIONS]`
@@ -2675,7 +2675,7 @@ Exits 9 (not_ready) when passed is false.
 
 ```
 Examples:
-  databay models check --ref main
+  databurst models check --ref main
 ```
 
 Usage: `databay models check [OPTIONS]`
@@ -2698,7 +2698,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay models sync
+  databurst models sync
 ```
 
 Usage: `databay models sync [OPTIONS]`
@@ -2719,7 +2719,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay models sync-status
+  databurst models sync-status
 ```
 
 Usage: `databay models sync-status [OPTIONS]`
@@ -2742,7 +2742,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay nlq ask --database-uuid <db_uuid> --question "How many orders did we get last week?"
+  databurst nlq ask --database-uuid <db_uuid> --question "How many orders did we get last week?"
 ```
 
 Usage: `databay nlq ask [OPTIONS]`
@@ -2767,7 +2767,7 @@ Usage
 
 ```
 Examples:
-  databay nlq usage
+  databurst nlq usage
 ```
 
 Usage: `databay nlq usage [OPTIONS]`
@@ -2794,8 +2794,8 @@ caller lost.
 
 ```
 Examples:
-  databay notebook-credential get-binding
-  databay notebook-credential get-binding --project-id <project_id>
+  databurst notebook-credential get-binding
+  databurst notebook-credential get-binding --project-id <project_id>
 ```
 
 Usage: `databay notebook-credential get-binding [OPTIONS]`
@@ -2823,7 +2823,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay notebook-credential issue
+  databurst notebook-credential issue
 ```
 
 Usage: `databay notebook-credential issue [OPTIONS]`
@@ -2849,7 +2849,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay notebook-credential renew --yes
+  databurst notebook-credential renew --yes
 ```
 
 Usage: `databay notebook-credential renew [OPTIONS]`
@@ -2877,7 +2877,7 @@ An org API key is refused with 403 `api_key_not_allowed`; 503 `auth_unavailable`
 
 ```
 Examples:
-  databay org list
+  databurst org list
 ```
 
 Usage: `databay org list [OPTIONS]`
@@ -2902,7 +2902,7 @@ expire. A repeated invite answers `already_invited` with the same invitation.
 
 ```
 Examples:
-  databay org-member add --email ana@example.com --role editor
+  databurst org-member add --email ana@example.com --role editor
 ```
 
 Usage: `databay org-member add [OPTIONS]`
@@ -2927,7 +2927,7 @@ Get Members
 
 ```
 Examples:
-  databay org-member list
+  databurst org-member list
 ```
 
 Usage: `databay org-member list [OPTIONS]`
@@ -2950,7 +2950,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay org-member remove <user_id>
+  databurst org-member remove <user_id>
 ```
 
 Usage: `databay org-member remove USER_ID [OPTIONS]`
@@ -2976,7 +2976,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay org-member set-role <user_id> --role reader
+  databurst org-member set-role <user_id> --role reader
 ```
 
 Usage: `databay org-member set-role USER_ID [OPTIONS]`
@@ -3001,7 +3001,7 @@ Org admins: cleanup progress after a member's removal or demotion.
 
 ```
 Examples:
-  databay org-offboarding get <user_id>
+  databurst org-offboarding get <user_id>
 ```
 
 Usage: `databay org-offboarding get USER_ID [OPTIONS]`
@@ -3025,7 +3025,7 @@ this read never sets it.
 
 ```
 Examples:
-  databay org-settings get-app-sync
+  databurst org-settings get-app-sync
 ```
 
 Usage: `databay org-settings get-app-sync [OPTIONS]`
@@ -3050,7 +3050,7 @@ An AI connector's change is not applied: it answers 202 with the proposal the ad
 
 ```
 Examples:
-  databay org-settings set-app-sync --app-sync on
+  databurst org-settings set-app-sync --app-sync on
 ```
 
 Usage: `databay org-settings set-app-sync [OPTIONS]`
@@ -3077,7 +3077,7 @@ Create an org view: the menu people on it see first. Org admins only.
 
 ```
 Examples:
-  databay org-view create --name Marketing --base persona:marketer --main home --main reports --main ask
+  databurst org-view create --name Marketing --base persona:marketer --main home --main reports --main ask
 ```
 
 Usage: `databay org-view create [OPTIONS]`
@@ -3107,7 +3107,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay org-view delete <view-id> --revision 3 --yes
+  databurst org-view delete <view-id> --revision 3 --yes
 ```
 
 Usage: `databay org-view delete VIEW_ID [OPTIONS]`
@@ -3131,7 +3131,7 @@ Read an org view: its name, base persona, menu items and revision.
 
 ```
 Examples:
-  databay org-view get <view-id>
+  databurst org-view get <view-id>
 ```
 
 Usage: `databay org-view get VIEW_ID [OPTIONS]`
@@ -3157,7 +3157,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay org-view restore <view-id> --version 2 --revision 4 --yes
+  databurst org-view restore <view-id> --version 2 --revision 4 --yes
 ```
 
 Usage: `databay org-view restore VIEW_ID [OPTIONS]`
@@ -3186,7 +3186,7 @@ Save an org view at the revision read; people on it see a notice. Org admins onl
 
 ```
 Examples:
-  databay org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3
+  databurst org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3
 ```
 
 Usage: `databay org-view save VIEW_ID [OPTIONS]`
@@ -3221,7 +3221,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay org-view set-home <view-id> --page-id <page-id> --revision 3
+  databurst org-view set-home <view-id> --page-id <page-id> --revision 3
 ```
 
 Usage: `databay org-view set-home VIEW_ID [PROJECT_ID] [OPTIONS]`
@@ -3248,7 +3248,7 @@ List an org view's kept versions, newest first; a deleted view's too, to restore
 
 ```
 Examples:
-  databay org-view versions <view-id>
+  databurst org-view versions <view-id>
 ```
 
 Usage: `databay org-view versions VIEW_ID [OPTIONS]`
@@ -3280,7 +3280,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position '{"x": 0, "y": 0, "w": 3, "h": 3}' --inputs '{"text": "Hi"}'
+  databurst page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position '{"x": 0, "y": 0, "w": 3, "h": 3}' --inputs '{"text": "Hi"}'
 ```
 
 Usage: `databay page add-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3319,7 +3319,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page create --name "Weekly sales"
+  databurst page create --name "Weekly sales"
 ```
 
 Usage: `databay page create [PROJECT_ID] [OPTIONS]`
@@ -3358,7 +3358,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay page delete <project_id> <page-id> --revision 3 --yes
+  databurst page delete <project_id> <page-id> --revision 3 --yes
 ```
 
 Usage: `databay page delete PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3387,7 +3387,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page get <project_id> <page-id>
+  databurst page get <project_id> <page-id>
 ```
 
 Usage: `databay page get PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3419,7 +3419,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page home
+  databurst page home
 ```
 
 Usage: `databay page home [PROJECT_ID] [OPTIONS]`
@@ -3449,7 +3449,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page list
+  databurst page list
 ```
 
 Usage: `databay page list [PROJECT_ID] [OPTIONS]`
@@ -3477,7 +3477,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page list-deleted
+  databurst page list-deleted
 ```
 
 Usage: `databay page list-deleted [PROJECT_ID] [OPTIONS]`
@@ -3508,7 +3508,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18
+  databurst page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18
 ```
 
 Usage: `databay page move-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3548,7 +3548,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page pin-answer <project_id> <page-id> --key u_notes0000001 --question 'Sales by week' --sql 'SELECT ...' --warehouse-id <warehouse-id> --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 8}'
+  databurst page pin-answer <project_id> <page-id> --key u_notes0000001 --question 'Sales by week' --sql 'SELECT ...' --warehouse-id <warehouse-id> --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 8}'
 ```
 
 Usage: `databay page pin-answer PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3590,7 +3590,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query '{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}' --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
+  databurst page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query '{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}' --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
 ```
 
 Usage: `databay page pin-card 1 PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3632,7 +3632,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title 'Net sales' --warehouse-id <warehouse-id> --query '{"metrics": ["net_sales"], "time": {"grain": "week"}}' --chart '{"type": "line", "x": "week", "y": ["net_sales"]}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
+  databurst page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title 'Net sales' --warehouse-id <warehouse-id> --query '{"metrics": ["net_sales"], "time": {"grain": "week"}}' --chart '{"type": "line", "x": "week", "y": ["net_sales"]}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
 ```
 
 Usage: `databay page pin-card 2 PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3671,7 +3671,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating
+  databurst page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating
 ```
 
 Usage: `databay page place-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3705,7 +3705,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page remove-block <project_id> <page-id> --key agent
+  databurst page remove-block <project_id> <page-id> --key agent
 ```
 
 Usage: `databay page remove-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3737,7 +3737,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay page reset <project_id> <page-id> --yes
+  databurst page reset <project_id> <page-id> --yes
 ```
 
 Usage: `databay page reset PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3770,7 +3770,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12
+  databurst page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12
 ```
 
 Usage: `databay page resize-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3814,7 +3814,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes
+  databurst page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes
 ```
 
 Usage: `databay page restore PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3849,7 +3849,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page run-card <project_id> <page-id> <card-id>
+  databurst page run-card <project_id> <page-id> <card-id>
 ```
 
 Usage: `databay page run-card CARD_ID PAGE_ID [PROJECT_ID] [OPTIONS]`
@@ -3889,7 +3889,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page save <project_id> <page-id> --file page.json
+  databurst page save <project_id> <page-id> --file page.json
 ```
 
 Usage: `databay page save PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3929,7 +3929,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs '{"text": "Hi"}' --prior-inputs '{"text": "Hello"}'
+  databurst page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs '{"text": "Hi"}' --prior-inputs '{"text": "Hello"}'
 ```
 
 Usage: `databay page set-block-inputs PROJECT_ID PAGE_ID [OPTIONS]`
@@ -3971,7 +3971,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes
+  databurst page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes
 ```
 
 Usage: `databay page set-visibility PROJECT_ID PAGE_ID [OPTIONS]`
@@ -4004,7 +4004,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page show-block <project_id> <page-id> --key agent
+  databurst page show-block <project_id> <page-id> --key agent
 ```
 
 Usage: `databay page show-block PROJECT_ID PAGE_ID [OPTIONS]`
@@ -4037,7 +4037,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page tool <project_id> warehouses
+  databurst page tool <project_id> warehouses
 ```
 
 Usage: `databay page tool PROJECT_ID TOOL [OPTIONS]`
@@ -4065,7 +4065,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page versions <project_id> <page-id>
+  databurst page versions <project_id> <page-id>
 ```
 
 Usage: `databay page versions PROJECT_ID PAGE_ID [OPTIONS]`
@@ -4095,7 +4095,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay page visibility-impact <project_id> <page-id>
+  databurst page visibility-impact <project_id> <page-id>
 ```
 
 Usage: `databay page visibility-impact PROJECT_ID PAGE_ID [OPTIONS]`
@@ -4129,7 +4129,7 @@ Answers at once: `next` names the command that waits for it.
 
 ```
 Examples:
-  databay pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders
+  databurst pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders
 ```
 
 Usage: `databay pipe create [OPTIONS]`
@@ -4178,8 +4178,8 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe delete <pipe_uuid> --yes
-  databay pipe delete <pipe_uuid> --yes --drop-destination
+  databurst pipe delete <pipe_uuid> --yes
+  databurst pipe delete <pipe_uuid> --yes --drop-destination
 ```
 
 Usage: `databay pipe delete PIPE_UUID [OPTIONS]`
@@ -4200,7 +4200,7 @@ Get Pipe
 
 ```
 Examples:
-  databay pipe get <pipe_uuid>
+  databurst pipe get <pipe_uuid>
 ```
 
 Usage: `databay pipe get PIPE_UUID [OPTIONS]`
@@ -4224,8 +4224,8 @@ Acts in a project, sent as query project_id: --project, else the profile's activ
 
 ```
 Examples:
-  databay pipe list
-  databay pipe list --status error
+  databurst pipe list
+  databurst pipe list --status error
 ```
 
 Usage: `databay pipe list [OPTIONS]`
@@ -4259,7 +4259,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe move <pipe_uuid> --target-project-id <project_id> --yes
+  databurst pipe move <pipe_uuid> --target-project-id <project_id> --yes
 ```
 
 Usage: `databay pipe move PIPE_UUID [OPTIONS]`
@@ -4284,7 +4284,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe pause <pipe_uuid> --yes
+  databurst pipe pause <pipe_uuid> --yes
 ```
 
 Usage: `databay pipe pause PIPE_UUID [OPTIONS]`
@@ -4312,7 +4312,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes
+  databurst pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes
 ```
 
 Usage: `databay pipe rebuild PIPE_UUID [OPTIONS]`
@@ -4347,7 +4347,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe restart <pipe_uuid> --yes
+  databurst pipe restart <pipe_uuid> --yes
 ```
 
 Usage: `databay pipe restart PIPE_UUID [OPTIONS]`
@@ -4370,7 +4370,7 @@ names the resync call.
 
 ```
 Examples:
-  databay pipe resume <pipe_uuid>
+  databurst pipe resume <pipe_uuid>
 ```
 
 Usage: `databay pipe resume PIPE_UUID [OPTIONS]`
@@ -4400,7 +4400,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay pipe retry <pipe_uuid> --yes
+  databurst pipe retry <pipe_uuid> --yes
 ```
 
 Usage: `databay pipe retry PIPE_UUID [OPTIONS]`
@@ -4427,7 +4427,7 @@ Acts in a project, sent as query project_id: --project, else the profile's activ
 
 ```
 Examples:
-  databay pipe rollup --by source --keys <source_id>
+  databurst pipe rollup --by source --keys <source_id>
 ```
 
 Usage: `databay pipe rollup [OPTIONS]`
@@ -4454,7 +4454,7 @@ state.
 
 ```
 Examples:
-  databay pipe status <pipe_uuid>
+  databurst pipe status <pipe_uuid>
 ```
 
 Usage: `databay pipe status PIPE_UUID [OPTIONS]`
@@ -4478,7 +4478,7 @@ where source schema changes are not tracked.
 
 ```
 Examples:
-  databay pipe update <pipe_uuid> --new-columns ask
+  databurst pipe update <pipe_uuid> --new-columns ask
 ```
 
 Usage: `databay pipe update PIPE_UUID [OPTIONS]`
@@ -4504,7 +4504,7 @@ for a pipe that was never backfilled.
 
 ```
 Examples:
-  databay pipe-backfill-run list <pipe_uuid>
+  databurst pipe-backfill-run list <pipe_uuid>
 ```
 
 Usage: `databay pipe-backfill-run list PIPE_UUID [OPTIONS]`
@@ -4533,7 +4533,7 @@ organization data.
 
 ```
 Examples:
-  databay pipe-config-option get --source-type postgres
+  databurst pipe-config-option get --source-type postgres
 ```
 
 Usage: `databay pipe-config-option get [OPTIONS]`
@@ -4557,7 +4557,7 @@ table, and if so whether its first batch could land there. Reads only.
 
 ```
 Examples:
-  databay pipe-destination check --file check.json
+  databurst pipe-destination check --file check.json
 ```
 
 Usage: `databay pipe-destination check [OPTIONS]`
@@ -4583,7 +4583,7 @@ inspected or a dropped table is a coded reason on the body, so the page still re
 
 ```
 Examples:
-  databay pipe-destination get <pipe_uuid>
+  databurst pipe-destination get <pipe_uuid>
 ```
 
 Usage: `databay pipe-destination get PIPE_UUID [OPTIONS]`
@@ -4610,7 +4610,7 @@ picker; pipe creation still rejects it.
 
 ```
 Examples:
-  databay pipe-destination preview --source-id <uuid> --schema-name public --table-name orders
+  databurst pipe-destination preview --source-id <uuid> --schema-name public --table-name orders
 ```
 
 Usage: `databay pipe-destination preview [OPTIONS]`
@@ -4640,7 +4640,7 @@ Ask the source database or warehouse whether the leftover is still there; it is 
 
 ```
 Examples:
-  databay pipe-leftover check <leftover_id>
+  databurst pipe-leftover check <leftover_id>
 ```
 
 Usage: `databay pipe-leftover check LEFTOVER_ID [OPTIONS]`
@@ -4659,7 +4659,7 @@ Clear a leftover by hand, once it was dropped or is meant to stay; who dismissed
 
 ```
 Examples:
-  databay pipe-leftover dismiss <leftover_id>
+  databurst pipe-leftover dismiss <leftover_id>
 ```
 
 Usage: `databay pipe-leftover dismiss LEFTOVER_ID [OPTIONS]`
@@ -4683,7 +4683,7 @@ Acts in a project, sent as query project_id: --project, else the profile's activ
 
 ```
 Examples:
-  databay pipe-leftover list
+  databurst pipe-leftover list
 ```
 
 Usage: `databay pipe-leftover list [OPTIONS]`
@@ -4705,7 +4705,7 @@ List the canonical source DB types databay can provision on some backend.
 
 ```
 Examples:
-  databay pipe-source-type list
+  databurst pipe-source-type list
 ```
 
 Usage: `databay pipe-source-type list [OPTIONS]`
@@ -4727,7 +4727,7 @@ Static data, so clients need not keep their own copy of the vocabulary.
 
 ```
 Examples:
-  databay pipe-status-bucket list
+  databurst pipe-status-bucket list
 ```
 
 Usage: `databay pipe-status-bucket list [OPTIONS]`
@@ -4751,7 +4751,7 @@ Acts in a project, sent as query project_id: --project, else the profile's activ
 
 ```
 Examples:
-  databay pipe-stuck-delete list --source-id <source_id>
+  databurst pipe-stuck-delete list --source-id <source_id>
 ```
 
 Usage: `databay pipe-stuck-delete list [OPTIONS]`
@@ -4774,7 +4774,7 @@ Return each public plan's current version: price, limits and capabilities.
 
 ```
 Examples:
-  databay plan list
+  databurst plan list
 ```
 
 Usage: `databay plan list [OPTIONS]`
@@ -4797,7 +4797,7 @@ deleted or when the caller can't see it, and 403 while it is being deleted.
 
 ```
 Examples:
-  databay project create --name <name> --access restricted
+  databurst project create --name <name> --access restricted
 ```
 
 Usage: `databay project create [OPTIONS]`
@@ -4823,8 +4823,8 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project delete <project_id>
-  databay project delete <project_id> --force --target-project-id <target> --manifest-version <version>
+  databurst project delete <project_id>
+  databurst project delete <project_id> --force --target-project-id <target> --manifest-version <version>
 ```
 
 Usage: `databay project delete [PROJECT_ID] [OPTIONS]`
@@ -4850,7 +4850,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project delete-preview <project_id> --target-project-id <target_project_id>
+  databurst project delete-preview <project_id> --target-project-id <target_project_id>
 ```
 
 Usage: `databay project delete-preview [PROJECT_ID] [OPTIONS]`
@@ -4875,7 +4875,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project delete-retry <project_id>
+  databurst project delete-retry <project_id>
 ```
 
 Usage: `databay project delete-retry [PROJECT_ID] [OPTIONS]`
@@ -4898,7 +4898,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project get <project_id>
+  databurst project get <project_id>
 ```
 
 Usage: `databay project get [PROJECT_ID] [OPTIONS]`
@@ -4918,7 +4918,7 @@ List Projects
 
 ```
 Examples:
-  databay project list
+  databurst project list
 ```
 
 Usage: `databay project list [OPTIONS]`
@@ -4938,7 +4938,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project my-access <project_id>
+  databurst project my-access <project_id>
 ```
 
 Usage: `databay project my-access [PROJECT_ID] [OPTIONS]`
@@ -4960,8 +4960,8 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project update <project_id> --name "Marketing analytics" --access organization
-  databay project update <project_id> --new-columns-default ask
+  databurst project update <project_id> --name "Marketing analytics" --access organization
+  databurst project update <project_id> --new-columns-default ask
 ```
 
 Usage: `databay project update [PROJECT_ID] [OPTIONS]`
@@ -4989,7 +4989,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-budget list <project_id>
+  databurst project-budget list <project_id>
 ```
 
 Usage: `databay project-budget list [PROJECT_ID] [OPTIONS]`
@@ -5011,7 +5011,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-budget set <project_id> --meter rows_landed --limit 5000000
+  databurst project-budget set <project_id> --meter rows_landed --limit 5000000
 ```
 
 Usage: `databay project-budget set [PROJECT_ID] [OPTIONS]`
@@ -5039,7 +5039,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-member contacts <project_id>
+  databurst project-member contacts <project_id>
 ```
 
 Usage: `databay project-member contacts [PROJECT_ID] [OPTIONS]`
@@ -5061,7 +5061,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-member list <project_id>
+  databurst project-member list <project_id>
 ```
 
 Usage: `databay project-member list [PROJECT_ID] [OPTIONS]`
@@ -5083,7 +5083,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-member people <project_id> --first 0
+  databurst project-member people <project_id> --first 0
 ```
 
 Usage: `databay project-member people [PROJECT_ID] [OPTIONS]`
@@ -5108,7 +5108,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project-member remove <project_id> <user_id>
+  databurst project-member remove <project_id> <user_id>
 ```
 
 Usage: `databay project-member remove PROJECT_ID USER_ID [OPTIONS]`
@@ -5132,7 +5132,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-member search <project_id> --q ana
+  databurst project-member search <project_id> --q ana
 ```
 
 Usage: `databay project-member search [PROJECT_ID] [OPTIONS]`
@@ -5158,7 +5158,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project-member set <project_id> <user_id> --role editor
+  databurst project-member set <project_id> <user_id> --role editor
 ```
 
 Usage: `databay project-member set PROJECT_ID USER_ID [OPTIONS]`
@@ -5186,7 +5186,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-privilege grant <project_id> <user_id> semantic.model.publish
+  databurst project-privilege grant <project_id> <user_id> semantic.model.publish
 ```
 
 Usage: `databay project-privilege grant PROJECT_ID USER_ID PRIVILEGE [OPTIONS]`
@@ -5210,7 +5210,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay project-privilege list <project_id>
+  databurst project-privilege list <project_id>
 ```
 
 Usage: `databay project-privilege list [PROJECT_ID] [OPTIONS]`
@@ -5234,7 +5234,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project-privilege revoke <project_id> <user_id> semantic.model.publish
+  databurst project-privilege revoke <project_id> <user_id> semantic.model.publish
 ```
 
 Usage: `databay project-privilege revoke PROJECT_ID USER_ID PRIVILEGE [OPTIONS]`
@@ -5261,7 +5261,7 @@ A repeated key returns the first answer and its status, even when the share no l
 
 ```
 Examples:
-  databay project-share create source <resource_id> --target-project-id <target_project_id>
+  databurst project-share create source <resource_id> --target-project-id <target_project_id>
 ```
 
 Usage: `databay project-share create RESOURCE_TYPE RESOURCE_ID [OPTIONS]`
@@ -5284,7 +5284,7 @@ List the home, org-wide flag and shares (projects the caller cannot see are mask
 
 ```
 Examples:
-  databay project-share list source <resource_id>
+  databurst project-share list source <resource_id>
 ```
 
 Usage: `databay project-share list RESOURCE_TYPE RESOURCE_ID [OPTIONS]`
@@ -5306,7 +5306,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay project-share revoke source <resource_id> <target_project_id>
+  databurst project-share revoke source <resource_id> <target_project_id>
 ```
 
 Usage: `databay project-share revoke RESOURCE_TYPE RESOURCE_ID TARGET_PROJECT_ID [OPTIONS]`
@@ -5338,7 +5338,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay proposal accept <proposal-id> --yes
+  databurst proposal accept <proposal-id> --yes
 ```
 
 Usage: `databay proposal accept PROPOSAL_ID [OPTIONS]`
@@ -5363,7 +5363,7 @@ Dismiss a suggested change; nothing is applied. An AI connector dismisses only t
 
 ```
 Examples:
-  databay proposal dismiss <proposal-id>
+  databurst proposal dismiss <proposal-id>
 ```
 
 Usage: `databay proposal dismiss PROPOSAL_ID [OPTIONS]`
@@ -5385,7 +5385,7 @@ Read one suggested change, with the page or menu before and after it.
 
 ```
 Examples:
-  databay proposal get <proposal-id>
+  databurst proposal get <proposal-id>
 ```
 
 Usage: `databay proposal get PROPOSAL_ID [OPTIONS]`
@@ -5406,7 +5406,7 @@ List the changes AI connectors suggested to the caller, newest first; `open` cou
 
 ```
 Examples:
-  databay proposal list
+  databurst proposal list
 ```
 
 Usage: `databay proposal list [OPTIONS]`
@@ -5428,7 +5428,7 @@ Ensures the org's default warehouse exists.
 
 ```
 Examples:
-  databay provision ensure-defaults
+  databurst provision ensure-defaults
 ```
 
 Usage: `databay provision ensure-defaults [OPTIONS]`
@@ -5452,7 +5452,7 @@ retrying), ``"ready"``, or ``"failed"`` with ``errors[kind]`` set to the last er
 
 ```
 Examples:
-  databay provisioning status
+  databurst provisioning status
 ```
 
 Usage: `databay provisioning status [OPTIONS]`
@@ -5478,7 +5478,7 @@ with "Sync now" and backfill ceilings) and how many GA4 properties one connectio
 
 ```
 Examples:
-  databay registry get
+  databurst registry get
 ```
 
 Usage: `databay registry get [OPTIONS]`
@@ -5498,8 +5498,8 @@ Org admins: move (or assign) the resource's home project; ``dry_run`` previews i
 
 ```
 Examples:
-  databay resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run
-  databay resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>
+  databurst resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run
+  databurst resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>
 ```
 
 Usage: `databay resource-home transfer RESOURCE_TYPE RESOURCE_ID [OPTIONS]`
@@ -5527,8 +5527,8 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay schema-change apply <event_uuid> --yes
-  databay schema-change apply <event_uuid> --backfill --yes
+  databurst schema-change apply <event_uuid> --yes
+  databurst schema-change apply <event_uuid> --backfill --yes
 ```
 
 Usage: `databay schema-change apply EVENT_UUID [OPTIONS]`
@@ -5552,7 +5552,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay schema-change ignore <event_uuid> --yes
+  databurst schema-change ignore <event_uuid> --yes
 ```
 
 Usage: `databay schema-change ignore EVENT_UUID [OPTIONS]`
@@ -5574,8 +5574,8 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay schema-change list
-  databay schema-change list --status detected
+  databurst schema-change list
+  databurst schema-change list --status detected
 ```
 
 Usage: `databay schema-change list [OPTIONS]`
@@ -5595,8 +5595,8 @@ Get Schema Change Events
 
 ```
 Examples:
-  databay schema-change pending <pipe_uuid>
-  databay schema-change pending <pipe_uuid> --status applied --status ignored
+  databurst schema-change pending <pipe_uuid>
+  databurst schema-change pending <pipe_uuid> --status applied --status ignored
 ```
 
 Usage: `databay schema-change pending PIPE_UUID [OPTIONS]`
@@ -5618,8 +5618,8 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay schema-change state
-  databay schema-change state --pipe-uuid <pipe_uuid> --state stopped
+  databurst schema-change state
+  databurst schema-change state --pipe-uuid <pipe_uuid> --state stopped
 ```
 
 Usage: `databay schema-change state [OPTIONS]`
@@ -5642,7 +5642,7 @@ Create Schema History
 
 ```
 Examples:
-  databay schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>
+  databurst schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>
 ```
 
 Usage: `databay schema-history create [OPTIONS]`
@@ -5664,7 +5664,7 @@ Get Pipe Schema History
 
 ```
 Examples:
-  databay schema-history get <pipe_uuid>
+  databurst schema-history get <pipe_uuid>
 ```
 
 Usage: `databay schema-history get PIPE_UUID [OPTIONS]`
@@ -5685,7 +5685,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay schema-history list
+  databurst schema-history list
 ```
 
 Usage: `databay schema-history list [OPTIONS]`
@@ -5710,7 +5710,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay schema-history summary
+  databurst schema-history summary
 ```
 
 Usage: `databay schema-history summary [OPTIONS]`
@@ -5731,7 +5731,7 @@ Get Current Schema Version
 
 ```
 Examples:
-  databay schema-version current <pipe_uuid>
+  databurst schema-version current <pipe_uuid>
 ```
 
 Usage: `databay schema-version current PIPE_UUID [OPTIONS]`
@@ -5750,7 +5750,7 @@ Get Schema History By Version
 
 ```
 Examples:
-  databay schema-version get <pipe_uuid> 3
+  databurst schema-version get <pipe_uuid> 3
 ```
 
 Usage: `databay schema-version get PIPE_UUID VERSION [OPTIONS]`
@@ -5774,7 +5774,7 @@ synthetic id: opening it rebuilds the baseline via ``/schema-history/0``.
 
 ```
 Examples:
-  databay schema-version list <pipe_uuid>
+  databurst schema-version list <pipe_uuid>
 ```
 
 Usage: `databay schema-version list PIPE_UUID [OPTIONS]`
@@ -5797,7 +5797,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay shopify-store list
+  databurst shopify-store list
 ```
 
 Usage: `databay shopify-store list [OPTIONS]`
@@ -5818,7 +5818,7 @@ List sink-side data types available on the configured sink DB.
 
 ```
 Examples:
-  databay sink-data-type list <db_uuid>
+  databurst sink-data-type list <db_uuid>
 ```
 
 Usage: `databay sink-data-type list DB_UUID [OPTIONS]`
@@ -5848,7 +5848,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source cascade-delete <source_uuid> --yes
+  databurst source cascade-delete <source_uuid> --yes
 ```
 
 Usage: `databay source cascade-delete SOURCE_UUID [OPTIONS]`
@@ -6047,7 +6047,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>
+  databurst source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>
 ```
 
 Usage: `databay source create ga4 [OPTIONS]`
@@ -6086,7 +6086,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>
+  databurst source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>
 ```
 
 Usage: `databay source create google_ads [OPTIONS]`
@@ -6128,7 +6128,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create instagram --name <name> --access-token-env <access_token_env>
+  databurst source create instagram --name <name> --access-token-env <access_token_env>
 ```
 
 Usage: `databay source create instagram [OPTIONS]`
@@ -6222,7 +6222,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create linkedin_pages --name <name> --access-token-env <access_token_env>
+  databurst source create linkedin_pages --name <name> --access-token-env <access_token_env>
 ```
 
 Usage: `databay source create linkedin_pages [OPTIONS]`
@@ -6287,7 +6287,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>
+  databurst source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>
 ```
 
 Usage: `databay source create meta_ads [OPTIONS]`
@@ -6358,7 +6358,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
+  databurst source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
 ```
 
 Usage: `databay source create mongodb [OPTIONS]`
@@ -6396,7 +6396,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
+  databurst source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
 ```
 
 Usage: `databay source create mssql [OPTIONS]`
@@ -6434,7 +6434,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
+  databurst source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
 ```
 
 Usage: `databay source create mysql [OPTIONS]`
@@ -6587,7 +6587,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
+  databurst source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
 ```
 
 Usage: `databay source create postgres [OPTIONS]`
@@ -6653,7 +6653,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source create shopify --name <name> --access-token-env <access_token_env>
+  databurst source create shopify --name <name> --access-token-env <access_token_env>
 ```
 
 Usage: `databay source create shopify [OPTIONS]`
@@ -6787,7 +6787,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source delete <source_uuid> --yes
+  databurst source delete <source_uuid> --yes
 ```
 
 Usage: `databay source delete SOURCE_UUID [OPTIONS]`
@@ -6817,7 +6817,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source force-delete <source_uuid> --yes
+  databurst source force-delete <source_uuid> --yes
 ```
 
 Usage: `databay source force-delete SOURCE_UUID [OPTIONS]`
@@ -6842,7 +6842,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source get <source_uuid>
+  databurst source get <source_uuid>
 ```
 
 Usage: `databay source get SOURCE_UUID [OPTIONS]`
@@ -6868,8 +6868,8 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source list
-  databay source list --project <project_id>
+  databurst source list
+  databurst source list --project <project_id>
 ```
 
 Usage: `databay source list [OPTIONS]`
@@ -6986,7 +6986,7 @@ Exits 9 (not_ready) when ready is false.
 
 ```
 Examples:
-  databay source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD
+  databurst source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD
 ```
 
 Usage: `databay source precheck postgres [OPTIONS]`
@@ -7021,7 +7021,7 @@ Exits 9 (not_ready) when ready is false.
 
 ```
 Examples:
-  databay source recheck <source_uuid>
+  databurst source recheck <source_uuid>
 ```
 
 Usage: `databay source recheck SOURCE_UUID [OPTIONS]`
@@ -7050,7 +7050,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source renew-credentials <source_uuid> --credentials-stdin --yes
+  databurst source renew-credentials <source_uuid> --credentials-stdin --yes
 ```
 
 Usage: `databay source renew-credentials SOURCE_UUID [OPTIONS]`
@@ -7076,7 +7076,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source setup-script <source_uuid>
+  databurst source setup-script <source_uuid>
 ```
 
 Usage: `databay source setup-script SOURCE_UUID [OPTIONS]`
@@ -7100,7 +7100,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay source sync-app <source_uuid> --acknowledge-org-visible false
+  databurst source sync-app <source_uuid> --acknowledge-org-visible false
 ```
 
 Usage: `databay source sync-app PROJECT_ID SOURCE_ID [OPTIONS]`
@@ -7136,8 +7136,8 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source update <source_uuid> --name "Orders replica" --yes
-  databay source update <source_uuid> --password-env PGPASSWORD --yes
+  databurst source update <source_uuid> --name "Orders replica" --yes
+  databurst source update <source_uuid> --password-env PGPASSWORD --yes
 ```
 
 Usage: `databay source update SOURCE_UUID [OPTIONS]`
@@ -7177,7 +7177,7 @@ own variant of an entry.
 
 ```
 Examples:
-  databay source-catalog list
+  databurst source-catalog list
 ```
 
 Usage: `databay source-catalog list [OPTIONS]`
@@ -7202,7 +7202,7 @@ variant comes as a commented alternative.
 
 ```
 Examples:
-  databay source-catalog setup-script postgres --username databay --db-name shop --provider rds
+  databurst source-catalog setup-script postgres --username databay --db-name shop --provider rds
 ```
 
 Usage: `databay source-catalog setup-script SOURCE_TYPE [OPTIONS]`
@@ -7234,7 +7234,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-check-run get <run_id>
+  databurst source-check-run get <run_id>
 ```
 
 Usage: `databay source-check-run get RUN_ID [OPTIONS]`
@@ -7256,7 +7256,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-check-run latest <source_uuid>
+  databurst source-check-run latest <source_uuid>
 ```
 
 Usage: `databay source-check-run latest SOURCE_UUID [OPTIONS]`
@@ -7286,8 +7286,8 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-check-run start --source-id <source_id> --active-probes
-  databay source-check-run start --file <file>
+  databurst source-check-run start --source-id <source_id> --active-probes
+  databurst source-check-run start --file <file>
 ```
 
 Usage: `databay source-check-run start [OPTIONS]`
@@ -7322,7 +7322,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-check-run tables <source_uuid> <run_id> --group in
+  databurst source-check-run tables <source_uuid> <run_id> --group in
 ```
 
 Usage: `databay source-check-run tables SOURCE_UUID RUN_ID [OPTIONS]`
@@ -7349,7 +7349,7 @@ List the given source types the caller cannot fully see: Insights locks a sectio
 
 ```
 Examples:
-  databay source-hidden-type list --type shopify --type ga4
+  databurst source-hidden-type list --type shopify --type ga4
 ```
 
 Usage: `databay source-hidden-type list [OPTIONS]`
@@ -7372,7 +7372,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-name check --name <name>
+  databurst source-name check --name <name>
 ```
 
 Usage: `databay source-name check [OPTIONS]`
@@ -7407,7 +7407,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-pipe list <source_uuid> --page 2 --page-size 50
+  databurst source-pipe list <source_uuid> --page 2 --page-size 50
 ```
 
 Usage: `databay source-pipe list SOURCE_UUID [OPTIONS]`
@@ -7439,7 +7439,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-publication check <source_uuid> --publication-mode customer_managed
+  databurst source-publication check <source_uuid> --publication-mode customer_managed
 ```
 
 Usage: `databay source-publication check SOURCE_UUID [OPTIONS]`
@@ -7467,7 +7467,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-publication get <source_uuid>
+  databurst source-publication get <source_uuid>
 ```
 
 Usage: `databay source-publication get SOURCE_UUID [OPTIONS]`
@@ -7495,7 +7495,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-publication set <source_uuid> --publication-mode customer_managed
+  databurst source-publication set <source_uuid> --publication-mode customer_managed
 ```
 
 Usage: `databay source-publication set SOURCE_UUID [OPTIONS]`
@@ -7523,7 +7523,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay source-readiness-override delete <source_uuid> --yes
+  databurst source-readiness-override delete <source_uuid> --yes
 ```
 
 Usage: `databay source-readiness-override delete SOURCE_UUID [OPTIONS]`
@@ -7554,7 +7554,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-readiness-override set <source_uuid> --reason "checked REPLICA IDENTITY by hand"
+  databurst source-readiness-override set <source_uuid> --reason "checked REPLICA IDENTITY by hand"
 ```
 
 Usage: `databay source-readiness-override set SOURCE_UUID [OPTIONS]`
@@ -7585,7 +7585,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-setup-choice check <source_uuid> publication --value customer_managed
+  databurst source-setup-choice check <source_uuid> publication --value customer_managed
 ```
 
 Usage: `databay source-setup-choice check SOURCE_UUID CHOICE [OPTIONS]`
@@ -7613,7 +7613,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-setup-choice get <source_uuid> publication
+  databurst source-setup-choice get <source_uuid> publication
 ```
 
 Usage: `databay source-setup-choice get SOURCE_UUID CHOICE [OPTIONS]`
@@ -7640,7 +7640,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-setup-choice set <source_uuid> publication --value customer_managed
+  databurst source-setup-choice set <source_uuid> publication --value customer_managed
 ```
 
 Usage: `databay source-setup-choice set SOURCE_UUID CHOICE [OPTIONS]`
@@ -7670,7 +7670,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-stream get <source_uuid> --namespace public --stream orders
+  databurst source-stream get <source_uuid> --namespace public --stream orders
 ```
 
 Usage: `databay source-stream get SOURCE_UUID [OPTIONS]`
@@ -7696,8 +7696,8 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay source-stream list <source_uuid>
-  databay source-stream list <source_uuid> --namespace public
+  databurst source-stream list <source_uuid>
+  databurst source-stream list <source_uuid> --namespace public
 ```
 
 Usage: `databay source-stream list SOURCE_UUID [OPTIONS]`
@@ -7728,7 +7728,7 @@ Exits 9 (not_ready) when ready is false.
 
 ```
 Examples:
-  databay source-table check <source_uuid> public
+  databurst source-table check <source_uuid> public
 ```
 
 Usage: `databay source-table check SOURCE_UUID SCHEMA_NAME [OPTIONS]`
@@ -7751,7 +7751,7 @@ List the transform types a pipe can be shaped with, available ones and those com
 
 ```
 Examples:
-  databay transform-type list
+  databurst transform-type list
 ```
 
 Usage: `databay transform-type list [OPTIONS]`
@@ -7771,7 +7771,7 @@ Return the period's usage and limits; per-project lines only for projects the ca
 
 ```
 Examples:
-  databay usage get
+  databurst usage get
 ```
 
 Usage: `databay usage get [OPTIONS]`
@@ -7798,7 +7798,7 @@ field. With workspace down the answer holds, `menu.pages` null and `menu.pages_u
 
 ```
 Examples:
-  databay view get
+  databurst view get
 ```
 
 Usage: `databay view get [OPTIONS]`
@@ -7819,7 +7819,7 @@ List the views anyone in the organization can pick: the live personas, then its 
 
 ```
 Examples:
-  databay view list
+  databurst view list
 ```
 
 Usage: `databay view list [OPTIONS]`
@@ -7846,7 +7846,7 @@ Selecting the view the caller is on changes nothing and answers `changed: false`
 
 ```
 Examples:
-  databay view select --view persona:marketer
+  databurst view select --view persona:marketer
 ```
 
 Usage: `databay view select [OPTIONS]`
@@ -7874,7 +7874,7 @@ Answers at once: `next` names the command that waits for it.
 
 ```
 Examples:
-  databay warehouse create --name <name>
+  databurst warehouse create --name <name>
 ```
 
 Usage: `databay warehouse create [OPTIONS]`
@@ -7903,7 +7903,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse delete <db_uuid> --yes
+  databurst warehouse delete <db_uuid> --yes
 ```
 
 Usage: `databay warehouse delete DB_UUID [OPTIONS]`
@@ -7928,7 +7928,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse get <db_uuid>
+  databurst warehouse get <db_uuid>
 ```
 
 Usage: `databay warehouse get DB_UUID [OPTIONS]`
@@ -7952,7 +7952,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse impact <db_uuid>
+  databurst warehouse impact <db_uuid>
 ```
 
 Usage: `databay warehouse impact DB_UUID [OPTIONS]`
@@ -7974,7 +7974,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse list
+  databurst warehouse list
 ```
 
 Usage: `databay warehouse list [OPTIONS]`
@@ -7995,7 +7995,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse rename <db_uuid> --name marketing
+  databurst warehouse rename <db_uuid> --name marketing
 ```
 
 Usage: `databay warehouse rename DB_UUID [OPTIONS]`
@@ -8021,7 +8021,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse retry <db_uuid> --wait
+  databurst warehouse retry <db_uuid> --wait
 ```
 
 Usage: `databay warehouse retry DB_UUID [OPTIONS]`
@@ -8045,7 +8045,7 @@ Acts in a project, sent as the X-Databay-Project-ID header: --project, else the 
 
 ```
 Examples:
-  databay warehouse stats
+  databurst warehouse stats
 ```
 
 Usage: `databay warehouse stats [OPTIONS]`
@@ -8068,7 +8068,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-assignment list <project_id>
+  databurst warehouse-access-assignment list <project_id>
 ```
 
 Usage: `databay warehouse-access-assignment list [PROJECT_ID] [OPTIONS]`
@@ -8090,7 +8090,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-assignment preview <project_id> --file preview.json
+  databurst warehouse-access-assignment preview <project_id> --file preview.json
 ```
 
 Usage: `databay warehouse-access-assignment preview [PROJECT_ID] [OPTIONS]`
@@ -8116,7 +8116,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-assignment set <project_id> --file assignment.json
+  databurst warehouse-access-assignment set <project_id> --file assignment.json
 ```
 
 Usage: `databay warehouse-access-assignment set [PROJECT_ID] [OPTIONS]`
@@ -8146,7 +8146,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role create <project_id> --name analysts
+  databurst warehouse-access-role create <project_id> --name analysts
 ```
 
 Usage: `databay warehouse-access-role create [PROJECT_ID] [OPTIONS]`
@@ -8174,7 +8174,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-access-role delete <project_id> <role_id> --yes
+  databurst warehouse-access-role delete <project_id> <role_id> --yes
 ```
 
 Usage: `databay warehouse-access-role delete PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8198,7 +8198,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role get-metrics <project_id> <role_id>
+  databurst warehouse-access-role get-metrics <project_id> <role_id>
 ```
 
 Usage: `databay warehouse-access-role get-metrics PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8221,7 +8221,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role list <project_id>
+  databurst warehouse-access-role list <project_id>
 ```
 
 Usage: `databay warehouse-access-role list [PROJECT_ID] [OPTIONS]`
@@ -8245,7 +8245,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role list-mine <project_id>
+  databurst warehouse-access-role list-mine <project_id>
 ```
 
 Usage: `databay warehouse-access-role list-mine [PROJECT_ID] [OPTIONS]`
@@ -8267,7 +8267,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role list-tables <project_id> <db_uuid>
+  databurst warehouse-access-role list-tables <project_id> <db_uuid>
 ```
 
 Usage: `databay warehouse-access-role list-tables PROJECT_ID DB_UUID [OPTIONS]`
@@ -8293,7 +8293,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json
+  databurst warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json
 ```
 
 Usage: `databay warehouse-access-role set-metrics PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8329,7 +8329,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role set-rules <project_id> <role_id> --file rules.json
+  databurst warehouse-access-role set-rules <project_id> <role_id> --file rules.json
 ```
 
 Usage: `databay warehouse-access-role set-rules PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8357,7 +8357,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes
+  databurst warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes
 ```
 
 Usage: `databay warehouse-access-role set-scope-mode PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8384,7 +8384,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-role update <project_id> <role_id> --name finance --revision 1
+  databurst warehouse-access-role update <project_id> <role_id> --name finance --revision 1
 ```
 
 Usage: `databay warehouse-access-role update PROJECT_ID ROLE_ID [OPTIONS]`
@@ -8413,7 +8413,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-settings get <project_id>
+  databurst warehouse-access-settings get <project_id>
 ```
 
 Usage: `databay warehouse-access-settings get [PROJECT_ID] [OPTIONS]`
@@ -8435,7 +8435,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-settings get-default-role <project_id>
+  databurst warehouse-access-settings get-default-role <project_id>
 ```
 
 Usage: `databay warehouse-access-settings get-default-role [PROJECT_ID] [OPTIONS]`
@@ -8459,7 +8459,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-access-settings set <project_id> --personal-logins-enabled --yes
+  databurst warehouse-access-settings set <project_id> --personal-logins-enabled --yes
 ```
 
 Usage: `databay warehouse-access-settings set [PROJECT_ID] [OPTIONS]`
@@ -8484,7 +8484,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-access-settings set-default-role <project_id> --file default-role.json
+  databurst warehouse-access-settings set-default-role <project_id> --file default-role.json
 ```
 
 Usage: `databay warehouse-access-settings set-default-role [PROJECT_ID] [OPTIONS]`
@@ -8514,7 +8514,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-login create <project_id> --db-uuid <db_uuid>
+  databurst warehouse-login create <project_id> --db-uuid <db_uuid>
 ```
 
 Usage: `databay warehouse-login create [PROJECT_ID] [OPTIONS]`
@@ -8544,7 +8544,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-login delete <project_id> <principal_id> --yes
+  databurst warehouse-login delete <project_id> <principal_id> --yes
 ```
 
 Usage: `databay warehouse-login delete PROJECT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8568,7 +8568,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-login list <project_id>
+  databurst warehouse-login list <project_id>
 ```
 
 Usage: `databay warehouse-login list [PROJECT_ID] [OPTIONS]`
@@ -8588,7 +8588,7 @@ List the caller's personal logins in every project, in every state.
 
 ```
 Examples:
-  databay warehouse-login list-mine
+  databurst warehouse-login list-mine
 ```
 
 Usage: `databay warehouse-login list-mine [OPTIONS]`
@@ -8606,7 +8606,7 @@ Return how far ahead a login may expire and how many days before expiry it reads
 
 ```
 Examples:
-  databay warehouse-login policy
+  databurst warehouse-login policy
 ```
 
 Usage: `databay warehouse-login policy [OPTIONS]`
@@ -8628,7 +8628,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-login rotate <project_id> <principal_id> --yes
+  databurst warehouse-login rotate <project_id> <principal_id> --yes
 ```
 
 Usage: `databay warehouse-login rotate PROJECT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8655,7 +8655,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z
+  databurst warehouse-login update <project_id> <principal_id> --valid-until 2027-01-31T00:00:00Z
 ```
 
 Usage: `databay warehouse-login update PROJECT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8687,7 +8687,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-principal disable <project_id> <principal_id> --reason "left the team" --yes
+  databurst warehouse-principal disable <project_id> <principal_id> --reason "left the team" --yes
 ```
 
 Usage: `databay warehouse-principal disable PROJECT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8715,7 +8715,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-principal enable <project_id> <principal_id>
+  databurst warehouse-principal enable <project_id> <principal_id>
 ```
 
 Usage: `databay warehouse-principal enable PROJECT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8736,7 +8736,7 @@ List every personal and service login of the organization, with who disabled it 
 
 ```
 Examples:
-  databay warehouse-principal list
+  databurst warehouse-principal list
 ```
 
 Usage: `databay warehouse-principal list [OPTIONS]`
@@ -8756,7 +8756,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-principal list-project <project_id>
+  databurst warehouse-principal list-project <project_id>
 ```
 
 Usage: `databay warehouse-principal list-project [PROJECT_ID] [OPTIONS]`
@@ -8780,7 +8780,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account create <project_id> --file service-account.json
+  databurst warehouse-service-account create <project_id> --file service-account.json
 ```
 
 Usage: `databay warehouse-service-account create [PROJECT_ID] [OPTIONS]`
@@ -8809,7 +8809,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-service-account delete <project_id> <service_account_id> --yes
+  databurst warehouse-service-account delete <project_id> <service_account_id> --yes
 ```
 
 Usage: `databay warehouse-service-account delete PROJECT_ID SERVICE_ACCOUNT_ID [OPTIONS]`
@@ -8833,7 +8833,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account list <project_id>
+  databurst warehouse-service-account list <project_id>
 ```
 
 Usage: `databay warehouse-service-account list [PROJECT_ID] [OPTIONS]`
@@ -8855,7 +8855,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account update <project_id> <service_account_id> --name reporting
+  databurst warehouse-service-account update <project_id> <service_account_id> --name reporting
 ```
 
 Usage: `databay warehouse-service-account update PROJECT_ID SERVICE_ACCOUNT_ID [OPTIONS]`
@@ -8883,7 +8883,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>
+  databurst warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>
 ```
 
 Usage: `databay warehouse-service-account-credential create PROJECT_ID SERVICE_ACCOUNT_ID [OPTIONS]`
@@ -8913,7 +8913,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes
+  databurst warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes
 ```
 
 Usage: `databay warehouse-service-account-credential delete PROJECT_ID SERVICE_ACCOUNT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8938,7 +8938,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account-credential list <project_id> <service_account_id>
+  databurst warehouse-service-account-credential list <project_id> <service_account_id>
 ```
 
 Usage: `databay warehouse-service-account-credential list PROJECT_ID SERVICE_ACCOUNT_ID [OPTIONS]`
@@ -8963,7 +8963,7 @@ Removes or overwrites state: asks on a terminal, and needs --yes when output is 
 
 ```
 Examples:
-  databay warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes
+  databurst warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes
 ```
 
 Usage: `databay warehouse-service-account-credential rotate PROJECT_ID SERVICE_ACCOUNT_ID PRINCIPAL_ID [OPTIONS]`
@@ -8989,7 +8989,7 @@ Acts in a project, sent as path project_id: --project, else the profile's active
 
 ```
 Examples:
-  databay warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json
+  databurst warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json
 ```
 
 Usage: `databay warehouse-service-account-credential update PROJECT_ID SERVICE_ACCOUNT_ID PRINCIPAL_ID [OPTIONS]`

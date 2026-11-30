@@ -33,7 +33,7 @@ SCHEMA_VERSION_CURRENT = Operation(
         model='schema_version:SchemaVersionCurrentResponse',
     ),
     examples=(
-        'databay schema-version current <pipe_uuid>',
+        'databurst schema-version current <pipe_uuid>',
     ),
 )
 
@@ -72,7 +72,7 @@ SCHEMA_VERSION_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay schema-version get <pipe_uuid> 3',
+        'databurst schema-version get <pipe_uuid> 3',
     ),
 )
 
@@ -104,7 +104,7 @@ SCHEMA_VERSION_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-version list <pipe_uuid>',
+        'databurst schema-version list <pipe_uuid>',
     ),
 )
 

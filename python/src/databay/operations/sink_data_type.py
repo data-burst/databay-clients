@@ -34,7 +34,7 @@ SINK_DATA_TYPE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay sink-data-type list <db_uuid>',
+        'databurst sink-data-type list <db_uuid>',
     ),
 )
 

@@ -34,7 +34,7 @@ APP_SYNC_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay app-sync list',
+        'databurst app-sync list',
     ),
 )
 

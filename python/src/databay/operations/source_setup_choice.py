@@ -55,7 +55,7 @@ SOURCE_SETUP_CHOICE_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-setup-choice check <source_uuid> publication --value customer_managed',
+        'databurst source-setup-choice check <source_uuid> publication --value customer_managed',
     ),
 )
 
@@ -97,7 +97,7 @@ SOURCE_SETUP_CHOICE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-setup-choice get <source_uuid> publication',
+        'databurst source-setup-choice get <source_uuid> publication',
     ),
 )
 
@@ -150,7 +150,7 @@ SOURCE_SETUP_CHOICE_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-setup-choice set <source_uuid> publication --value customer_managed',
+        'databurst source-setup-choice set <source_uuid> publication --value customer_managed',
     ),
 )
 

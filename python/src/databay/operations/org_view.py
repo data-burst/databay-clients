@@ -64,7 +64,7 @@ ORG_VIEW_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view create --name Marketing --base persona:marketer --main home --main reports --main ask',
+        'databurst org-view create --name Marketing --base persona:marketer --main home --main reports --main ask',
     ),
 )
 
@@ -103,7 +103,7 @@ ORG_VIEW_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view delete <view-id> --revision 3 --yes',
+        'databurst org-view delete <view-id> --revision 3 --yes',
     ),
 )
 
@@ -135,7 +135,7 @@ ORG_VIEW_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view get <view-id>',
+        'databurst org-view get <view-id>',
     ),
 )
 
@@ -185,7 +185,7 @@ ORG_VIEW_RESTORE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view restore <view-id> --version 2 --revision 4 --yes',
+        'databurst org-view restore <view-id> --version 2 --revision 4 --yes',
     ),
 )
 
@@ -262,7 +262,7 @@ ORG_VIEW_SAVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3',
+        'databurst org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3',
     ),
 )
 
@@ -320,7 +320,7 @@ ORG_VIEW_SET_HOME = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view set-home <view-id> --page-id <page-id> --revision 3',
+        'databurst org-view set-home <view-id> --page-id <page-id> --revision 3',
     ),
 )
 
@@ -352,7 +352,7 @@ ORG_VIEW_VERSIONS = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-view versions <view-id>',
+        'databurst org-view versions <view-id>',
     ),
 )
 

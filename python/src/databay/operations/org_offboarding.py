@@ -34,7 +34,7 @@ ORG_OFFBOARDING_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-offboarding get <user_id>',
+        'databurst org-offboarding get <user_id>',
     ),
 )
 

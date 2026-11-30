@@ -26,7 +26,7 @@ TRANSFORM_TYPE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay transform-type list',
+        'databurst transform-type list',
     ),
 )
 

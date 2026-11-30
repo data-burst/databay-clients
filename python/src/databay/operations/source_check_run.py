@@ -34,7 +34,7 @@ SOURCE_CHECK_RUN_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-check-run get <run_id>',
+        'databurst source-check-run get <run_id>',
     ),
 )
 
@@ -65,7 +65,7 @@ SOURCE_CHECK_RUN_LATEST = Operation(
         model='source_check_run:SourceCheckRunLatestResponse',
     ),
     examples=(
-        'databay source-check-run latest <source_uuid>',
+        'databurst source-check-run latest <source_uuid>',
     ),
 )
 
@@ -200,8 +200,8 @@ SOURCE_CHECK_RUN_START = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-check-run start --source-id <source_id> --active-probes',
-        'databay source-check-run start --file <file>',
+        'databurst source-check-run start --source-id <source_id> --active-probes',
+        'databurst source-check-run start --file <file>',
     ),
 )
 
@@ -274,7 +274,7 @@ SOURCE_CHECK_RUN_TABLES = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-check-run tables <source_uuid> <run_id> --group in',
+        'databurst source-check-run tables <source_uuid> <run_id> --group in',
     ),
 )
 

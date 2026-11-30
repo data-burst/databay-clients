@@ -26,7 +26,7 @@ USAGE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay usage get',
+        'databurst usage get',
     ),
 )
 

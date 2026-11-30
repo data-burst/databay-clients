@@ -35,8 +35,8 @@ NOTEBOOK_CREDENTIAL_GET_BINDING = Operation(
         shape='object',
     ),
     examples=(
-        'databay notebook-credential get-binding',
-        'databay notebook-credential get-binding --project-id <project_id>',
+        'databurst notebook-credential get-binding',
+        'databurst notebook-credential get-binding --project-id <project_id>',
     ),
 )
 
@@ -60,7 +60,7 @@ NOTEBOOK_CREDENTIAL_ISSUE = Operation(
         shape='object',
     ),
     examples=(
-        'databay notebook-credential issue',
+        'databurst notebook-credential issue',
     ),
 )
 
@@ -84,7 +84,7 @@ NOTEBOOK_CREDENTIAL_RENEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay notebook-credential renew --yes',
+        'databurst notebook-credential renew --yes',
     ),
 )
 

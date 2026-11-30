@@ -70,8 +70,8 @@ RESOURCE_HOME_TRANSFER = Operation(
         shape='object',
     ),
     examples=(
-        'databay resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run',
-        'databay resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>',
+        'databurst resource-home transfer source <resource_id> --target-project-id <target_project_id> --dry-run',
+        'databurst resource-home transfer warehouse <resource_id> --target-project-id <target_project_id>',
     ),
 )
 

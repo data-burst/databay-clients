@@ -44,7 +44,7 @@ SCHEMA_HISTORY_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>',
+        'databurst schema-history create --pipe-uuid <pipe_uuid> --ddl <ddl>',
     ),
 )
 
@@ -76,7 +76,7 @@ SCHEMA_HISTORY_GET = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-history get <pipe_uuid>',
+        'databurst schema-history get <pipe_uuid>',
     ),
 )
 
@@ -100,7 +100,7 @@ SCHEMA_HISTORY_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-history list',
+        'databurst schema-history list',
     ),
 )
 
@@ -124,7 +124,7 @@ SCHEMA_HISTORY_SUMMARY = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-history summary',
+        'databurst schema-history summary',
     ),
 )
 

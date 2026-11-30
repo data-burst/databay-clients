@@ -26,7 +26,7 @@ GOOGLE_ANALYTICS_SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay google-analytics-source list',
+        'databurst google-analytics-source list',
     ),
     columns=(
         'uuid',

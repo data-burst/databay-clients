@@ -43,7 +43,7 @@ PIPE_STUCK_DELETE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-stuck-delete list --source-id <source_id>',
+        'databurst pipe-stuck-delete list --source-id <source_id>',
     ),
 )
 

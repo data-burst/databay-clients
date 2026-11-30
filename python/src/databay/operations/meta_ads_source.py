@@ -26,7 +26,7 @@ META_ADS_SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay meta-ads-source list',
+        'databurst meta-ads-source list',
     ),
     columns=(
         'uuid',

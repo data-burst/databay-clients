@@ -34,7 +34,7 @@ BACKFILL_RUN_CANCEL = Operation(
         shape='object',
     ),
     examples=(
-        'databay backfill-run cancel <run_uuid> --yes',
+        'databurst backfill-run cancel <run_uuid> --yes',
     ),
 )
 
@@ -104,7 +104,7 @@ BACKFILL_RUN_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay backfill-run create --pipe-uuid <pipe_uuid> --yes',
+        'databurst backfill-run create --pipe-uuid <pipe_uuid> --yes',
     ),
     wait=Wait(
         status_operation='backfill_run_get',
@@ -157,7 +157,7 @@ BACKFILL_RUN_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay backfill-run get <run_uuid>',
+        'databurst backfill-run get <run_uuid>',
     ),
     resumes=Wait(
         status_operation='backfill_run_get',
@@ -232,8 +232,8 @@ BACKFILL_RUN_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay backfill-run list',
-        'databay backfill-run list --state running',
+        'databurst backfill-run list',
+        'databurst backfill-run list --state running',
     ),
 )
 

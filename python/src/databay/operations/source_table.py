@@ -41,7 +41,7 @@ SOURCE_TABLE_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-table check <source_uuid> public',
+        'databurst source-table check <source_uuid> public',
     ),
     verdict=Verdict(
         field='/ready',

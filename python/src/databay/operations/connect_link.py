@@ -96,7 +96,7 @@ CONNECT_LINK_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay connect-link create --app google_ads',
+        'databurst connect-link create --app google_ads',
     ),
 )
 
@@ -128,7 +128,7 @@ CONNECT_LINK_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay connect-link get <link_id>',
+        'databurst connect-link get <link_id>',
     ),
     columns=(
         'state',

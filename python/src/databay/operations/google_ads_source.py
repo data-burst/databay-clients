@@ -26,7 +26,7 @@ GOOGLE_ADS_SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay google-ads-source list',
+        'databurst google-ads-source list',
     ),
     columns=(
         'uuid',

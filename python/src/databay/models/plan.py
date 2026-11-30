@@ -42,6 +42,7 @@ class PublicPlan(ResponseModel):
 
 class PublicPlans(ResponseModel):
     plans: list[PublicPlan]
+    signup_plan: str
     trial_days: int | None
     trial_mode: PublicPlansTrialMode
     trial_plan: str

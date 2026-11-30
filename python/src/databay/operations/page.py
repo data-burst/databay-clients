@@ -87,7 +87,7 @@ PAGE_ADD_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position \'{"x": 0, "y": 0, "w": 3, "h": 3}\' --inputs \'{"text": "Hi"}\'',
+        'databurst page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position \'{"x": 0, "y": 0, "w": 3, "h": 3}\' --inputs \'{"text": "Hi"}\'',
     ),
 )
 
@@ -146,7 +146,7 @@ PAGE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay page create --name "Weekly sales"',
+        'databurst page create --name "Weekly sales"',
     ),
 )
 
@@ -192,7 +192,7 @@ PAGE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay page delete <project_id> <page-id> --revision 3 --yes',
+        'databurst page delete <project_id> <page-id> --revision 3 --yes',
     ),
 )
 
@@ -231,7 +231,7 @@ PAGE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay page get <project_id> <page-id>',
+        'databurst page get <project_id> <page-id>',
     ),
 )
 
@@ -263,7 +263,7 @@ PAGE_HOME = Operation(
         shape='object',
     ),
     examples=(
-        'databay page home',
+        'databurst page home',
     ),
 )
 
@@ -295,7 +295,7 @@ PAGE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay page list',
+        'databurst page list',
     ),
 )
 
@@ -327,7 +327,7 @@ PAGE_LIST_DELETED = Operation(
         shape='object',
     ),
     examples=(
-        'databay page list-deleted',
+        'databurst page list-deleted',
     ),
 )
 
@@ -405,7 +405,7 @@ PAGE_MOVE_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18',
+        'databurst page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18',
     ),
 )
 
@@ -490,7 +490,7 @@ PAGE_PIN_ANSWER = Operation(
         shape='object',
     ),
     examples=(
-        'databay page pin-answer <project_id> <page-id> --key u_notes0000001 --question \'Sales by week\' --sql \'SELECT ...\' --warehouse-id <warehouse-id> --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 8}\'',
+        'databurst page pin-answer <project_id> <page-id> --key u_notes0000001 --question \'Sales by week\' --sql \'SELECT ...\' --warehouse-id <warehouse-id> --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 8}\'',
     ),
 )
 
@@ -601,8 +601,8 @@ PAGE_PIN_CARD = Operation(
         shape='object',
     ),
     examples=(
-        'databay page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title \'Net sales\' --warehouse-id <warehouse-id> --query \'{"metrics": ["net_sales"], "time": {"grain": "week"}}\' --chart \'{"type": "line", "x": "week", "y": ["net_sales"]}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
-        'databay page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query \'{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}\' --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
+        'databurst page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title \'Net sales\' --warehouse-id <warehouse-id> --query \'{"metrics": ["net_sales"], "time": {"grain": "week"}}\' --chart \'{"type": "line", "x": "week", "y": ["net_sales"]}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
+        'databurst page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query \'{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}\' --chart \'{"type": "table"}\' --position \'{"x": 0, "y": 0, "w": 6, "h": 7}\'',
     ),
 )
 
@@ -681,7 +681,7 @@ PAGE_PLACE_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating',
+        'databurst page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating',
     ),
 )
 
@@ -738,7 +738,7 @@ PAGE_REMOVE_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page remove-block <project_id> <page-id> --key agent',
+        'databurst page remove-block <project_id> <page-id> --key agent',
     ),
 )
 
@@ -777,7 +777,7 @@ PAGE_RESET = Operation(
         shape='object',
     ),
     examples=(
-        'databay page reset <project_id> <page-id> --yes',
+        'databurst page reset <project_id> <page-id> --yes',
     ),
 )
 
@@ -855,7 +855,7 @@ PAGE_RESIZE_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12',
+        'databurst page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12',
     ),
 )
 
@@ -912,7 +912,7 @@ PAGE_RESTORE = Operation(
         shape='object',
     ),
     examples=(
-        'databay page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes',
+        'databurst page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes',
     ),
 )
 
@@ -976,7 +976,7 @@ PAGE_RUN_CARD = Operation(
         shape='object',
     ),
     examples=(
-        'databay page run-card <project_id> <page-id> <card-id>',
+        'databurst page run-card <project_id> <page-id> <card-id>',
     ),
 )
 
@@ -1065,7 +1065,7 @@ PAGE_SAVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay page save <project_id> <page-id> --file page.json',
+        'databurst page save <project_id> <page-id> --file page.json',
     ),
 )
 
@@ -1136,7 +1136,7 @@ PAGE_SET_BLOCK_INPUTS = Operation(
         shape='object',
     ),
     examples=(
-        'databay page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs \'{"text": "Hi"}\' --prior-inputs \'{"text": "Hello"}\'',
+        'databurst page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs \'{"text": "Hi"}\' --prior-inputs \'{"text": "Hello"}\'',
     ),
 )
 
@@ -1197,7 +1197,7 @@ PAGE_SET_VISIBILITY = Operation(
         shape='object',
     ),
     examples=(
-        'databay page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes',
+        'databurst page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes',
     ),
 )
 
@@ -1254,7 +1254,7 @@ PAGE_SHOW_BLOCK = Operation(
         shape='object',
     ),
     examples=(
-        'databay page show-block <project_id> <page-id> --key agent',
+        'databurst page show-block <project_id> <page-id> --key agent',
     ),
 )
 
@@ -1300,7 +1300,7 @@ PAGE_TOOL = Operation(
         shape='object',
     ),
     examples=(
-        'databay page tool <project_id> warehouses',
+        'databurst page tool <project_id> warehouses',
     ),
 )
 
@@ -1339,7 +1339,7 @@ PAGE_VERSIONS = Operation(
         shape='object',
     ),
     examples=(
-        'databay page versions <project_id> <page-id>',
+        'databurst page versions <project_id> <page-id>',
     ),
 )
 
@@ -1378,7 +1378,7 @@ PAGE_VISIBILITY_IMPACT = Operation(
         shape='object',
     ),
     examples=(
-        'databay page visibility-impact <project_id> <page-id>',
+        'databurst page visibility-impact <project_id> <page-id>',
     ),
 )
 

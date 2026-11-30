@@ -34,7 +34,7 @@ PROJECT_MEMBER_CONTACTS = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-member contacts <project_id>',
+        'databurst project-member contacts <project_id>',
     ),
 )
 
@@ -66,7 +66,7 @@ PROJECT_MEMBER_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay project-member list <project_id>',
+        'databurst project-member list <project_id>',
     ),
 )
 
@@ -105,7 +105,7 @@ PROJECT_MEMBER_PEOPLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-member people <project_id> --first 0',
+        'databurst project-member people <project_id> --first 0',
     ),
 )
 
@@ -142,7 +142,7 @@ PROJECT_MEMBER_REMOVE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay project-member remove <project_id> <user_id>',
+        'databurst project-member remove <project_id> <user_id>',
     ),
 )
 
@@ -190,7 +190,7 @@ PROJECT_MEMBER_SEARCH = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-member search <project_id> --q ana',
+        'databurst project-member search <project_id> --q ana',
     ),
 )
 
@@ -245,7 +245,7 @@ PROJECT_MEMBER_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-member set <project_id> <user_id> --role editor',
+        'databurst project-member set <project_id> <user_id> --role editor',
     ),
 )
 

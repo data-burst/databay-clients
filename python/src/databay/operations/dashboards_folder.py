@@ -53,7 +53,7 @@ DASHBOARDS_FOLDER_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-folder create --name <name>',
+        'databurst dashboards-folder create --name <name>',
     ),
 )
 
@@ -83,7 +83,7 @@ DASHBOARDS_FOLDER_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay dashboards-folder delete <folder_id> --yes',
+        'databurst dashboards-folder delete <folder_id> --yes',
     ),
 )
 
@@ -135,7 +135,7 @@ DASHBOARDS_FOLDER_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-folder update <folder_id> --name <name>',
+        'databurst dashboards-folder update <folder_id> --name <name>',
     ),
 )
 

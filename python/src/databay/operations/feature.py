@@ -26,7 +26,7 @@ FEATURE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay feature list',
+        'databurst feature list',
     ),
 )
 

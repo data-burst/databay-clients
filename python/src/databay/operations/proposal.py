@@ -33,7 +33,7 @@ PROPOSAL_ACCEPT = Operation(
         model='proposal:ProposalAcceptResponse',
     ),
     examples=(
-        'databay proposal accept <proposal-id> --yes',
+        'databurst proposal accept <proposal-id> --yes',
     ),
 )
 
@@ -65,7 +65,7 @@ PROPOSAL_DISMISS = Operation(
         shape='object',
     ),
     examples=(
-        'databay proposal dismiss <proposal-id>',
+        'databurst proposal dismiss <proposal-id>',
     ),
 )
 
@@ -97,7 +97,7 @@ PROPOSAL_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay proposal get <proposal-id>',
+        'databurst proposal get <proposal-id>',
     ),
 )
 
@@ -121,7 +121,7 @@ PROPOSAL_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay proposal list',
+        'databurst proposal list',
     ),
 )
 

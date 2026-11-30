@@ -69,7 +69,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREDENTIAL_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>',
+        'databurst warehouse-service-account-credential create <project_id> <service_account_id> --db-uuid <db_uuid>',
     ),
 )
 
@@ -113,7 +113,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREDENTIAL_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes',
+        'databurst warehouse-service-account-credential delete <project_id> <service_account_id> <principal_id> --yes',
     ),
 )
 
@@ -152,7 +152,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREDENTIAL_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-service-account-credential list <project_id> <service_account_id>',
+        'databurst warehouse-service-account-credential list <project_id> <service_account_id>',
     ),
     columns=(
         'principal_id',
@@ -205,7 +205,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREDENTIAL_ROTATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes',
+        'databurst warehouse-service-account-credential rotate <project_id> <service_account_id> <principal_id> --yes',
     ),
 )
 
@@ -272,7 +272,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREDENTIAL_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json',
+        'databurst warehouse-service-account-credential update <project_id> <service_account_id> <principal_id> --file credential.json',
     ),
 )
 

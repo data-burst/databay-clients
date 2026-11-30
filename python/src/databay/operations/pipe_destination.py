@@ -51,7 +51,7 @@ PIPE_DESTINATION_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-destination check --file check.json',
+        'databurst pipe-destination check --file check.json',
     ),
 )
 
@@ -83,7 +83,7 @@ PIPE_DESTINATION_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-destination get <pipe_uuid>',
+        'databurst pipe-destination get <pipe_uuid>',
     ),
 )
 
@@ -167,7 +167,7 @@ PIPE_DESTINATION_PREVIEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-destination preview --source-id <uuid> --schema-name public --table-name orders',
+        'databurst pipe-destination preview --source-id <uuid> --schema-name public --table-name orders',
     ),
 )
 

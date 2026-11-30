@@ -34,7 +34,7 @@ PIPE_CONFIG_OPTION_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-config-option get --source-type postgres',
+        'databurst pipe-config-option get --source-type postgres',
     ),
 )
 

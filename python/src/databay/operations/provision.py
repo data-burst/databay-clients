@@ -26,7 +26,7 @@ PROVISION_ENSURE_DEFAULTS = Operation(
         shape='object',
     ),
     examples=(
-        'databay provision ensure-defaults',
+        'databurst provision ensure-defaults',
     ),
 )
 

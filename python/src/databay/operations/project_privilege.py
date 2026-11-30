@@ -52,7 +52,7 @@ PROJECT_PRIVILEGE_GRANT = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-privilege grant <project_id> <user_id> semantic.model.publish',
+        'databurst project-privilege grant <project_id> <user_id> semantic.model.publish',
     ),
 )
 
@@ -84,7 +84,7 @@ PROJECT_PRIVILEGE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay project-privilege list <project_id>',
+        'databurst project-privilege list <project_id>',
     ),
 )
 
@@ -132,7 +132,7 @@ PROJECT_PRIVILEGE_REVOKE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay project-privilege revoke <project_id> <user_id> semantic.model.publish',
+        'databurst project-privilege revoke <project_id> <user_id> semantic.model.publish',
     ),
 )
 

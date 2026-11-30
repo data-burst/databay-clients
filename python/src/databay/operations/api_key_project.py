@@ -41,7 +41,7 @@ API_KEY_PROJECT_ADD = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key-project add <key_id> <project_id>',
+        'databurst api-key-project add <key_id> <project_id>',
     ),
 )
 
@@ -80,7 +80,7 @@ API_KEY_PROJECT_BI_CONNECTION = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key-project bi-connection <key_id> <project_id>',
+        'databurst api-key-project bi-connection <key_id> <project_id>',
     ),
 )
 
@@ -119,7 +119,7 @@ API_KEY_PROJECT_REMOVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay api-key-project remove <key_id> <project_id> --yes',
+        'databurst api-key-project remove <key_id> <project_id> --yes',
     ),
 )
 

@@ -48,7 +48,7 @@ DB_COLUMN_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay db-column list <db_uuid> analytics orders',
+        'databurst db-column list <db_uuid> analytics orders',
     ),
 )
 

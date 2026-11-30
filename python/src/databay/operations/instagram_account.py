@@ -38,7 +38,7 @@ INSTAGRAM_ACCOUNT_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN',
+        'databurst instagram-account list --access-token-env INSTAGRAM_ACCESS_TOKEN',
     ),
 )
 

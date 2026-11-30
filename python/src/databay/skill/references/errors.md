@@ -320,7 +320,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `manifest_stale` | 1 | do_first | none |  | Run the delete preview again and confirm the new manifest. |
 | `mask_columns_not_selected` | 1 | fix_and_retry | none |  | Mask only columns the selection includes, or add the columns listed in columns to the selection. |
 | `member_access_unchanged` | 1 | fix_and_retry | none |  | Reload the member's status; the change you asked for is already in place. |
-| `member_is_api_key` | 1 | fix_and_retry | none |  | Manage it with the API key routes (databay api-key), or revoke the key. |
+| `member_is_api_key` | 1 | fix_and_retry | none |  | Manage it with the API key routes (databurst api-key), or revoke the key. |
 | `member_lookup_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `member_not_api_key` | 1 | fix_and_retry | none |  | Manage this member with the project member routes; only API keys are managed here. |
 | `member_not_found` | 1 | fix_and_retry | none |  | List the organization's members and pick one of them. |
@@ -417,7 +417,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `payg_not_allowed` | 1 | fix_and_retry | none |  | Move the organization to a plan that allows overage, or keep within the limit. |
 | `payment_method_required` | 1 | do_first | none |  | Add a payment method on the Billing page, then try again. |
 | `permission_denied` | 1 | ask_human | none |  | Ask an admin for the role this action needs. |
-| `persona_unknown` | 1 | fix_and_retry | none |  | Pick one of the live persona views that databay view list shows. |
+| `persona_unknown` | 1 | fix_and_retry | none |  | Pick one of the live persona views that databurst view list shows. |
 | `personal_login_dropping` | 6 | retry | none | 3 | Your previous login for this warehouse is still being removed; try again in a minute. |
 | `personal_login_exists` | 1 | fix_and_retry | none |  | Rotate your existing login for this warehouse to get a new password. |
 | `personal_logins_disabled` | 1 | ask_human | none |  | Ask a project admin to turn on personal logins for this project. |
@@ -462,7 +462,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `project_not_deleting` | 1 | fix_and_retry | none |  | Check the project's state; this call applies only to a project being deleted. |
 | `project_not_empty` | 1 | do_first | none |  | Move or delete its pipelines and resources, or ask an org admin for a forced delete. |
 | `project_not_found` | 1 | fix_and_retry | none |  | Pick a project you can see; this one does not exist, is being deleted, or is not visible to you. |
-| `project_required` | 1 | fix_and_retry | none |  | Send the X-Databay-Project-ID header (databay --project). |
+| `project_required` | 1 | fix_and_retry | none |  | Send the X-Databay-Project-ID header (databurst --project). |
 | `project_revision_conflict` | 1 | do_first | none |  | Reload the canvas to get the current revision, reapply your change, then save again. |
 | `property_id_invalid` | 1 | fix_and_retry | none |  | Send the numeric GA4 property id. |
 | `property_not_readable` | 1 | ask_human | none |  | Grant the key Viewer access on the property, then try again. |
@@ -535,7 +535,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `service_credential_exists` | 1 | fix_and_retry | none |  | Rotate the service account's credential for this warehouse to get a new password. |
 | `service_not_available` | 1 | ask_human | none |  | This feature is not part of this product; ask support if you need it. |
 | `service_required` | 1 | fix_and_retry | none |  | Call the public route instead; this one accepts only the server's own services. |
-| `service_retired` | 1 | ask_human | none |  | This feature was removed; upgrade your CLI. |
+| `service_retired` | 1 | ask_human | none |  | This feature was removed; upgrade the databurst CLI with pip install -U databurst-cli. |
 | `service_updating` | 6 | retry | none | 6 | The server is updating; retry in a minute. |
 | `session_revoke_failed` | 6 | retry | partial | 3 | Retry in a moment; the change is completed automatically once sign-out succeeds. |
 | `setup_script_not_found` | 1 | fix_and_retry | none |  | Set the source up by hand; this type has no setup script. |

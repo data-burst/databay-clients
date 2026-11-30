@@ -81,7 +81,7 @@ DQ_RULE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>',
+        'databurst dq-rule create --pipe-uuid <pipe_uuid> --schedule-interval <cron_expression>',
     ),
 )
 
@@ -119,8 +119,8 @@ DQ_RULE_DAG = Operation(
         kind='text',
     ),
     examples=(
-        'databay dq-rule dag <rule_uuid>',
-        'databay dq-rule dag <rule_uuid> --start-date 2026-10-01',
+        'databurst dq-rule dag <rule_uuid>',
+        'databurst dq-rule dag <rule_uuid> --start-date 2026-10-01',
     ),
 )
 
@@ -144,7 +144,7 @@ DQ_RULE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay dq-rule list',
+        'databurst dq-rule list',
     ),
 )
 

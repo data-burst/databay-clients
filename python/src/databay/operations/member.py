@@ -45,7 +45,7 @@ MEMBER_SET_VIEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay member set-view <user-id> --view persona:marketer',
+        'databurst member set-view <user-id> --view persona:marketer',
     ),
 )
 
@@ -69,7 +69,7 @@ MEMBER_VIEWS = Operation(
         shape='object',
     ),
     examples=(
-        'databay member views',
+        'databurst member views',
     ),
 )
 

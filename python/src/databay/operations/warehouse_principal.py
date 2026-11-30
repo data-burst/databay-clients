@@ -52,7 +52,7 @@ WAREHOUSE_PRINCIPAL_DISABLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-principal disable <project_id> <principal_id> --reason "left the team" --yes',
+        'databurst warehouse-principal disable <project_id> <principal_id> --reason "left the team" --yes',
     ),
 )
 
@@ -91,7 +91,7 @@ WAREHOUSE_PRINCIPAL_ENABLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-principal enable <project_id> <principal_id>',
+        'databurst warehouse-principal enable <project_id> <principal_id>',
     ),
 )
 
@@ -115,7 +115,7 @@ WAREHOUSE_PRINCIPAL_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-principal list',
+        'databurst warehouse-principal list',
     ),
     columns=(
         'principal_id',
@@ -155,7 +155,7 @@ WAREHOUSE_PRINCIPAL_LIST_PROJECT = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-principal list-project <project_id>',
+        'databurst warehouse-principal list-project <project_id>',
     ),
     columns=(
         'principal_id',

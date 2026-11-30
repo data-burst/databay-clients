@@ -60,7 +60,7 @@ WAREHOUSE_SERVICE_ACCOUNT_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-service-account create <project_id> --file service-account.json',
+        'databurst warehouse-service-account create <project_id> --file service-account.json',
     ),
 )
 
@@ -97,7 +97,7 @@ WAREHOUSE_SERVICE_ACCOUNT_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay warehouse-service-account delete <project_id> <service_account_id> --yes',
+        'databurst warehouse-service-account delete <project_id> <service_account_id> --yes',
     ),
 )
 
@@ -129,7 +129,7 @@ WAREHOUSE_SERVICE_ACCOUNT_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-service-account list <project_id>',
+        'databurst warehouse-service-account list <project_id>',
     ),
     columns=(
         'uuid',
@@ -194,7 +194,7 @@ WAREHOUSE_SERVICE_ACCOUNT_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-service-account update <project_id> <service_account_id> --name reporting',
+        'databurst warehouse-service-account update <project_id> <service_account_id> --name reporting',
     ),
 )
 

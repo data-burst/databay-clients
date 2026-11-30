@@ -56,7 +56,7 @@ PROJECT_SHARE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-share create source <resource_id> --target-project-id <target_project_id>',
+        'databurst project-share create source <resource_id> --target-project-id <target_project_id>',
     ),
 )
 
@@ -99,7 +99,7 @@ PROJECT_SHARE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-share list source <resource_id>',
+        'databurst project-share list source <resource_id>',
     ),
 )
 
@@ -149,7 +149,7 @@ PROJECT_SHARE_REVOKE = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-share revoke source <resource_id> <target_project_id>',
+        'databurst project-share revoke source <resource_id> <target_project_id>',
     ),
 )
 

@@ -77,7 +77,7 @@ ALERTING_WEBHOOK_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay alerting-webhook create --type discord --name <name> --url-env <url_env>',
+        'databurst alerting-webhook create --type discord --name <name> --url-env <url_env>',
     ),
 )
 
@@ -107,7 +107,7 @@ ALERTING_WEBHOOK_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay alerting-webhook delete <webhook_uuid> --yes',
+        'databurst alerting-webhook delete <webhook_uuid> --yes',
     ),
 )
 
@@ -139,7 +139,7 @@ ALERTING_WEBHOOK_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay alerting-webhook get <webhook_uuid>',
+        'databurst alerting-webhook get <webhook_uuid>',
     ),
 )
 
@@ -163,7 +163,7 @@ ALERTING_WEBHOOK_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay alerting-webhook list',
+        'databurst alerting-webhook list',
     ),
     columns=(
         'uuid',
@@ -220,7 +220,7 @@ ALERTING_WEBHOOK_NOTIFY = Operation(
         kind='empty',
     ),
     examples=(
-        'databay alerting-webhook notify --title "Nightly load done" --body "orders: 1200 rows" --tags pipe-lifecycle',
+        'databurst alerting-webhook notify --title "Nightly load done" --body "orders: 1200 rows" --tags pipe-lifecycle',
     ),
 )
 
@@ -303,7 +303,7 @@ ALERTING_WEBHOOK_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes',
+        'databurst alerting-webhook update <webhook_uuid> --type discord --name ops --url-env DISCORD_WEBHOOK_URL --tags sync-health --yes',
     ),
 )
 

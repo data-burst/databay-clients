@@ -44,8 +44,8 @@ SCHEMA_CHANGE_APPLY = Operation(
         kind='empty',
     ),
     examples=(
-        'databay schema-change apply <event_uuid> --yes',
-        'databay schema-change apply <event_uuid> --backfill --yes',
+        'databurst schema-change apply <event_uuid> --yes',
+        'databurst schema-change apply <event_uuid> --backfill --yes',
     ),
 )
 
@@ -75,7 +75,7 @@ SCHEMA_CHANGE_IGNORE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay schema-change ignore <event_uuid> --yes',
+        'databurst schema-change ignore <event_uuid> --yes',
     ),
 )
 
@@ -114,8 +114,8 @@ SCHEMA_CHANGE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-change list',
-        'databay schema-change list --status detected',
+        'databurst schema-change list',
+        'databurst schema-change list --status detected',
     ),
 )
 
@@ -161,8 +161,8 @@ SCHEMA_CHANGE_PENDING = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-change pending <pipe_uuid>',
-        'databay schema-change pending <pipe_uuid> --status applied --status ignored',
+        'databurst schema-change pending <pipe_uuid>',
+        'databurst schema-change pending <pipe_uuid> --status applied --status ignored',
     ),
 )
 
@@ -208,8 +208,8 @@ SCHEMA_CHANGE_STATE = Operation(
         shape='array',
     ),
     examples=(
-        'databay schema-change state',
-        'databay schema-change state --pipe-uuid <pipe_uuid> --state stopped',
+        'databurst schema-change state',
+        'databurst schema-change state --pipe-uuid <pipe_uuid> --state stopped',
     ),
 )
 

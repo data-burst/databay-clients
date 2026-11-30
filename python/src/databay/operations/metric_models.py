@@ -34,7 +34,7 @@ METRIC_MODELS_CHANGES = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models changes',
+        'databurst metric-models changes',
     ),
 )
 
@@ -101,7 +101,7 @@ METRIC_MODELS_IMPORT_DBT = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models import-dbt --dry-run',
+        'databurst metric-models import-dbt --dry-run',
     ),
 )
 
@@ -133,7 +133,7 @@ METRIC_MODELS_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models list',
+        'databurst metric-models list',
     ),
 )
 
@@ -190,7 +190,7 @@ METRIC_MODELS_METRIC_ADD = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models metric-add --file metric.json',
+        'databurst metric-models metric-add --file metric.json',
     ),
 )
 
@@ -222,7 +222,7 @@ METRIC_MODELS_METRIC_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models metric-list',
+        'databurst metric-models metric-list',
     ),
 )
 
@@ -268,7 +268,7 @@ METRIC_MODELS_METRIC_REMOVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models metric-remove <project_id> order_total --revision 5 --yes',
+        'databurst metric-models metric-remove <project_id> order_total --revision 5 --yes',
     ),
 )
 
@@ -332,7 +332,7 @@ METRIC_MODELS_METRIC_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models metric-update <project_id> order_total --file metric.json',
+        'databurst metric-models metric-update <project_id> order_total --file metric.json',
     ),
 )
 
@@ -376,7 +376,7 @@ METRIC_MODELS_PUBLISH = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models publish',
+        'databurst metric-models publish',
     ),
 )
 
@@ -427,7 +427,7 @@ METRIC_MODELS_PUSH = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models push --yaml "$(cat metrics.yml)"',
+        'databurst metric-models push --yaml "$(cat metrics.yml)"',
     ),
 )
 
@@ -484,7 +484,7 @@ METRIC_MODELS_SET_BREAKDOWNS = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models set-breakdowns <project_id> orders --file breakdowns.json',
+        'databurst metric-models set-breakdowns <project_id> orders --file breakdowns.json',
     ),
 )
 
@@ -516,7 +516,7 @@ METRIC_MODELS_SHOW_DRAFT = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models show-draft',
+        'databurst metric-models show-draft',
     ),
 )
 
@@ -548,7 +548,7 @@ METRIC_MODELS_SHOW_PUBLISHED = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models show-published',
+        'databurst metric-models show-published',
     ),
 )
 
@@ -591,7 +591,7 @@ METRIC_MODELS_VALIDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay metric-models validate --yaml "$(cat metrics.yml)"',
+        'databurst metric-models validate --yaml "$(cat metrics.yml)"',
     ),
 )
 

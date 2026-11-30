@@ -48,7 +48,7 @@ SOURCE_STREAM_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-stream get <source_uuid> --namespace public --stream orders',
+        'databurst source-stream get <source_uuid> --namespace public --stream orders',
     ),
 )
 
@@ -88,8 +88,8 @@ SOURCE_STREAM_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-stream list <source_uuid>',
-        'databay source-stream list <source_uuid> --namespace public',
+        'databurst source-stream list <source_uuid>',
+        'databurst source-stream list <source_uuid> --namespace public',
     ),
 )
 

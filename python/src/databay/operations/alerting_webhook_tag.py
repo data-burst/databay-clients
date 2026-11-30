@@ -26,7 +26,7 @@ ALERTING_WEBHOOK_TAG_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay alerting-webhook-tag list',
+        'databurst alerting-webhook-tag list',
     ),
 )
 

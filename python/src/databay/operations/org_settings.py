@@ -26,7 +26,7 @@ ORG_SETTINGS_GET_APP_SYNC = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-settings get-app-sync',
+        'databurst org-settings get-app-sync',
     ),
     columns=(
         'app_sync',
@@ -70,7 +70,7 @@ ORG_SETTINGS_SET_APP_SYNC = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-settings set-app-sync --app-sync on',
+        'databurst org-settings set-app-sync --app-sync on',
     ),
 )
 

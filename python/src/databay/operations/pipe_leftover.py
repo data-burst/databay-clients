@@ -34,7 +34,7 @@ PIPE_LEFTOVER_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-leftover check <leftover_id>',
+        'databurst pipe-leftover check <leftover_id>',
     ),
 )
 
@@ -66,7 +66,7 @@ PIPE_LEFTOVER_DISMISS = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-leftover dismiss <leftover_id>',
+        'databurst pipe-leftover dismiss <leftover_id>',
     ),
 )
 
@@ -99,7 +99,7 @@ PIPE_LEFTOVER_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-leftover list',
+        'databurst pipe-leftover list',
     ),
 )
 

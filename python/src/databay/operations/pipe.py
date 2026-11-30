@@ -189,7 +189,7 @@ PIPE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders',
+        'databurst pipe create --source-id <source_id> --schema-name public --table-name orders --dest-table-name orders',
     ),
     wait=Wait(
         status_operation='pipe_status',
@@ -254,8 +254,8 @@ PIPE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe delete <pipe_uuid> --yes',
-        'databay pipe delete <pipe_uuid> --yes --drop-destination',
+        'databurst pipe delete <pipe_uuid> --yes',
+        'databurst pipe delete <pipe_uuid> --yes --drop-destination',
     ),
 )
 
@@ -287,7 +287,7 @@ PIPE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe get <pipe_uuid>',
+        'databurst pipe get <pipe_uuid>',
     ),
 )
 
@@ -441,8 +441,8 @@ PIPE_LIST = Operation(
         model='pipe:PipeListResponse',
     ),
     examples=(
-        'databay pipe list',
-        'databay pipe list --status error',
+        'databurst pipe list',
+        'databurst pipe list --status error',
     ),
 )
 
@@ -493,7 +493,7 @@ PIPE_MOVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe move <pipe_uuid> --target-project-id <project_id> --yes',
+        'databurst pipe move <pipe_uuid> --target-project-id <project_id> --yes',
     ),
 )
 
@@ -525,7 +525,7 @@ PIPE_PAUSE = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe pause <pipe_uuid> --yes',
+        'databurst pipe pause <pipe_uuid> --yes',
     ),
 )
 
@@ -582,7 +582,7 @@ PIPE_REBUILD = Operation(
         shape='object',
     ),
     examples=(
-        "databay pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes",
+        "databurst pipe rebuild <pipe_uuid> --source re-extract --reason 'schema drift' --yes",
     ),
 )
 
@@ -614,7 +614,7 @@ PIPE_RESTART = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe restart <pipe_uuid> --yes',
+        'databurst pipe restart <pipe_uuid> --yes',
     ),
 )
 
@@ -646,7 +646,7 @@ PIPE_RESUME = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe resume <pipe_uuid>',
+        'databurst pipe resume <pipe_uuid>',
     ),
 )
 
@@ -678,7 +678,7 @@ PIPE_RETRY = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe retry <pipe_uuid> --yes',
+        'databurst pipe retry <pipe_uuid> --yes',
     ),
     wait=Wait(
         status_operation='pipe_status',
@@ -756,7 +756,7 @@ PIPE_ROLLUP = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe rollup --by source --keys <source_id>',
+        'databurst pipe rollup --by source --keys <source_id>',
     ),
 )
 
@@ -788,7 +788,7 @@ PIPE_STATUS = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe status <pipe_uuid>',
+        'databurst pipe status <pipe_uuid>',
     ),
     resumes=Wait(
         status_operation='pipe_status',
@@ -861,7 +861,7 @@ PIPE_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe update <pipe_uuid> --new-columns ask',
+        'databurst pipe update <pipe_uuid> --new-columns ask',
     ),
 )
 

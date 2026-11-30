@@ -76,7 +76,7 @@ ORG_MEMBER_ADD = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-member add --email ana@example.com --role editor',
+        'databurst org-member add --email ana@example.com --role editor',
     ),
 )
 
@@ -100,7 +100,7 @@ ORG_MEMBER_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-member list',
+        'databurst org-member list',
     ),
 )
 
@@ -132,7 +132,7 @@ ORG_MEMBER_REMOVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-member remove <user_id>',
+        'databurst org-member remove <user_id>',
     ),
 )
 
@@ -180,7 +180,7 @@ ORG_MEMBER_SET_ROLE = Operation(
         shape='object',
     ),
     examples=(
-        'databay org-member set-role <user_id> --role reader',
+        'databurst org-member set-role <user_id> --role reader',
     ),
 )
 

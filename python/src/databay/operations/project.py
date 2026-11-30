@@ -48,7 +48,7 @@ PROJECT_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay project create --name <name> --access restricted',
+        'databurst project create --name <name> --access restricted',
     ),
 )
 
@@ -101,8 +101,8 @@ PROJECT_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay project delete <project_id>',
-        'databay project delete <project_id> --force --target-project-id <target> --manifest-version <version>',
+        'databurst project delete <project_id>',
+        'databurst project delete <project_id> --force --target-project-id <target> --manifest-version <version>',
     ),
 )
 
@@ -141,7 +141,7 @@ PROJECT_DELETE_PREVIEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay project delete-preview <project_id> --target-project-id <target_project_id>',
+        'databurst project delete-preview <project_id> --target-project-id <target_project_id>',
     ),
 )
 
@@ -173,7 +173,7 @@ PROJECT_DELETE_RETRY = Operation(
         shape='object',
     ),
     examples=(
-        'databay project delete-retry <project_id>',
+        'databurst project delete-retry <project_id>',
     ),
 )
 
@@ -205,7 +205,7 @@ PROJECT_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay project get <project_id>',
+        'databurst project get <project_id>',
     ),
 )
 
@@ -229,7 +229,7 @@ PROJECT_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay project list',
+        'databurst project list',
     ),
 )
 
@@ -261,7 +261,7 @@ PROJECT_MY_ACCESS = Operation(
         shape='object',
     ),
     examples=(
-        'databay project my-access <project_id>',
+        'databurst project my-access <project_id>',
     ),
 )
 
@@ -329,8 +329,8 @@ PROJECT_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay project update <project_id> --name "Marketing analytics" --access organization',
-        'databay project update <project_id> --new-columns-default ask',
+        'databurst project update <project_id> --name "Marketing analytics" --access organization',
+        'databurst project update <project_id> --new-columns-default ask',
     ),
 )
 

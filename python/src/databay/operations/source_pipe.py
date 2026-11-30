@@ -48,7 +48,7 @@ SOURCE_PIPE_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-pipe list <source_uuid> --page 2 --page-size 50',
+        'databurst source-pipe list <source_uuid> --page 2 --page-size 50',
     ),
 )
 

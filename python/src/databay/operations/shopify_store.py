@@ -26,7 +26,7 @@ SHOPIFY_STORE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay shopify-store list',
+        'databurst shopify-store list',
     ),
     columns=(
         'uuid',

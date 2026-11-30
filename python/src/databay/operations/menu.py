@@ -52,7 +52,7 @@ MENU_HIDE = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu hide --view persona:marketer --key sql',
+        'databurst menu hide --view persona:marketer --key sql',
     ),
 )
 
@@ -118,7 +118,7 @@ MENU_MOVE = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses',
+        'databurst menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses',
     ),
 )
 
@@ -168,7 +168,7 @@ MENU_PIN = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu pin --view persona:marketer --key pipelines',
+        'databurst menu pin --view persona:marketer --key pipelines',
     ),
 )
 
@@ -211,7 +211,7 @@ MENU_RESET = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu reset --view persona:marketer --yes',
+        'databurst menu reset --view persona:marketer --yes',
     ),
 )
 
@@ -261,7 +261,7 @@ MENU_UNHIDE = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu unhide --view persona:marketer --key sql',
+        'databurst menu unhide --view persona:marketer --key sql',
     ),
 )
 
@@ -311,7 +311,7 @@ MENU_UNPIN = Operation(
         shape='object',
     ),
     examples=(
-        'databay menu unpin --view persona:marketer --key pipelines',
+        'databurst menu unpin --view persona:marketer --key pipelines',
     ),
 )
 

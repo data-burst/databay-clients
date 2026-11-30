@@ -34,7 +34,7 @@ DQ_RESULT_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay dq-result list <rule_uuid>',
+        'databurst dq-result list <rule_uuid>',
     ),
 )
 

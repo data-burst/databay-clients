@@ -41,7 +41,7 @@ DASHBOARDS_DATASET_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-dataset list --warehouse-id <warehouse_id>',
+        'databurst dashboards-dataset list --warehouse-id <warehouse_id>',
     ),
 )
 

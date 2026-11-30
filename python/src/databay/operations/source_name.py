@@ -96,7 +96,7 @@ SOURCE_NAME_CHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source-name check --name <name>',
+        'databurst source-name check --name <name>',
     ),
 )
 

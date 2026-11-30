@@ -77,7 +77,7 @@ CANVAS_ACTIVATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas activate --revision 7 --item-ids <item_id>',
+        'databurst canvas activate --revision 7 --item-ids <item_id>',
     ),
 )
 
@@ -101,7 +101,7 @@ CANVAS_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay canvas list',
+        'databurst canvas list',
     ),
 )
 
@@ -133,7 +133,7 @@ CANVAS_VOLUMES = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas volumes',
+        'databurst canvas volumes',
     ),
 )
 

@@ -34,7 +34,7 @@ SOURCE_CASCADE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay source cascade-delete <source_uuid> --yes',
+        'databurst source cascade-delete <source_uuid> --yes',
     ),
 )
 
@@ -969,16 +969,16 @@ SOURCE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
-        'databay source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
-        'databay source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
-        'databay source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
-        'databay source create shopify --name <name> --access-token-env <access_token_env>',
-        'databay source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>',
-        'databay source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>',
-        'databay source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>',
-        'databay source create instagram --name <name> --access-token-env <access_token_env>',
-        'databay source create linkedin_pages --name <name> --access-token-env <access_token_env>',
+        'databurst source create postgres --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
+        'databurst source create mysql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
+        'databurst source create mssql --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
+        'databurst source create mongodb --name <name> --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>',
+        'databurst source create shopify --name <name> --access-token-env <access_token_env>',
+        'databurst source create meta_ads --name <name> --access-token-env <access_token_env> --account-id <account_id>',
+        'databurst source create google_ads --name <name> --refresh-token-env <refresh_token_env> --customer-id <customer_id>',
+        'databurst source create ga4 --name <name> --property-id <property_id> --service-account-json-env <service_account_json_env>',
+        'databurst source create instagram --name <name> --access-token-env <access_token_env>',
+        'databurst source create linkedin_pages --name <name> --access-token-env <access_token_env>',
     ),
     columns=(
         'uuid',
@@ -1014,7 +1014,7 @@ SOURCE_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay source delete <source_uuid> --yes',
+        'databurst source delete <source_uuid> --yes',
     ),
 )
 
@@ -1046,7 +1046,7 @@ SOURCE_FORCE_DELETE = Operation(
         shape='object',
     ),
     examples=(
-        'databay source force-delete <source_uuid> --yes',
+        'databurst source force-delete <source_uuid> --yes',
     ),
 )
 
@@ -1078,7 +1078,7 @@ SOURCE_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay source get <source_uuid>',
+        'databurst source get <source_uuid>',
     ),
 )
 
@@ -1102,8 +1102,8 @@ SOURCE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay source list',
-        'databay source list --project <project_id>',
+        'databurst source list',
+        'databurst source list --project <project_id>',
     ),
     columns=(
         'uuid',
@@ -1347,7 +1347,7 @@ SOURCE_PRECHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD',
+        'databurst source precheck postgres --host db.example.com --port 5432 --db-name shop --username databay --password-env PGPASSWORD',
     ),
     verdict=Verdict(
         field='/ready',
@@ -1388,7 +1388,7 @@ SOURCE_RECHECK = Operation(
         shape='object',
     ),
     examples=(
-        'databay source recheck <source_uuid>',
+        'databurst source recheck <source_uuid>',
     ),
     verdict=Verdict(
         field='/ready',
@@ -1441,7 +1441,7 @@ SOURCE_RENEW_CREDENTIALS = Operation(
         shape='object',
     ),
     examples=(
-        'databay source renew-credentials <source_uuid> --credentials-stdin --yes',
+        'databurst source renew-credentials <source_uuid> --credentials-stdin --yes',
     ),
 )
 
@@ -1471,7 +1471,7 @@ SOURCE_SETUP_SCRIPT = Operation(
         kind='text',
     ),
     examples=(
-        'databay source setup-script <source_uuid>',
+        'databurst source setup-script <source_uuid>',
     ),
 )
 
@@ -1521,7 +1521,7 @@ SOURCE_SYNC_APP = Operation(
         shape='object',
     ),
     examples=(
-        'databay source sync-app <source_uuid> --acknowledge-org-visible false',
+        'databurst source sync-app <source_uuid> --acknowledge-org-visible false',
     ),
 )
 
@@ -1679,8 +1679,8 @@ SOURCE_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay source update <source_uuid> --name "Orders replica" --yes',
-        'databay source update <source_uuid> --password-env PGPASSWORD --yes',
+        'databurst source update <source_uuid> --name "Orders replica" --yes',
+        'databurst source update <source_uuid> --password-env PGPASSWORD --yes',
     ),
 )
 

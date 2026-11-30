@@ -34,7 +34,7 @@ PROJECT_BUDGET_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-budget list <project_id>',
+        'databurst project-budget list <project_id>',
     ),
 )
 
@@ -128,7 +128,7 @@ PROJECT_BUDGET_SET = Operation(
         shape='object',
     ),
     examples=(
-        'databay project-budget set <project_id> --meter rows_landed --limit 5000000',
+        'databurst project-budget set <project_id> --meter rows_landed --limit 5000000',
     ),
 )
 

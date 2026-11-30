@@ -26,7 +26,7 @@ BACKFILL_REASON_CODE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay backfill-reason-code list',
+        'databurst backfill-reason-code list',
     ),
 )
 

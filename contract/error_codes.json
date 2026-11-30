@@ -2139,7 +2139,7 @@
    "max_retries": null
   },
   "member_is_api_key": {
-   "hint": "Manage it with the API key routes (databay api-key), or revoke the key.",
+   "hint": "Manage it with the API key routes (databurst api-key), or revoke the key.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2721,7 +2721,7 @@
    "max_retries": null
   },
   "persona_unknown": {
-   "hint": "Pick one of the live persona views that databay view list shows.",
+   "hint": "Pick one of the live persona views that databurst view list shows.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2991,7 +2991,7 @@
    "max_retries": null
   },
   "project_required": {
-   "hint": "Send the X-Databay-Project-ID header (databay --project).",
+   "hint": "Send the X-Databay-Project-ID header (databurst --project).",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3429,7 +3429,7 @@
    "max_retries": null
   },
   "service_retired": {
-   "hint": "This feature was removed; upgrade your CLI.",
+   "hint": "This feature was removed; upgrade the databurst CLI with pip install -U databurst-cli.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null

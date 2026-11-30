@@ -67,7 +67,7 @@ DASHBOARDS_CARD_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-card create --file <card_json_file>',
+        'databurst dashboards-card create --file <card_json_file>',
     ),
 )
 
@@ -104,7 +104,7 @@ DASHBOARDS_CARD_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay dashboards-card delete <card_id> --revision <revision> --yes',
+        'databurst dashboards-card delete <card_id> --revision <revision> --yes',
     ),
 )
 
@@ -136,7 +136,7 @@ DASHBOARDS_CARD_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-card get <card_id>',
+        'databurst dashboards-card get <card_id>',
     ),
 )
 
@@ -203,8 +203,8 @@ DASHBOARDS_CARD_LIST = Operation(
         rows='/cards',
     ),
     examples=(
-        'databay dashboards-card list --limit 20',
-        'databay dashboards-card list --q revenue --placement unplaced',
+        'databurst dashboards-card list --limit 20',
+        'databurst dashboards-card list --q revenue --placement unplaced',
     ),
     columns=(
         'id',
@@ -274,7 +274,7 @@ DASHBOARDS_CARD_PREVIEW = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-card preview --file <preview_json_file>',
+        'databurst dashboards-card preview --file <preview_json_file>',
     ),
 )
 
@@ -324,7 +324,7 @@ DASHBOARDS_CARD_RUN = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-card run <card_id>',
+        'databurst dashboards-card run <card_id>',
     ),
 )
 
@@ -391,7 +391,7 @@ DASHBOARDS_CARD_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay dashboards-card update <card_id> --revision <revision> --title <title>',
+        'databurst dashboards-card update <card_id> --revision <revision> --title <title>',
     ),
 )
 

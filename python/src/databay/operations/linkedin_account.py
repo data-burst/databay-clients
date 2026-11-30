@@ -38,7 +38,7 @@ LINKEDIN_ACCOUNT_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN',
+        'databurst linkedin-account list --access-token-env LINKEDIN_ACCESS_TOKEN',
     ),
 )
 

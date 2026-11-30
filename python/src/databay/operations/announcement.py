@@ -41,7 +41,7 @@ ANNOUNCEMENT_LIST = Operation(
         shape='object',
     ),
     examples=(
-        'databay announcement list --locale en',
+        'databurst announcement list --locale en',
     ),
 )
 
@@ -63,7 +63,7 @@ ANNOUNCEMENT_MARK_ALL_READ = Operation(
         kind='empty',
     ),
     examples=(
-        'databay announcement mark-all-read',
+        'databurst announcement mark-all-read',
     ),
 )
 
@@ -93,7 +93,7 @@ ANNOUNCEMENT_MARK_READ = Operation(
         kind='empty',
     ),
     examples=(
-        'databay announcement mark-read <announcement_uuid>',
+        'databurst announcement mark-read <announcement_uuid>',
     ),
 )
 
@@ -123,7 +123,7 @@ ANNOUNCEMENT_MARK_UNREAD = Operation(
         kind='empty',
     ),
     examples=(
-        'databay announcement mark-unread <announcement_uuid>',
+        'databurst announcement mark-unread <announcement_uuid>',
     ),
 )
 

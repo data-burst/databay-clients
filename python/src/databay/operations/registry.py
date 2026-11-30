@@ -26,7 +26,7 @@ REGISTRY_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay registry get',
+        'databurst registry get',
     ),
 )
 

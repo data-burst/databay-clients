@@ -41,7 +41,7 @@ CANVAS_TABLE_CHECK_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas-table-check get <project_id> <run_id>',
+        'databurst canvas-table-check get <project_id> <run_id>',
     ),
 )
 
@@ -91,7 +91,7 @@ CANVAS_TABLE_CHECK_START = Operation(
         shape='object',
     ),
     examples=(
-        'databay canvas-table-check start --source-id <source_id> --file <file>',
+        'databurst canvas-table-check start --source-id <source_id> --file <file>',
     ),
 )
 

@@ -52,7 +52,7 @@ WAREHOUSE_ACCESS_ROLE_CREATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role create <project_id> --name analysts',
+        'databurst warehouse-access-role create <project_id> --name analysts',
     ),
 )
 
@@ -89,7 +89,7 @@ WAREHOUSE_ACCESS_ROLE_DELETE = Operation(
         kind='empty',
     ),
     examples=(
-        'databay warehouse-access-role delete <project_id> <role_id> --yes',
+        'databurst warehouse-access-role delete <project_id> <role_id> --yes',
     ),
 )
 
@@ -128,7 +128,7 @@ WAREHOUSE_ACCESS_ROLE_GET_METRICS = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role get-metrics <project_id> <role_id>',
+        'databurst warehouse-access-role get-metrics <project_id> <role_id>',
     ),
 )
 
@@ -160,7 +160,7 @@ WAREHOUSE_ACCESS_ROLE_LIST = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-access-role list <project_id>',
+        'databurst warehouse-access-role list <project_id>',
     ),
     columns=(
         'uuid',
@@ -198,7 +198,7 @@ WAREHOUSE_ACCESS_ROLE_LIST_MINE = Operation(
         shape='array',
     ),
     examples=(
-        'databay warehouse-access-role list-mine <project_id>',
+        'databurst warehouse-access-role list-mine <project_id>',
     ),
     columns=(
         'role_id',
@@ -243,7 +243,7 @@ WAREHOUSE_ACCESS_ROLE_LIST_TABLES = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role list-tables <project_id> <db_uuid>',
+        'databurst warehouse-access-role list-tables <project_id> <db_uuid>',
     ),
 )
 
@@ -311,7 +311,7 @@ WAREHOUSE_ACCESS_ROLE_SET_METRICS = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json',
+        'databurst warehouse-access-role set-metrics <project_id> <role_id> --file metrics.json',
     ),
 )
 
@@ -368,7 +368,7 @@ WAREHOUSE_ACCESS_ROLE_SET_RULES = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role set-rules <project_id> <role_id> --file rules.json',
+        'databurst warehouse-access-role set-rules <project_id> <role_id> --file rules.json',
     ),
 )
 
@@ -428,7 +428,7 @@ WAREHOUSE_ACCESS_ROLE_SET_SCOPE_MODE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes',
+        'databurst warehouse-access-role set-scope-mode <project_id> <role_id> --scope-mode rules --revision 1 --yes',
     ),
 )
 
@@ -494,7 +494,7 @@ WAREHOUSE_ACCESS_ROLE_UPDATE = Operation(
         shape='object',
     ),
     examples=(
-        'databay warehouse-access-role update <project_id> <role_id> --name finance --revision 1',
+        'databurst warehouse-access-role update <project_id> <role_id> --name finance --revision 1',
     ),
 )
 
