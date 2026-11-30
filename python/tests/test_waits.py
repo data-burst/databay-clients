@@ -9,17 +9,17 @@ import httpx
 import pytest
 from conftest import SERVER, TOKEN, answer
 
-from databay import waits
-from databay.cli.build import operation_command
-from databay.cli.flags import command_flags
-from databay.errors import DatabayError, DatabayWaitError
-from databay.feature_header import FEATURE_SOURCE_HINTS
-from databay.invoke import Session
-from databay.operations.backfill_run import BACKFILL_RUN_CREATE
-from databay.operations.pipe import PIPE_CREATE, PIPE_RETRY
-from databay.resource import Resource
-from databay.tokens import StaticToken
-from databay.transport import Transport
+from databurst_cli import waits
+from databurst_cli.cli.build import operation_command
+from databurst_cli.cli.flags import command_flags
+from databurst_cli.errors import DataburstError, DataburstWaitError
+from databurst_cli.feature_header import FEATURE_SOURCE_HINTS
+from databurst_cli.invoke import Session
+from databurst_cli.operations.backfill_run import BACKFILL_RUN_CREATE
+from databurst_cli.operations.pipe import PIPE_CREATE, PIPE_RETRY
+from databurst_cli.resource import Resource
+from databurst_cli.tokens import StaticToken
+from databurst_cli.transport import Transport
 
 PIPE = "11111111-2222-3333-4444-555555555555"
 STATUS = f"/api/cdc/pipe/{PIPE}/status"
@@ -65,7 +65,7 @@ def test_pending_then_active_succeeds_with_growing_intervals(server):
 def test_a_failure_state_stops_with_its_error_text(server):
     server.on("GET", STATUS, _status("creating"), _status("failed", last_error="slot exhausted"))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server)
 
     assert caught.value.code == "wait_failed"
@@ -77,7 +77,7 @@ def test_a_failure_state_stops_with_its_error_text(server):
 def test_a_state_this_client_does_not_know_stops_the_wait(server):
     server.on("GET", STATUS, _status("migrating"))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server)
 
     assert caught.value.code == "unexpected_wait_state"
@@ -89,7 +89,7 @@ def test_running_out_of_time_is_pending_and_resumable(server):
     server.on("GET", STATUS, _status("creating"))
     clock = Clock()
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server, timeout=10, clock=clock)
 
     assert caught.value.code == "wait_pending"
@@ -101,7 +101,7 @@ def test_running_out_of_time_is_pending_and_resumable(server):
 def test_a_404_while_polling_is_wait_target_gone(server):
     server.on("GET", STATUS, _status("creating"), answer(404, {"detail": "Pipe not found", "code": "pipe_not_found"}))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server)
 
     assert caught.value.code == "wait_target_gone"
@@ -113,7 +113,7 @@ FEATURE_OFF_HEADERS = {"X-Databay-Feature": "disabled; feature=etl; source=overr
 def test_a_feature_turned_off_while_polling_is_a_failed_wait_that_names_it(server):
     server.on("GET", STATUS, _status("creating"), answer(404, {"detail": "Not Found"}, headers=FEATURE_OFF_HEADERS))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server)
 
     assert caught.value.code == "wait_feature_disabled"
@@ -149,7 +149,7 @@ def test_a_status_wait_stopped_by_a_feature_keeps_the_last_status_it_read(cli, s
 def test_a_404_a_plain_call_would_not_call_feature_off_is_still_a_target_gone(server, response):
     server.on("GET", STATUS, _status("creating"), response)
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _run(server)
 
     assert caught.value.code == "wait_target_gone"
@@ -159,7 +159,7 @@ def test_transient_failures_are_retried_until_three_in_a_row(server):
     busy = answer(503, {"detail": "busy", "code": "auth_unavailable"})
     server.on("GET", STATUS, busy, busy, _status("creating"), busy, busy, busy)
 
-    with pytest.raises(DatabayError) as caught:
+    with pytest.raises(DataburstError) as caught:
         _run(server)
 
     assert caught.value.code == "auth_unavailable"
@@ -183,7 +183,7 @@ def test_a_wait_stopped_by_an_expired_token_offers_the_resume(cli, server):
     run = cli("pipe", "retry", PIPE, "--yes", "--wait")
 
     assert run.code == 3
-    assert run.json()["next"] == f"databay pipe status {PIPE} --wait"
+    assert run.json()["next"] == f"databurst pipe status {PIPE} --wait"
     assert run.error()["next"] == run.json()["next"]
 
 
@@ -202,7 +202,7 @@ def test_a_target_gone_while_waiting_is_a_failed_outcome_without_next(cli, serve
 def test_another_refusal_stops_the_wait_at_once(server):
     server.on("GET", STATUS, answer(403, {"detail": "no", "code": "permission_denied"}))
 
-    with pytest.raises(DatabayError) as caught:
+    with pytest.raises(DataburstError) as caught:
         _run(server)
 
     assert caught.value.code == "permission_denied"
@@ -237,7 +237,7 @@ def test_create_without_wait_prints_the_resume_command_as_next(cli, server):
     body = run.json()
     assert body["result"]["uuid"] == PIPE
     assert body["project"] == "proj-active"
-    assert body["next"] == f"databay pipe status {PIPE} --wait"
+    assert body["next"] == f"databurst pipe status {PIPE} --wait"
     assert server.calls("GET", STATUS) == []
 
 
@@ -271,7 +271,7 @@ def test_a_warehouse_create_answers_at_once_and_names_the_wait_as_next(cli, serv
     run = cli("warehouse", "create", "--name", "sales")
 
     assert run.code == 0, run.stderr
-    assert run.json()["next"] == "databay warehouse get w1 --wait --project proj-active"
+    assert run.json()["next"] == "databurst warehouse get w1 --wait --project proj-active"
     assert server.calls("GET", "/api/configstore/databases/w1") == []
 
 
@@ -291,7 +291,7 @@ def test_a_credential_is_not_a_plain_flag(cli, server, create):
 
 
 def test_no_generated_create_offers_a_wait_and_a_retry_keeps_its_own():
-    from databay.spec import OPERATIONS
+    from databurst_cli.spec import OPERATIONS
 
     operations = [waits.operation(operation_id) for operation_id in OPERATIONS]
     creates = [op for op in operations if op.verb == "create"]
@@ -311,7 +311,7 @@ def test_a_wait_that_times_out_exits_4_with_the_last_state_and_next(cli, server)
     body = run.json()
     assert body["wait"]["outcome"] == "pending"
     assert body["wait"]["state"] == "creating"
-    assert body["next"] == f"databay pipe status {PIPE} --wait --timeout 0.001"
+    assert body["next"] == f"databurst pipe status {PIPE} --wait --timeout 0.001"
     assert run.error()["code"] == "wait_pending"
     assert run.events("wait")[0]["state"] == "creating"
 
@@ -337,7 +337,7 @@ def test_a_wait_stopped_by_transient_failures_still_prints_the_trigger_and_how_t
     assert run.code == 6
     body = run.json()
     assert body["result"] == RETRYING
-    assert body["next"] == f"databay pipe status {PIPE} --wait"
+    assert body["next"] == f"databurst pipe status {PIPE} --wait"
     assert run.error()["next"] == body["next"]
 
 
@@ -455,7 +455,7 @@ def test_a_project_scoped_wait_polls_in_the_project_and_its_next_names_it(cli, s
 
     assert run.code == 4
     assert {r.headers["x-databay-project-id"] for r in server.calls("GET", WAREHOUSE_PATH)} == {"proj-other"}
-    assert run.json()["next"] == f"databay warehouse get {WAREHOUSE} --wait --timeout 0.001 --project proj-other"
+    assert run.json()["next"] == f"databurst warehouse get {WAREHOUSE} --wait --timeout 0.001 --project proj-other"
 
 
 def test_resuming_a_project_scoped_wait_sends_the_project(cli, server):
@@ -469,11 +469,11 @@ def test_resuming_a_project_scoped_wait_sends_the_project(cli, server):
 
 
 def test_the_sdk_resumes_a_project_scoped_wait_in_the_active_project(server):
-    from databay import Databay
-    from databay.tokens import StaticToken
+    from databurst_cli import Databurst
+    from databurst_cli.tokens import StaticToken
 
     server.on("GET", WAREHOUSE_PATH, _warehouse("ready"))
-    with server.client() as http, Databay(SERVER, StaticToken(TOKEN), project="proj-sdk", http=http) as client:
+    with server.client() as http, Databurst(SERVER, StaticToken(TOKEN), project="proj-sdk", http=http) as client:
         done = client.warehouse.get(db_uuid=WAREHOUSE, wait=True)
 
     assert done.wait.outcome == "success"

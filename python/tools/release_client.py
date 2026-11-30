@@ -1,5 +1,5 @@
 """
-The steps of a ``databay-cli`` release that semantic-release cannot do itself; see docs/cli.md.
+The steps of a ``databurst-cli`` release that semantic-release cannot do itself; see docs/cli.md.
 
     python python/tools/release_client.py stamp 0.2.0              # write the version semantic-release picked
     python python/tools/release_client.py check --tag python/v0.2.0
@@ -30,7 +30,7 @@ PYPROJECT = CLIENT_ROOT / "pyproject.toml"
 CLIENT_LOCK = CLIENT_ROOT / "uv.lock"
 CHANGELOG = CLIENT_ROOT / "CHANGELOG.md"
 GENERATOR = CLIENT_ROOT / "tools" / "gen_client.py"
-PACKAGE = "databay-cli"
+PACKAGE = "databurst-cli"
 TAG_PREFIX = "python/v"
 
 

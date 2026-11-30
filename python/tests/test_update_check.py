@@ -13,8 +13,8 @@ import time
 
 import pytest
 
-from databay import update_check
-from databay.update_check import UpdateCheck
+from databurst_cli import update_check
+from databurst_cli.update_check import UpdateCheck
 
 
 class Terminal(io.StringIO):
@@ -41,7 +41,7 @@ def _finished(check: UpdateCheck) -> None:
     [
         ({}, True, True, True),
         ({"CI": "true"}, True, True, False),
-        ({"DATABAY_NO_UPDATE_CHECK": "1"}, True, True, False),
+        ({"DATABURST_NO_UPDATE_CHECK": "1"}, True, True, False),
         ({}, False, True, False),
         ({}, True, False, False),
     ],
@@ -62,7 +62,7 @@ def test_a_newer_release_is_announced_with_the_upgrade_command(profile_env):
     _finished(check)
     check.finish(stderr, None)
 
-    assert stderr.getvalue() == "databay 9.0.0 is available: uv tool upgrade databay-cli\n"
+    assert stderr.getvalue() == "databurst 9.0.0 is available: pip install -U databurst-cli\n"
 
 
 def test_the_notice_and_the_check_happen_once_a_day(profile_env):
@@ -124,7 +124,7 @@ def test_a_slow_pypi_holds_the_command_no_longer_than_the_check_timeout(profile_
 def test_a_check_that_finishes_after_the_notice_keeps_noticed_at(profile_env):
     state = profile_env["state"]
     state.mkdir(parents=True, exist_ok=True)
-    _write(profile_env, {"package": "databay-cli", "checked_at": 0, "latest": "9.0.0"})
+    _write(profile_env, {"package": "databurst-cli", "checked_at": 0, "latest": "9.0.0"})
     release = threading.Event()
 
     def fetch() -> str:
@@ -163,27 +163,14 @@ def test_a_cache_without_the_package_is_ignored_and_replaced_by_the_next_check(p
 
     assert stderr.getvalue() == ""
     cache = _cache(profile_env)
-    assert (cache["package"], cache["latest"]) == ("databay-cli", "0.0.1")
-
-
-def test_a_check_deletes_the_cache_named_for_the_package(profile_env):
-    retired = profile_env["state"] / "update-check-databay-cli.json"
-    retired.parent.mkdir(parents=True, exist_ok=True)
-    retired.write_text(json.dumps({"checked_at": time.time(), "latest": "9.0.0"}), encoding="utf-8")
-    check = UpdateCheck(fetch=lambda: "0.0.1")
-
-    check.start()
-    _finished(check)
-
-    assert not retired.exists()
-    assert _cache(profile_env)["latest"] == "0.0.1"
+    assert (cache["package"], cache["latest"]) == ("databurst-cli", "0.0.1")
 
 
 def _on_a_terminal(args: list[str], env: dict[str, str]) -> str:
     """Run the CLI with a terminal as stdin, stdout and stderr; return what the terminal showed."""
     leader, follower = pty.openpty()
     process = subprocess.Popen(
-        [sys.executable, "-m", "databay", *args], stdin=follower, stdout=follower, stderr=follower, env=env
+        [sys.executable, "-m", "databurst_cli", *args], stdin=follower, stdout=follower, stderr=follower, env=env
     )
     os.close(follower)
     seen = b""
@@ -201,12 +188,12 @@ def _on_a_terminal(args: list[str], env: dict[str, str]) -> str:
 
 
 @pytest.mark.parametrize(
-    ("extra", "shown"), [({}, True), ({"CI": "1"}, False), ({"DATABAY_NO_UPDATE_CHECK": "1"}, False)]
+    ("extra", "shown"), [({}, True), ({"CI": "1"}, False), ({"DATABURST_NO_UPDATE_CHECK": "1"}, False)]
 )
 def test_a_command_on_a_terminal_shows_the_cached_notice_unless_turned_off(profile_env, extra, shown):
-    _write(profile_env, {"package": "databay-cli", "checked_at": time.time(), "latest": "9.0.0"})
-    env = {k: v for k, v in os.environ.items() if k not in {"CI", "DATABAY_NO_UPDATE_CHECK"}}
+    _write(profile_env, {"package": "databurst-cli", "checked_at": time.time(), "latest": "9.0.0"})
+    env = {k: v for k, v in os.environ.items() if k not in {"CI", "DATABURST_NO_UPDATE_CHECK"}}
 
     seen = _on_a_terminal(["profile", "list"], {**env, **extra})
 
-    assert ("databay 9.0.0 is available: uv tool upgrade databay-cli" in seen) is shown, seen
+    assert ("databurst 9.0.0 is available: pip install -U databurst-cli" in seen) is shown, seen

@@ -1,4 +1,4 @@
-"""The agent skill: what ``SKILL.md`` names exists, ``databay skill install`` and the skill check in ``status``."""
+"""The agent skill: what ``SKILL.md`` names exists, ``databurst skill install`` and the skill check in ``status``."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ import pytest
 from cli_parse import every_option_name, parse
 from conftest import answer
 
-from databay.agent_skill import SOURCE, read_installed
-from databay.cli.handwritten import HANDWRITTEN
-from databay.version import CLIENT_VERSION
+from databurst_cli.agent_skill import SOURCE, read_installed
+from databurst_cli.cli.handwritten import HANDWRITTEN
+from databurst_cli.version import CLIENT_VERSION
 
 SKILL = SOURCE / "SKILL.md"
 ME = {"sub": "u-1", "preferred_username": "ada", "organization": ["acme"], "principal": "user"}
@@ -22,11 +22,11 @@ def _skill_text() -> str:
 
 
 def _command_lines() -> list[str]:
-    """Every ``databay …`` line of a code block, and every inline ``databay …`` span, except the ``<noun>`` form."""
+    """Every ``databurst …`` line of a code block, and every inline ``databurst …`` span, except the ``<noun>`` form."""
     text = _skill_text()
     lines = [line.strip() for block in re.findall(r"```\n(.*?)```", text, re.DOTALL) for line in block.splitlines()]
-    found = [line for line in lines if line.startswith("databay ")]
-    found += re.findall(r"`(databay [^`]+)`", text)
+    found = [line for line in lines if line.startswith("databurst ")]
+    found += re.findall(r"`(databurst [^`]+)`", text)
     return [line for line in found if "<noun>" not in line]
 
 
@@ -62,7 +62,7 @@ def test_every_command_the_skill_names_parses_with_the_real_cli(line):
 def test_every_hand_written_command_is_in_the_commands_reference():
     reference = (SOURCE / "references" / "commands.md").read_text(encoding="utf-8")
 
-    assert [name for name in HANDWRITTEN if f"`databay {name}`" not in reference] == []
+    assert [name for name in HANDWRITTEN if f"`databurst {name}`" not in reference] == []
 
 
 def test_every_flag_the_skill_names_exists_in_the_cli():
@@ -75,16 +75,16 @@ def test_every_flag_the_skill_names_exists_in_the_cli():
 def test_the_packaged_skill_has_what_both_agents_require_and_no_version():
     front = _frontmatter(_skill_text())
 
-    assert front["name"] == "databay"
+    assert front["name"] == "databurst"
     assert len(front["description"]) > 100
     assert "metadata" not in front
 
 
 INSTALL_PATHS = [
-    ("claude", "user", "home", ".claude/skills/databay"),
-    ("claude", "project", "work", ".claude/skills/databay"),
-    ("codex", "user", "home", ".agents/skills/databay"),
-    ("codex", "project", "work", ".agents/skills/databay"),
+    ("claude", "user", "home", ".claude/skills/databurst"),
+    ("claude", "project", "work", ".claude/skills/databurst"),
+    ("codex", "user", "home", ".agents/skills/databurst"),
+    ("codex", "project", "work", ".agents/skills/databurst"),
 ]
 
 
@@ -108,16 +108,16 @@ def test_install_defaults_to_the_user_scope(cli, profile_env):
     run = cli("skill", "install", "--target", "claude")
 
     assert run.code == 0, run.stderr
-    assert (profile_env["home"] / ".claude/skills/databay/SKILL.md").is_file()
+    assert (profile_env["home"] / ".claude/skills/databurst/SKILL.md").is_file()
 
 
 def test_the_installed_skill_records_the_cli_version_in_its_frontmatter(cli, profile_env):
     cli("skill", "install", "--target", "codex")
 
-    installed = (profile_env["home"] / ".agents/skills/databay/SKILL.md").read_text(encoding="utf-8")
+    installed = (profile_env["home"] / ".agents/skills/databurst/SKILL.md").read_text(encoding="utf-8")
     front = _frontmatter(installed)
-    assert front["metadata.databay-cli-version"] == CLIENT_VERSION
-    assert front["name"] == "databay"
+    assert front["metadata.databurst-cli-version"] == CLIENT_VERSION
+    assert front["name"] == "databurst"
     assert installed.split("---\n", 2)[2] == _skill_text().split("---\n", 2)[2]
 
 
@@ -127,14 +127,14 @@ def _version(folder: Path) -> str | None:
 
 def _plant(folder: Path, version: str | None) -> None:
     folder.mkdir(parents=True)
-    front = f'---\nname: databay\nmetadata:\n  databay-cli-version: "{version}"\n---\n' if version else ""
+    front = f'---\nname: databurst\nmetadata:\n  databurst-cli-version: "{version}"\n---\n' if version else ""
     (folder / "SKILL.md").write_text(front + "old body\n", encoding="utf-8")
     (folder / "notes.txt").write_text("kept until replaced", encoding="utf-8")
 
 
 @pytest.mark.parametrize("version", ["0.0.1", None], ids=["older", "no-version"])
 def test_a_copy_from_another_version_is_skill_exists_and_left_alone(cli, profile_env, version):
-    folder = profile_env["home"] / ".claude/skills/databay"
+    folder = profile_env["home"] / ".claude/skills/databurst"
     _plant(folder, version)
 
     run = cli("skill", "install", "--target", "claude")
@@ -145,13 +145,13 @@ def test_a_copy_from_another_version_is_skill_exists_and_left_alone(cli, profile
     assert error["details"] == {"path": str(folder), "installed_version": version, "cli_version": CLIENT_VERSION}
     assert CLIENT_VERSION in error["message"]
     assert (version or "an unknown version") in error["message"]
-    assert error["next"] == "databay skill install --target claude --scope user --force"
+    assert error["next"] == "databurst skill install --target claude --scope user --force"
     assert (folder / "notes.txt").is_file()
     assert _version(folder) == version
 
 
 def test_force_replaces_a_copy_from_another_version(cli, profile_env):
-    folder = profile_env["work"] / ".agents/skills/databay"
+    folder = profile_env["work"] / ".agents/skills/databurst"
     _plant(folder, "0.0.1")
 
     run = cli("skill", "install", "--target", "codex", "--scope", "project", "--force")
@@ -203,7 +203,7 @@ def test_status_reports_a_current_skill(cli, server, profile_env):
         {
             "target": "claude",
             "scope": "project",
-            "path": str(profile_env["work"] / ".claude/skills/databay"),
+            "path": str(profile_env["work"] / ".claude/skills/databurst"),
             "version": CLIENT_VERSION,
             "problem": None,
             "outdated": False,
@@ -215,7 +215,7 @@ def test_status_reports_a_current_skill(cli, server, profile_env):
 def test_status_reports_skill_outdated_for_a_copy_from_another_version(cli, server, profile_env):
     server.on("GET", "/api/auth/me", answer(200, ME))
     cli("skill", "install", "--target", "claude")
-    _plant(profile_env["home"] / ".agents/skills/databay", "0.0.1")
+    _plant(profile_env["home"] / ".agents/skills/databurst", "0.0.1")
 
     run = cli("status")
 
@@ -229,18 +229,18 @@ def test_status_reports_skill_outdated_for_a_copy_from_another_version(cli, serv
     assert run.events("skill_outdated") == [
         {
             "event": "skill_outdated",
-            "path": str(profile_env["home"] / ".agents/skills/databay"),
+            "path": str(profile_env["home"] / ".agents/skills/databurst"),
             "installed_version": "0.0.1",
             "problem": None,
             "cli_version": CLIENT_VERSION,
-            "next": "databay skill install --target codex --scope user --force",
+            "next": "databurst skill install --target codex --scope user --force",
         }
     ]
 
 
 def test_status_reports_an_unreadable_skill_as_outdated_and_still_succeeds(cli, server, profile_env):
     server.on("GET", "/api/auth/me", answer(200, ME))
-    folder = profile_env["home"] / ".claude/skills/databay"
+    folder = profile_env["home"] / ".claude/skills/databurst"
     folder.mkdir(parents=True)
     (folder / "SKILL.md").write_bytes(b"---\nname: \xff\n---\n")
 
@@ -256,7 +256,7 @@ def test_status_reports_an_unreadable_skill_as_outdated_and_still_succeeds(cli, 
 def test_a_skill_with_crlf_line_endings_is_read(cli, server, profile_env):
     server.on("GET", "/api/auth/me", answer(200, ME))
     cli("skill", "install", "--target", "claude")
-    skill_md = profile_env["home"] / ".claude/skills/databay/SKILL.md"
+    skill_md = profile_env["home"] / ".claude/skills/databurst/SKILL.md"
     skill_md.write_bytes(skill_md.read_bytes().replace(b"\n", b"\r\n"))
 
     run = cli("status")
@@ -266,7 +266,7 @@ def test_a_skill_with_crlf_line_endings_is_read(cli, server, profile_env):
 
 def test_status_and_install_both_see_a_broken_symlink(cli, server, profile_env):
     server.on("GET", "/api/auth/me", answer(200, ME))
-    folder = profile_env["home"] / ".claude/skills/databay"
+    folder = profile_env["home"] / ".claude/skills/databurst"
     folder.parent.mkdir(parents=True)
     folder.symlink_to(profile_env["home"] / "gone")
 
@@ -281,7 +281,7 @@ def test_status_and_install_both_see_a_broken_symlink(cli, server, profile_env):
 def test_status_finds_a_project_copy_above_the_working_directory(cli, server, profile_env, monkeypatch):
     server.on("GET", "/api/auth/me", answer(200, ME))
     project = profile_env["work"]
-    _plant(project / ".agents/skills/databay", "0.0.1")
+    _plant(project / ".agents/skills/databurst", "0.0.1")
     subdirectory = project / "src" / "app"
     subdirectory.mkdir(parents=True)
     monkeypatch.chdir(subdirectory)
@@ -290,7 +290,7 @@ def test_status_finds_a_project_copy_above_the_working_directory(cli, server, pr
 
     assert run.json()["result"]["skill"]["state"] == "skill_outdated"
     [event] = run.events("skill_outdated")
-    assert event["next"] == f"cd {project} && databay skill install --target codex --scope project --force"
+    assert event["next"] == f"cd {project} && databurst skill install --target codex --scope project --force"
 
 
 def test_a_folder_it_cannot_write_is_skill_write_failed(cli, profile_env):
@@ -301,12 +301,12 @@ def test_a_folder_it_cannot_write_is_skill_write_failed(cli, profile_env):
     assert run.code == 2
     error = run.error()
     assert error["code"] == "skill_write_failed"
-    assert error["details"] == {"path": str(profile_env["home"] / ".claude/skills/databay")}
+    assert error["details"] == {"path": str(profile_env["home"] / ".claude/skills/databurst")}
     assert sorted(p.name for p in profile_env["home"].iterdir()) == [".claude"]
 
 
 def test_force_into_a_folder_it_cannot_write_keeps_the_old_copy(cli, profile_env):
-    folder = profile_env["home"] / ".claude/skills/databay"
+    folder = profile_env["home"] / ".claude/skills/databurst"
     _plant(folder, "0.0.1")
     folder.parent.chmod(0o500)
     try:
@@ -317,4 +317,4 @@ def test_force_into_a_folder_it_cannot_write_keeps_the_old_copy(cli, profile_env
     assert run.code == 2
     assert run.error()["code"] == "skill_write_failed"
     assert _version(folder) == "0.0.1"
-    assert sorted(p.name for p in folder.parent.iterdir()) == ["databay"]
+    assert sorted(p.name for p in folder.parent.iterdir()) == ["databurst"]

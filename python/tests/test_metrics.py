@@ -1,4 +1,4 @@
-"""``databay metrics``: the generated list, the hand-written describe and query, and the ``--where`` parser."""
+"""``databurst metrics``: the generated list, the hand-written describe and query, and the ``--where`` parser."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ import shlex
 import pytest
 from conftest import PROJECT, answer
 
-from databay.agent_skill import SOURCE
-from databay.cli.metrics import parse_order, parse_where
-from databay.errors import DatabayUsageError
+from databurst_cli.agent_skill import SOURCE
+from databurst_cli.cli.metrics import parse_order, parse_where
+from databurst_cli.errors import DataburstUsageError
 
 BASE = f"/api/semantic/projects/{PROJECT}/metrics"
 NET_SALES = {
@@ -101,8 +101,8 @@ def test_an_unknown_caller_is_a_usage_error_before_any_request(cli, server):
 
 
 def test_caller_offers_every_caller_the_contract_takes_but_api():
-    from databay.cli.metrics import CALLER_HEADER, CALLERS
-    from databay.operations.metrics import METRICS_QUERY
+    from databurst_cli.cli.metrics import CALLER_HEADER, CALLERS
+    from databurst_cli.operations.metrics import METRICS_QUERY
 
     [header] = [p for p in METRICS_QUERY.params if p.name == CALLER_HEADER]
     assert set(CALLERS) == set(header.choices) - {"api"}
@@ -255,7 +255,7 @@ def test_where_parses_into_a_filter(text, member, op, value):
     ["channel", "channel=", "channel= ", "=paid", "Channel=paid", "1st=x", "channel~paid", "a==b", "a=>5", "a<>b"],
 )
 def test_where_refuses_what_is_not_member_op_value(text):
-    with pytest.raises(DatabayUsageError):
+    with pytest.raises(DataburstUsageError):
         parse_where(text)
 
 
@@ -269,7 +269,7 @@ def test_order_parses_into_an_order(text, member, direction):
 
 @pytest.mark.parametrize("text", ["", "net_sales:down", "-net_sales"])
 def test_order_refuses_what_is_not_member_and_direction(text):
-    with pytest.raises(DatabayUsageError):
+    with pytest.raises(DataburstUsageError):
         parse_order(text)
 
 
@@ -289,7 +289,7 @@ class Terminal(io.StringIO):
 
 
 def _terminal_error(status: int) -> str:
-    from databay.cli.console import Console
+    from databurst_cli.cli.console import Console
 
     stderr = Terminal()
     console = Console(output="table", stdout=Terminal(), stderr=stderr)

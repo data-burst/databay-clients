@@ -1,5 +1,5 @@
 """
-``databay login`` and ``databay logout`` against a scripted server and a scripted Keycloak.
+``databurst login`` and ``databurst logout`` against a scripted server and a scripted Keycloak.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from conftest import DISCOVERY, DISCOVERY_PATH, ISSUER, SERVER, USER_SUB, answer
 from keyring.backend import KeyringBackend
 from keyring.errors import PasswordDeleteError
 
-from databay.credentials import FileStore, credential_key
+from databurst_cli.credentials import FileStore, credential_key
 
 DEVICE = "/realms/databay/protocol/openid-connect/auth/device"
 TOKEN_PATH = "/realms/databay/protocol/openid-connect/token"
@@ -99,7 +99,7 @@ def test_a_device_login_saves_the_profile_and_a_0600_credential(cli, keycloak, p
     assert stat.S_IMODE(store.path(key).stat().st_mode) == 0o600
     assert store.get(key).refresh_token == "refresh-2"
     assert run.json()["result"]["current"] is False
-    assert run.json()["next"] == "databay profile use work"
+    assert run.json()["next"] == "databurst profile use work"
     assert run.events("device_login")[0]["user_code"] == "ABCD-EFGH"
 
 
@@ -122,7 +122,7 @@ def test_a_first_login_becomes_the_current_profile(cli, keycloak, profile_env):
 
     assert run.code == 0, run.stderr
     assert _config(profile_env)["current_profile"] == "default"
-    assert run.json()["next"] == "databay status"
+    assert run.json()["next"] == "databurst status"
 
 
 @pytest.mark.parametrize(
@@ -436,7 +436,7 @@ def test_a_keyring_login_then_logout_leaves_the_keyring_empty(cli, keycloak, mem
     logout = cli("logout", "--profile", "work")
 
     assert login.code == 0, login.stderr
-    assert list(stored) == [("databay-cli", credential_key(SERVER, USER_SUB))]
+    assert list(stored) == [("databurst-cli", credential_key(SERVER, USER_SUB))]
     assert logout.code == 0, logout.stderr
     assert memory_keyring.entries == {}
 

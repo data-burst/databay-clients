@@ -6,10 +6,10 @@ import httpx
 import pytest
 from conftest import SERVER, TOKEN, FakeServer, answer
 
-from databay.errors import DatabayError
-from databay.tokens import StaticToken
-from databay.transport import Request, Transport
-from databay.version import CLIENT_VERSION
+from databurst_cli.errors import DataburstError
+from databurst_cli.tokens import StaticToken
+from databurst_cli.transport import Request, Transport
+from databurst_cli.version import CLIENT_VERSION
 
 
 def _transport(server: FakeServer, events: list, sleeps: list, *, retries: bool = True) -> Transport:
@@ -42,7 +42,7 @@ def test_retries_stop_after_three_and_the_error_names_the_attempts(server):
     server.on("GET", "/x", answer(503, {"detail": "busy", "code": "auth_unavailable"}))
     sleeps: list[float] = []
 
-    with pytest.raises(DatabayError) as caught:
+    with pytest.raises(DataburstError) as caught:
         _transport(server, [], sleeps).send(Request("GET", "/x"))
 
     assert caught.value.code == "auth_unavailable"
@@ -77,7 +77,7 @@ def test_a_write_with_an_idempotency_key_is_retried(server):
 def test_a_write_without_a_key_is_sent_once(server):
     server.on("POST", "/x", answer(503, {"detail": "busy", "code": "auth_unavailable"}), answer(200, {}))
 
-    with pytest.raises(DatabayError):
+    with pytest.raises(DataburstError):
         _transport(server, [], []).send(Request("POST", "/x"))
 
     assert len(server.calls("POST", "/x")) == 1
@@ -86,7 +86,7 @@ def test_a_write_without_a_key_is_sent_once(server):
 def test_a_refusal_is_not_retried(server):
     server.on("GET", "/x", answer(409, {"detail": "busy", "code": "rebuild_in_progress"}), answer(200, {}))
 
-    with pytest.raises(DatabayError):
+    with pytest.raises(DataburstError):
         _transport(server, [], []).send(Request("GET", "/x"))
 
     assert len(server.calls("GET", "/x")) == 1
@@ -95,7 +95,7 @@ def test_a_refusal_is_not_retried(server):
 def test_no_retry_sends_once(server):
     server.on("GET", "/x", answer(503, {"detail": "busy", "code": "auth_unavailable"}), answer(200, {}))
 
-    with pytest.raises(DatabayError):
+    with pytest.raises(DataburstError):
         _transport(server, [], [], retries=False).send(Request("GET", "/x"))
 
     assert len(server.calls("GET", "/x")) == 1
@@ -117,7 +117,7 @@ def test_every_request_says_who_sent_it(server):
 
     sent = server.calls("GET", "/x")[0]
     assert sent.headers["authorization"] == f"Bearer {TOKEN}"
-    assert sent.headers["user-agent"] == f"databay-python/{CLIENT_VERSION} (sdk)"
+    assert sent.headers["user-agent"] == f"databurst-python/{CLIENT_VERSION} (sdk)"
     assert sent.headers["traceparent"].startswith("00-")
 
 

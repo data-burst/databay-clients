@@ -25,7 +25,7 @@ the skill's reference pages. They are marked in `.gitattributes`, and each start
   (`python tools/gen_client.py --check`) fails a pull request that edits one by hand. Change the
   generator or the hand-written code it reads, then run `python tools/gen_client.py` and commit
   what it writes.
-- `contract/` changes only through the Databay server's sync, which opens a pull request holding the
+- `contract/` changes only through the Databurst server's sync, which opens a pull request holding the
   new contract and the regenerated client. Don't edit it: the release check compares every file with
   the digest `contract/SOURCE` records, and its owner reviews every change to it (`CODEOWNERS`). If
   the contract is wrong, open an issue.

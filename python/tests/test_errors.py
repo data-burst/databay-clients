@@ -9,13 +9,13 @@ import httpx
 import pytest
 from conftest import PROJECT, SERVER, TOKEN, answer
 
-from databay.error_catalog import EXIT_CODES, LOCAL_CODES, SERVER_EXIT_OVERRIDES, UNCODED_404_HINT, server_exit
-from databay.error_codes import EXCEPTIONS, REGISTRY
-from databay.errors import DatabayFeatureDisabled
-from databay.feature_header import FEATURE_SOURCE_HINTS
-from databay.sdk import Databay
-from databay.tokens import StaticToken
-from databay.version import CLIENT_VERSION
+from databurst_cli.error_catalog import EXIT_CODES, LOCAL_CODES, SERVER_EXIT_OVERRIDES, UNCODED_404_HINT, server_exit
+from databurst_cli.error_codes import EXCEPTIONS, REGISTRY
+from databurst_cli.errors import DataburstFeatureDisabled
+from databurst_cli.feature_header import FEATURE_SOURCE_HINTS
+from databurst_cli.sdk import Databurst
+from databurst_cli.tokens import StaticToken
+from databurst_cli.version import CLIENT_VERSION
 
 PIPE = "11111111-2222-3333-4444-555555555555"
 PIPE_PATH = f"/api/cdc/pipe/{PIPE}"
@@ -199,8 +199,8 @@ def test_a_gated_404_raises_the_named_exception_from_the_sdk(server):
 
     with (
         server.client() as http,
-        Databay(SERVER, StaticToken(TOKEN), project=PROJECT, http=http) as client,
-        pytest.raises(DatabayFeatureDisabled) as caught,
+        Databurst(SERVER, StaticToken(TOKEN), project=PROJECT, http=http) as client,
+        pytest.raises(DataburstFeatureDisabled) as caught,
     ):
         client.dashboards.get(board_id="b1")
 

@@ -8,7 +8,7 @@ import pytest
 from conftest import PROJECT, answer
 from pydantic import ValidationError
 
-from databay.models.shared import CardParam, CardQuery
+from databurst_cli.models.shared import CardParam, CardQuery
 
 BOARD_ID = "b1"
 BOARD_PATH = f"/api/insights/boards/{BOARD_ID}"

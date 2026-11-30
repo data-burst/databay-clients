@@ -1,4 +1,4 @@
-"""Parse a written ``databay …`` command line with the real CLI parser, without running it."""
+"""Parse a written ``databurst …`` command line with the real CLI parser, without running it."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import shlex
 
 import click
 
-from databay.cli.main import root
+from databurst_cli.cli.main import root
 
 
 def _placeholder(param: click.Parameter, value: str) -> str:
@@ -33,8 +33,8 @@ def _fill(command: click.Command, words: list[str]) -> list[str]:
 def parse(line: str) -> click.Context:
     """The context of the command ``line`` names; a word or flag the CLI lacks raises ``click.UsageError``."""
     words = shlex.split(line)
-    assert words[0] == "databay"
-    ctx = root.make_context("databay", words[1:])
+    assert words[0] == "databurst"
+    ctx = root.make_context("databurst", words[1:])
     command: click.Command = root
     while isinstance(command, click.Group):
         rest = [*getattr(ctx, "_protected_args", []), *ctx.args]
