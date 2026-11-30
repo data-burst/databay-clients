@@ -45,6 +45,11 @@ if TYPE_CHECKING:
     from databurst_cli.resources.docs_article import DocsArticleResource
     from databurst_cli.resources.dq_result import DqResultResource
     from databurst_cli.resources.dq_rule import DqRuleResource
+    from databurst_cli.resources.elt_model import EltModelResource
+    from databurst_cli.resources.elt_model_build import EltModelBuildResource
+    from databurst_cli.resources.elt_model_run import EltModelRunResource
+    from databurst_cli.resources.elt_model_source import EltModelSourceResource
+    from databurst_cli.resources.elt_model_version import EltModelVersionResource
     from databurst_cli.resources.feature import FeatureResource
     from databurst_cli.resources.google_ads_source import GoogleAdsSourceResource
     from databurst_cli.resources.google_analytics_source import GoogleAnalyticsSourceResource
@@ -321,6 +326,36 @@ class Api:
         from databurst_cli.resources.dq_rule import DqRuleResource
 
         return DqRuleResource(self._session)
+
+    @cached_property
+    def elt_model(self) -> EltModelResource:
+        from databurst_cli.resources.elt_model import EltModelResource
+
+        return EltModelResource(self._session)
+
+    @cached_property
+    def elt_model_build(self) -> EltModelBuildResource:
+        from databurst_cli.resources.elt_model_build import EltModelBuildResource
+
+        return EltModelBuildResource(self._session)
+
+    @cached_property
+    def elt_model_run(self) -> EltModelRunResource:
+        from databurst_cli.resources.elt_model_run import EltModelRunResource
+
+        return EltModelRunResource(self._session)
+
+    @cached_property
+    def elt_model_source(self) -> EltModelSourceResource:
+        from databurst_cli.resources.elt_model_source import EltModelSourceResource
+
+        return EltModelSourceResource(self._session)
+
+    @cached_property
+    def elt_model_version(self) -> EltModelVersionResource:
+        from databurst_cli.resources.elt_model_version import EltModelVersionResource
+
+        return EltModelVersionResource(self._session)
 
     @cached_property
     def feature(self) -> FeatureResource:
