@@ -22,12 +22,13 @@ class CanvasResource(Resource):
         revision: int,
         project_id: str | Unset = UNSET,
         acknowledge_org_visible: bool | Unset = UNSET,
+        agent_block_id: str | None | Unset = UNSET,
         item_ids: list[str] | None | Unset = UNSET,
         secrets: dict[str, Any] | Unset = UNSET,
         project: str | None = None,
     ) -> ActivationOut:
         """Activate. ``databay canvas activate``."""
-        return self._call(_ops.CANVAS_ACTIVATE, {'project_id': project_id, 'acknowledge_org_visible': acknowledge_org_visible, 'item_ids': item_ids, 'revision': revision, 'secrets': secrets}, project=project)
+        return self._call(_ops.CANVAS_ACTIVATE, {'project_id': project_id, 'acknowledge_org_visible': acknowledge_org_visible, 'agent_block_id': agent_block_id, 'item_ids': item_ids, 'revision': revision, 'secrets': secrets}, project=project)
 
     def list(self) -> CanvasListResponse:
         """Summaries. ``databay canvas list``."""

@@ -46,6 +46,7 @@ class User(ResponseModel):
     azp: str | None = None
     dashboard_flags: dict[str, bool] | None = None
     email: str | None = None
+    email_verified: bool | None = None
     entitlements: dict[str, Any] | None = None
     family_name: str | None = None
     feature_flags: dict[str, bool] | None = None

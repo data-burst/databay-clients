@@ -10,12 +10,11 @@ from databay.model_base import OpenStrEnum, ResponseModel
 
 class TransformsUnavailable(OpenStrEnum):
     DIRECT_LOAD_SOURCE = 'direct_load_source'
-    DESTINATION_UNSUPPORTED = 'destination_unsupported'
     SOURCE_UNSUPPORTED = 'source_unsupported'
 
 
 class PipeConfigOptionsResponse(ResponseModel):
-    dest_table_rename_locked_sink_types: list[str] | None = None
+    dest_table_rename_locked: bool = False
     scheduling: bool
     serviceable: bool
     supports_blocking_snapshot: bool = False

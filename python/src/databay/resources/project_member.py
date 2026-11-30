@@ -11,10 +11,19 @@ from databay.operations import project_member as _ops
 from databay.resource import Resource, UNSET, Unset
 
 if TYPE_CHECKING:
-    from databay.models.project_member import Member, MemberSearchOut, ProjectMemberListResponse, ProjectPeopleOut
+    from databay.models.project_member import Member, MemberSearchOut, ProjectContactsOut, ProjectMemberListResponse, ProjectPeopleOut
 
 
 class ProjectMemberResource(Resource):
+
+    def contacts(
+        self,
+        *,
+        project_id: str | Unset = UNSET,
+        project: str | None = None,
+    ) -> ProjectContactsOut:
+        """List Contacts. ``databay project-member contacts``."""
+        return self._call(_ops.PROJECT_MEMBER_CONTACTS, {'project_id': project_id}, project=project)
 
     def list(
         self,

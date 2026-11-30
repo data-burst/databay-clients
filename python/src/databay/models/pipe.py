@@ -277,6 +277,7 @@ class PipeV2DetailResponse(ResponseModel):
     cron_expression: str | None = None
     dest_table_name: str | None = None
     error_code: str | None = None
+    error_detail: dict[str, str | int] | None = None
     freshness_state: FreshnessState | None = None
     health: PipeHealth | None = None
     health_detail: str | None = None

@@ -278,10 +278,9 @@ def test_a_warehouse_create_answers_at_once_and_names_the_wait_as_next(cli, serv
 @pytest.mark.parametrize(
     "create",
     [
-        ("db", "create", "--password", "plain"),
         ("alerting-webhook", "create", "--url", "https://hooks.example.com/token"),
     ],
-    ids=["db-password", "webhook-url"],
+    ids=["webhook-url"],
 )
 def test_a_credential_is_not_a_plain_flag(cli, server, create):
     run = cli(*create)

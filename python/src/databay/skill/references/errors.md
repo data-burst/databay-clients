@@ -88,6 +88,9 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `activation_unavailable` | 6 | retry | unknown | 3 | Retry the activation; contact support if it keeps failing. |
 | `active_org_not_stored` | 1 | ask_human | none |  | Contact support; your organization choice could not be saved. |
 | `actor_required` | 1 | fix_and_retry | none |  | Name an acting user who belongs to an organization. |
+| `agent_consent_required` | 1 | ask_human | none |  | Ask an organization admin to turn on the agent, then try again. |
+| `agent_rate_limited` | 6 | retry | none | 1 | Wait for the Retry-After interval before changing this person's menu again. |
+| `agent_unavailable` | 6 | retry | none | 3 | The server did not answer the agent; try again in a moment. |
 | `ai_busy_today` | 1 | do_first | none |  | Try again after resets_at, or write the query in the SQL editor. |
 | `ai_daily_limit` | 1 | do_first | none |  | Wait until resets_at, or contact us for more questions. |
 | `ai_plan_unknown` | 1 | ask_human | none |  | Contact support; the AI assistant cannot read your plan. |
@@ -109,6 +112,12 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `api_key_project_refused` | 1 | fix_and_retry | none |  | Name projects of your organization that you administer. |
 | `api_key_replay_unavailable` | 1 | do_first | none |  | Rotate the key to get a new secret. |
 | `api_key_revoked` | 1 | do_first | none |  | Create a new key. |
+| `app_sync_needs_destination` | 1 | do_first | partial |  | Pick a warehouse for this project, then sync the app again. |
+| `app_sync_other_project` | 1 | do_first | none |  | Sync the app from the project it syncs in, or stop its pipes there first. |
+| `app_sync_stopped_by_plan` | 1 | ask_human | partial |  | Upgrade the plan or free some pipes, then sync the app again. |
+| `app_sync_unresolved` | 1 | ask_human | none |  | Connecting this app failed on our side; contact support. |
+| `approval_interrupted` | 1 | ask_human | unknown |  | Check what each change did, then ask the member to approve what is left. |
+| `approval_stale` | 1 | fix_and_retry | none |  | Show the changes again and ask for a new approval. |
 | `attach_unsupported_source` | 1 | fix_and_retry | none |  | Create the pipe without reader_id; it then gets a reader of its own. |
 | `auth_unavailable` | 6 | retry | unknown | 3 | Retry after the Retry-After interval. |
 | `backfill_already_running` | 1 | do_first | none |  | Wait for the running backfill named by run_uuid to finish, then start another. |
@@ -120,9 +129,14 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `baseline_table_missing` | 1 | do_first | none |  | Wait until the pipe creates its table, then try again. |
 | `baseline_unavailable` | 6 | retry | none | 3 | Retry in a moment. |
 | `being_removed` | 6 | retry | none | 3 | Retry in a few minutes; the account is still being removed. |
+| `billing_close_busy` | 6 | retry | none | 3 | Wait for the other billing close to finish, then run it again. |
+| `billing_not_offered` | 1 | ask_human | none |  | Contact us to change your plan or add a payment method. |
+| `billing_refused` | 1 | ask_human | none |  | Update your payment method under Manage billing, then try again; contact us if it persists. |
+| `billing_unavailable` | 6 | retry | none | 3 | Payments are briefly unavailable; try again in a few minutes. |
 | `binding_not_found` | 1 | fix_and_retry | none |  | List the resource's bindings and pick one of them. |
 | `binding_pending` | 6 | retry | none | 5 | Retry in a few seconds; a resource that cannot be placed is listed under Needs a home. |
 | `binding_removing` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
+| `block_not_open` | 1 | fix_and_retry | none |  | Open the conversation again to see how this step ended. |
 | `board_not_found` | 1 | fix_and_retry | none |  | List the dashboards and pick one you can see. |
 | `budget_below_usage` | 1 | fix_and_retry | none |  | Confirm to pause the project, or set a budget at or above current. |
 | `built_table_restricted_upstream` | 1 | fix_and_retry | none |  | Let the role read the upstream table in full, or grant it the upstream table instead of the built one. |
@@ -131,9 +145,12 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `card_not_found` | 1 | fix_and_retry | none |  | Pick a card key the dashboard has. |
 | `card_revision_conflict` | 1 | do_first | none |  | Reload the card to get its current revision, reapply your change, then save again. |
 | `catalogue_unavailable` | 6 | retry | none | 3 | Try again in a moment. |
+| `cell_card_limit` | 1 | fix_and_retry | complete |  | Show fewer cards in one cell, and the rest in the next cell. |
+| `cell_memory_exceeded` | 1 | fix_and_retry | unknown |  | Read fewer rows or work in chunks, then run the cell again. |
+| `cell_output_too_large` | 1 | fix_and_retry | complete |  | Print less, such as a head, a count or a summary, then run the cell again. |
+| `cell_timeout` | 1 | fix_and_retry | unknown |  | Work on a sample or in smaller steps, then run the cell again. |
 | `change_event_not_found` | 1 | fix_and_retry | none |  | List the pipe's schema changes and pick one you can see. |
-| `clickhouse_admin_refused` | 1 | ask_human | none |  | Ask your Databay administrator to check the analytics server's admin account. |
-| `clickhouse_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
+| `checkout_not_needed` | 1 | fix_and_retry | none |  | Change the plan on the plans page, or update the card under Manage billing. |
 | `client_config_unavailable` | 1 | ask_human | none |  | Ask the operator to configure the browser sign-in address on the auth service. |
 | `column_decision_stale` | 1 | fix_and_retry | none |  | Reload the pipe's schema changes and decide on the column as it is listed now. |
 | `column_decision_unavailable` | 6 | retry | unknown | 3 | Retry in a moment; repeating the same decision is safe. |
@@ -149,9 +166,15 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `configstore_timeout` | 6 | retry | unknown | 3 | Retry in a moment. |
 | `configstore_unavailable` | 6 | retry | none | 3 | Retry in a moment. |
 | `conflicting_table_rules` | 1 | fix_and_retry | none |  | Give the named roles the same columns or the same row filter on the table. |
+| `connect_link_expired` | 1 | do_first | none |  | Ask the agent for a new link to connect the app. |
+| `connect_link_other_member` | 1 | ask_human | none |  | Sign in as the person the link was made for, or ask the agent for a link of your own. |
+| `connect_link_other_org` | 1 | do_first | none |  | Switch to the organization the link was made in, then open it again. |
+| `connect_link_used` | 1 | do_first | none |  | This link was already used; ask the agent for a new one to connect again. |
+| `connect_link_wrong_target` | 1 | do_first | none |  | Ask for a new connect link, then connect from the project it names. |
 | `connector_missing` | 1 | do_first | none |  | Connect the source named in connector and wait for its first data. |
+| `connector_not_allowed` | 1 | ask_human | none |  | Ask the person to do this in the app themselves. |
 | `console_answer_invalid` | 1 | ask_human | none |  | Contact support with the request id. |
-| `console_not_scoped` | 1 | ask_human | none |  | Contact support, or whoever runs your Databay server, to turn project scoping on for the SQL console. |
+| `console_not_scoped` | 1 | ask_human | none |  | Contact support, or whoever runs your server, to turn project scoping on for the SQL console. |
 | `console_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `continuation_invalid` | 1 | ask_human | none |  | Connect again. |
 | `continuation_org_mismatch` | 1 | ask_human | none |  | Connect again while signed in to the right organization. |
@@ -176,12 +199,12 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `dataset_unavailable` | 1 | ask_human | none |  | Contact support; the dataset's tables are in a shape no dataset reads. |
 | `dataset_version_retired` | 1 | fix_and_retry | none |  | Update the card to current_version. |
 | `delete_blocked` | 1 | fix_and_retry | none |  | Pick another target project, or first move what the answer's hint names. |
+| `demo_request_too_soon` | 6 | retry | none | 1 | Retry after the Retry-After interval. |
+| `demo_request_unavailable` | 6 | retry | none | 2 | Retry shortly, or email us. |
 | `dest_schema_rejected` | 1 | fix_and_retry | none |  | Point the pipe at a new destination table, or drop the existing table if you no longer need its data. |
 | `dest_unreachable` | 6 | retry | none | 3 | Retry; if it keeps failing, check the destination warehouse's connection details. |
 | `destination_check_refused` | 1 | fix_and_retry | none |  | Fix the warehouse's connection settings or its user's access as detail says, then retry. |
-| `destination_table_exists` | 1 | fix_and_retry | none |  | Pick another destination table, or change the transformation that already writes it. |
 | `destination_table_incompatible` | 1 | fix_and_retry | none |  | Pick another destination table name, or drop the existing table, then retry. |
-| `destination_table_taken` | 1 | fix_and_retry | none |  | Pick another destination table. |
 | `disable_reason_too_long` | 1 | fix_and_retry | none |  | Shorten the reason. |
 | `docs_article_moved` | 1 | fix_and_retry | none |  | Follow Location to the article's current slug. |
 | `docs_article_not_found` | 1 | fix_and_retry | none |  | Check the article slug. |
@@ -205,7 +228,6 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `entitlements_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `exists` | 1 | fix_and_retry | none |  | Renew the connected account's credentials instead. |
 | `external_plan` | 1 | ask_human | none |  | Change the plan in the Shopify app; this meter takes no override. |
-| `external_warehouses_unsupported` | 1 | ask_human | none |  | Use the managed warehouse; pipelines land there without a destination to register. |
 | `extra_is_primary` | 1 | fix_and_retry | none |  | Leave the primary property out of the extra properties. |
 | `feature_not_in_plan` | 1 | ask_human | none |  | Ask an organization admin to move to a plan that includes this feature. |
 | `feature_not_rollout` | 1 | fix_and_retry | none |  | Pick a rollout feature; only those can be set per organization. |
@@ -224,6 +246,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `file_uncompressed_too_large` | 1 | fix_and_retry | none |  | Remove unused sheets or rows from the workbook, or save the data as CSV. |
 | `file_unreadable` | 1 | fix_and_retry | none |  | Open the file, save it again as .csv or .xlsx, and upload the new copy. |
 | `file_upload_needs_acknowledgement` | 1 | ask_human | none |  | Review the listed warnings and confirm again, acknowledging each one. |
+| `filter_not_available` | 1 | fix_and_retry | none |  | Remove this filter; the page can't apply it yet. |
 | `filter_type_conflict` | 1 | fix_and_retry | none |  | Rename the filter, keep its kind, or take the card off this dashboard. |
 | `folder_cycle` | 1 | fix_and_retry | none |  | Move the folder somewhere outside itself. |
 | `folder_name_taken` | 1 | fix_and_retry | none |  | Pick another folder name. |
@@ -240,15 +263,15 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `git_connection_busy` | 6 | retry | none | 3 | Retry in a moment; the git connection changed meanwhile. |
 | `git_connection_exists` | 1 | do_first | none |  | Disconnect the project's repository first, then connect again. |
 | `git_host_key_changed` | 1 | ask_human | none |  | Check the repository host's key; if the change is expected, connect the repository again. |
-| `git_installation_not_yours` | 1 | do_first | none |  | Install the Databay GitHub App from Databay's own install link, then connect again. |
+| `git_installation_not_yours` | 1 | do_first | none |  | Install the server's GitHub App from the server's own install link, then connect again. |
 | `git_not_connected` | 1 | do_first | none |  | Connect a repository to the project first. |
 | `git_ref_not_found` | 1 | fix_and_retry | none |  | Name a branch and folder that exist in the repository. |
-| `git_repo_not_installed` | 1 | do_first | none |  | Install the Databay GitHub App on the repository, then connect again. |
+| `git_repo_not_installed` | 1 | do_first | none |  | Install the server's GitHub App on the repository, then connect again. |
 | `git_repo_too_large` | 1 | fix_and_retry | none |  | Make the dbt folder smaller, or keep large files out of it. |
 | `git_sync_failed` | 6 | retry | none | 3 | Retry the sync; if it keeps failing, tell support. |
 | `git_unreachable` | 6 | retry | none | 3 | Retry in a moment; the repository's host did not answer. |
 | `github_app_not_configured` | 1 | fix_and_retry | none |  | Connect with a deploy key or a token; this server has no GitHub App. |
-| `github_app_permission_refused` | 1 | do_first | none |  | Grant the Databay GitHub App the permissions Databay lists, then retry. |
+| `github_app_permission_refused` | 1 | do_first | none |  | Grant the server's GitHub App the permissions the server lists, then retry. |
 | `github_unavailable` | 6 | retry | none | 3 | Retry in a moment; GitHub did not answer. |
 | `home_board_not_deletable` | 1 | do_first | none |  | Set another dashboard as the project's Overview, then delete this one. |
 | `home_conflict` | 1 | fix_and_retry | none |  | Share the resource into the project instead; it already has a home project. |
@@ -257,6 +280,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `idempotency_key_reused` | 1 | fix_and_retry | none |  | Send a new Idempotency-Key for a new request. |
 | `immutable_source_field` | 1 | fix_and_retry | none |  | Create a new source to change the fields listed. |
 | `import_conflict` | 1 | fix_and_retry | none |  | Choose which side wins for the conflicting overrides, then import again. |
+| `insights_unavailable` | 6 | retry | none | 3 | Nothing was changed; retry in a moment. |
 | `instance_name_taken` | 1 | fix_and_retry | none |  | Pick another name. |
 | `internal_sink_not_found` | 1 | do_first | none |  | Wait for the organization's managed warehouse to be set up; contact support if it does not appear. |
 | `invalid_account_id` | 1 | fix_and_retry | none |  | Send a valid account id for the platform. |
@@ -281,17 +305,14 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `invitation_not_found` | 1 | fix_and_retry | none |  | Reload the list of invitations and pick one that is still there. |
 | `invitation_not_valid` | 1 | ask_human | none |  | Ask the person who invited you for a new invitation. |
 | `invitation_rate_limited` | 6 | retry | none | 3 | Wait for the Retry-After interval, then open the link again. |
-| `invitation_single_org` | 1 | ask_human | none |  | Contact support to join another organization. |
-| `job_name_exists` | 1 | fix_and_retry | none |  | Pick another name for the transformation. |
-| `job_name_taken` | 1 | fix_and_retry | none |  | Pick another name; transformation names are unique in the organization. |
-| `job_not_found` | 1 | fix_and_retry | none |  | List the transformations and pick one you can see. |
 | `keyless_selection_needs_key` | 1 | fix_and_retry | none |  | Name a primary_key for the selection on this keyless table. |
 | `landed_tables_unreadable` | 1 | fix_and_retry | none |  | Fix the warehouse's connection settings or its user's access as detail says, then retry. |
 | `last_admin` | 1 | do_first | none |  | Make another member an admin first. |
+| `layout_revision_conflict` | 1 | fix_and_retry | none |  | Read the current layout from the answer, reapply your change to it, then send it again. |
 | `leftover_check_unavailable` | 6 | retry | none | 3 | Check that the database is reachable, then check again. |
 | `leftover_not_found` | 1 | fix_and_retry | none |  | Reload the list; this leftover is already resolved or is not in your project. |
 | `leftover_source_gone` | 1 | ask_human | none |  | Drop it on the database yourself with the SQL shown, then dismiss it. |
-| `lineage_unreadable` | 1 | ask_human | none |  | Ask your Databay administrator to check the warehouse's query log. |
+| `lineage_unreadable` | 1 | ask_human | none |  | Ask your administrator to check the warehouse's query log. |
 | `lineage_window_too_large` | 1 | fix_and_retry | none |  | Read the lineage in shorter windows. |
 | `login_validity_invalid` | 1 | fix_and_retry | none |  | Pick an expiry date in the future and within the allowed number of days. |
 | `logout_failed` | 6 | retry | unknown | 3 | Retry signing out. |
@@ -317,7 +338,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `missing_param` | 1 | fix_and_retry | none |  | Bind the parameter to a filter, or give it a fixed value. |
 | `missing_sources` | 1 | do_first | none |  | Connect the sources listed in missing. |
 | `model_check_unavailable` | 6 | retry | none | 3 | Retry in a moment; nothing was saved. |
-| `model_in_git` | 1 | ask_human | none |  | Edit this model in its repository; Databay syncs the change. |
+| `model_in_git` | 1 | ask_human | none |  | Edit this model in its repository; the server syncs the change. |
 | `model_in_use` | 1 | fix_and_retry | none |  | Change or delete the models listed in readers first, then delete this one. |
 | `model_managed_in_git` | 1 | fix_and_retry | none |  | Edit the semantic files in the project's git repository instead. |
 | `model_name_reserved` | 1 | fix_and_retry | none |  | Pick a name without the reserved part. |
@@ -354,13 +375,15 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `notification_replay_no_address` | 1 | ask_human | none |  | Fix the recipient's contact, then run the replay again. |
 | `notification_replay_not_eligible` | 1 | fix_and_retry | none |  | Pick a row in a status replay takes; a sent row needs --include-sent. |
 | `numbers_updating` | 6 | retry | none | 3 | The numbers are still being built; retry in a moment. |
-| `oauth_access_denied` | 1 | fix_and_retry | none |  | Sign in again and allow Databay access on the provider's screen. |
+| `oauth_access_denied` | 1 | fix_and_retry | none |  | Sign in again and allow access on the provider's screen. |
 | `oauth_callback_invalid` | 1 | ask_human | none |  | Start connecting again. |
 | `oauth_exchange_failed` | 1 | ask_human | none |  | Connect again. |
 | `oauth_not_configured` | 1 | ask_human | none |  | Ask an operator to set up the provider's OAuth app, or connect with your own credentials. |
+| `oauth_owner_only` | 1 | do_first | none |  | Reconnect Google with your own account, then choose the spreadsheet. |
 | `oauth_scopes_missing` | 1 | fix_and_retry | none |  | Sign in again and leave every permission ticked. |
 | `oauth_source_field_not_editable` | 1 | fix_and_retry | none |  | Edit only the name, and reconnect the source to renew its credentials. |
 | `oauth_state_invalid` | 1 | ask_human | none |  | Start connecting again. |
+| `operation_not_in_chat` | 1 | ask_human | none |  | Do this in the app itself: on its page, through a connect link or in the source setup. |
 | `operator_preview_stale` | 1 | fix_and_retry | none |  | Preview the change again and confirm the new preview. |
 | `operator_request_not_received` | 1 | ask_human | none |  | Treat the change as not applied, and apply it again with a new key if it is still wanted. |
 | `operator_work_failed` | 1 | ask_human | unknown |  | Check the target's state before you try the action again. |
@@ -369,7 +392,6 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `org_claim_invalid` | 1 | do_first | none |  | Sign in again; if this persists, contact support. |
 | `org_create_daily_limit` | 1 | do_first | none |  | Wait for the Retry-After interval, then create it again. |
 | `org_create_limit` | 1 | ask_human | none |  | The limit for new organizations is reached; ask an admin of an existing one to add you. |
-| `org_create_single_org` | 1 | ask_human | none |  | Contact support to create another organization. |
 | `org_disabled` | 1 | ask_human | none |  | This organization is disabled; pick another one or contact support. |
 | `org_domain_claimed` | 1 | ask_human | partial |  | Ask an admin of the organization that holds your email domain to invite you. |
 | `org_key_conflict` | 6 | retry | none | 1 | Send the request again. |
@@ -393,7 +415,9 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `password_mail_unavailable` | 6 | retry | none | 3 | Try again in a minute. |
 | `password_policy_refused` | 1 | fix_and_retry | none |  | Choose a password that meets the rule the answer names. |
 | `payg_not_allowed` | 1 | fix_and_retry | none |  | Move the organization to a plan that allows overage, or keep within the limit. |
+| `payment_method_required` | 1 | do_first | none |  | Add a payment method on the Billing page, then try again. |
 | `permission_denied` | 1 | ask_human | none |  | Ask an admin for the role this action needs. |
+| `persona_unknown` | 1 | fix_and_retry | none |  | Pick one of the live persona views that databay view list shows. |
 | `personal_login_dropping` | 6 | retry | none | 3 | Your previous login for this warehouse is still being removed; try again in a minute. |
 | `personal_login_exists` | 1 | fix_and_retry | none |  | Rotate your existing login for this warehouse to get a new password. |
 | `personal_logins_disabled` | 1 | ask_human | none |  | Ask a project admin to turn on personal logins for this project. |
@@ -412,8 +436,11 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `pipeline_editor_required` | 1 | ask_human | none |  | Ask for Project Editor on every pipeline that uses the source, or delete those pipelines first. |
 | `pipes_present` | 1 | do_first | none |  | Delete the pipelines that use the warehouse first. |
 | `pipes_unavailable` | 6 | retry | none | 3 | Retry in a moment. |
+| `plan_cancelled` | 1 | ask_human | partial |  | Ask the member what to do next; only the changes listed as done were made. |
 | `plan_exists` | 1 | fix_and_retry | none |  | Pick another name, or replace the existing plan. |
 | `plan_file_invalid` | 1 | fix_and_retry | none |  | Fix the problems listed in the plan file. |
+| `plan_in_use` | 1 | do_first | none |  | Clear each use the refusal lists, or keep the plan. |
+| `plan_not_offered` | 1 | fix_and_retry | none |  | Choose one of the plans on the plans page. |
 | `plan_seed_invalid` | 1 | ask_human | none |  | Ask an operator to fix the built-in plan seed. |
 | `plan_source_limit` | 1 | ask_human | none |  | Contact us for a plan with more sources. |
 | `platform_credentials_missing` | 1 | fix_and_retry | none |  | Supply your own platform credentials. |
@@ -439,12 +466,13 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `project_revision_conflict` | 1 | do_first | none |  | Reload the canvas to get the current revision, reapply your change, then save again. |
 | `property_id_invalid` | 1 | fix_and_retry | none |  | Send the numeric GA4 property id. |
 | `property_not_readable` | 1 | ask_human | none |  | Grant the key Viewer access on the property, then try again. |
+| `proposal_not_open` | 1 | fix_and_retry | none |  | Read the target again and suggest the change again. |
 | `provider_unavailable` | 6 | retry | none | 3 | Retry in a moment. |
 | `publication_mode_locked` | 1 | ask_human | none |  | Keep the current choice, or delete this source's pipelines before changing it. |
 | `publication_mode_not_applicable` | 1 | fix_and_retry | none |  | Leave the publication choice out: only Postgres sources have one. |
 | `publication_mode_unset` | 1 | do_first | none |  | Choose who creates the publication on the source, then create the pipeline. |
-| `publication_mode_unsupported` | 1 | ask_human | none |  | Choose the path where Databay creates the publication, or move to the native engine and Postgres 13. |
-| `publication_modes_off` | 1 | fix_and_retry | none |  | Leave the publication choice out: on this deployment Databay creates the publication. |
+| `publication_mode_unsupported` | 1 | ask_human | none |  | Choose the path where the server creates the publication, or move to the native engine and Postgres 13. |
+| `publication_modes_off` | 1 | fix_and_retry | none |  | Leave the publication choice out: on this deployment the server creates the publication. |
 | `publication_state_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `qualifier_rewrite_failed` | 1 | fix_and_retry | none |  | Ask again, or write the query in the SQL editor. |
 | `query_rejected` | 1 | fix_and_retry | none |  | Fix the query as detail says. |
@@ -452,11 +480,11 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `question_failed` | 6 | retry | none | 2 | Ask again, or write the query in the SQL editor. |
 | `quota_exceeded` | 1 | do_first | none |  | Wait until the hourly query limit resets, then try again. |
 | `quota_reached` | 1 | ask_human | none |  | Delete one to make room, or ask whoever lift_by names to raise the limit in quota. |
-| `reader_conflict` | 1 | ask_human | none |  | Ask your Databay administrator to check this warehouse's reader. |
+| `reader_conflict` | 1 | ask_human | none |  | Ask your administrator to check this warehouse's reader. |
 | `reader_engine_mismatch` | 1 | fix_and_retry | none |  | Create the pipe without reader_id, or switch the reader to this pipe's engine first. |
 | `reader_full` | 1 | fix_and_retry | none |  | Create the pipe without reader_id to give it a reader of its own. |
 | `reader_partition_conflict` | 1 | fix_and_retry | none |  | Create the pipe without reader_id to give it a reader of its own. |
-| `reader_password_missing` | 1 | ask_human | none |  | Ask your Databay administrator to rotate this warehouse's reader. |
+| `reader_password_missing` | 1 | ask_human | none |  | Ask your administrator to rotate this warehouse's reader. |
 | `reader_publication_mode_mismatch` | 1 | fix_and_retry | none |  | Create the pipe without reader_id; it then gets a reader of its own. |
 | `reader_scope_required` | 1 | fix_and_retry | none |  | Send the request again with "scope": "reader"; the answer lists the pipes it changes. |
 | `reason_required` | 1 | fix_and_retry | none |  | Say why you are making the change, then send it again. |
@@ -470,7 +498,7 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `replication_key_outside_identity` | 1 | fix_and_retry | none |  | Choose a replication key within the reader's identity columns, or create the pipe without reader_id. |
 | `reporting_currency_required` | 1 | fix_and_retry | none |  | Set a reporting currency. |
 | `request_invalid` | 1 | fix_and_retry | none |  | Fix the fields the answer names, then send the request again. |
-| `requires_support` | 1 | ask_human | none |  | Contact Databay support to accept this check. |
+| `requires_support` | 1 | ask_human | none |  | Contact support to accept this check. |
 | `reset_mail_unavailable` | 1 | ask_human | none |  | Ask an operator to set the realm's mail server, then reset the password again. |
 | `resource_not_found` | 1 | fix_and_retry | none |  | Check the resource id; it is not in your organization. |
 | `resource_not_shared` | 1 | do_first | none |  | Share it into the project from the project that manages it. |
@@ -488,8 +516,10 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `rule_overlap` | 1 | fix_and_retry | none |  | Keep either one whole-warehouse rule or table rules for each warehouse in a role. |
 | `rule_scope_invalid` | 1 | fix_and_retry | none |  | Name a table for a rule with columns or a row filter, and switch the role to rules before editing them. |
 | `rule_table_unknown` | 1 | fix_and_retry | none |  | Pick a table the warehouse has. |
-| `rule_warehouse_not_managed` | 1 | fix_and_retry | none |  | Pick a warehouse Databay manages for your organization. |
+| `rule_warehouse_not_managed` | 1 | fix_and_retry | none |  | Pick a managed warehouse of your organization. |
 | `rule_warehouse_not_visible` | 1 | do_first | none |  | Share the warehouse with this project first, or pick one it can see. |
+| `sandbox_lost` | 1 | fix_and_retry | unknown |  | Start a new session and read the data again. |
+| `sandbox_unavailable` | 6 | retry | none | 3 | Wait a moment, then try again. |
 | `schema_change_unsupported` | 1 | ask_human | none |  | Change the destination table yourself, or rebuild the pipe's table; it cannot be applied for you. |
 | `schema_query_failed` | 6 | retry | unknown | 2 | Retry; contact support if the change still cannot be written. |
 | `schema_state_stuck_finishing` | 1 | ask_human | none |  | Contact support with the pipe's id; its rebuild finished but the change did not clear. |
@@ -497,14 +527,16 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `schema_state_unknown_combination` | 1 | ask_human | none |  | Contact support with the pipe's id and the request id. |
 | `schema_version_contention` | 6 | retry | none | 3 | Retry; another apply on the pipe is in progress. |
 | `schema_version_not_found` | 1 | fix_and_retry | none |  | List the pipe's schema history and pick a version it has. |
+| `sdk_version_unsupported` | 1 | ask_human | none |  | Ask an operator to rebuild the agent's sandbox image for this server version. |
 | `secret_key_missing` | 1 | ask_human | none |  | Ask your administrator to finish this server's setup. |
 | `semantic_unavailable` | 6 | retry | none | 3 | The numbers are updating; retry in a moment. |
 | `service_account_key_invalid` | 1 | fix_and_retry | none |  | Send a valid service account key. |
 | `service_account_needs_access_role` | 1 | fix_and_retry | none |  | Pick at least one access role for the service account. |
 | `service_credential_exists` | 1 | fix_and_retry | none |  | Rotate the service account's credential for this warehouse to get a new password. |
-| `service_not_available` | 1 | ask_human | none |  | This feature is not part of this Databay product; ask support if you need it. |
-| `service_required` | 1 | fix_and_retry | none |  | Call the public route instead; this one accepts only Databay's own services. |
-| `service_updating` | 6 | retry | none | 6 | Databay is updating; retry in a minute. |
+| `service_not_available` | 1 | ask_human | none |  | This feature is not part of this product; ask support if you need it. |
+| `service_required` | 1 | fix_and_retry | none |  | Call the public route instead; this one accepts only the server's own services. |
+| `service_retired` | 1 | ask_human | none |  | This feature was removed; upgrade your CLI. |
+| `service_updating` | 6 | retry | none | 6 | The server is updating; retry in a minute. |
 | `session_revoke_failed` | 6 | retry | partial | 3 | Retry in a moment; the change is completed automatically once sign-out succeeds. |
 | `setup_script_not_found` | 1 | fix_and_retry | none |  | Set the source up by hand; this type has no setup script. |
 | `setup_step_unknown` | 1 | fix_and_retry | none |  | Ask for one of the steps the answer lists. |
@@ -512,11 +544,23 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `share_in_use` | 1 | do_first | none |  | Delete or move those pipelines first; paused pipelines count too. |
 | `share_not_found` | 1 | fix_and_retry | none |  | List the resource's shares and pick one of them. |
 | `shared_readers_disabled` | 1 | fix_and_retry | none |  | Create the pipe without reader_id; it then gets a reader of its own. |
+| `sheet_columns_limit_reached` | 1 | fix_and_retry | none |  | Remove columns from the tab, then choose the spreadsheet again. |
+| `sheet_header_invalid` | 1 | fix_and_retry | none |  | Give every column in the tab's first row a unique, non-empty name, then choose the spreadsheet again. |
+| `sheet_no_tabs` | 1 | fix_and_retry | none |  | Put column names in the first row of a tab, then choose the spreadsheet again. |
+| `sheet_not_accessible` | 1 | do_first | none |  | Choose the spreadsheet again with Choose spreadsheet. |
+| `sheet_not_picked` | 1 | do_first | none |  | Choose the source's spreadsheet first. |
+| `sheet_pick_superseded` | 6 | retry | none | 1 | Choose the spreadsheet again. |
+| `sheet_pipes_exist` | 1 | do_first | none |  | Connect the other spreadsheet as a new source, or delete this source's pipes first. |
+| `sheet_request_refused` | 1 | ask_human | none |  | Contact support with the spreadsheet's name; Google refused how the server asked for it. |
+| `sheet_type_unsupported` | 1 | fix_and_retry | none |  | Choose a Google Sheets spreadsheet; convert an Excel or CSV file in Google Drive first. |
 | `shop_domain_invalid` | 1 | fix_and_retry | none |  | Send shop as <store>.myshopify.com. |
 | `shop_not_found` | 1 | ask_human | none |  | Install the app on a Shopify store first. |
 | `shopify_app_not_installed` | 1 | ask_human | none |  | Install the app for the shop. |
 | `shopify_hmac_invalid` | 1 | fix_and_retry | none |  | Send the request with a valid Shopify HMAC. |
 | `shopify_install_failed` | 6 | retry | unknown | 2 | Retry the install; contact support if it fails again. |
+| `shopify_pixel_limiter_unavailable` | 6 | retry | none | 1 | Send the next batch as usual; this one was dropped. |
+| `shopify_pixel_rate_limited` | 6 | retry | none | 1 | Retry after the Retry-After interval. |
+| `shopify_pixel_store_failed` | 6 | retry | none | 1 | Send the next batch as usual; this one was dropped. |
 | `shopify_session_invalid` | 1 | do_first | none |  | Reload the app in Shopify admin to get a new session. |
 | `shopify_shop_info_unavailable` | 6 | retry | none | 3 | Retry in a moment. |
 | `shopify_sign_in_failed` | 1 | ask_human | none |  | Reinstall the app. |
@@ -537,13 +581,14 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `source_connection_failed` | 1 | fix_and_retry | none |  | Check the connection details and credentials for the failure detail names, then try again. |
 | `source_currency_unknown` | 1 | do_first | none |  | Try again once the store's data has synced; contact support if it persists. |
 | `source_deleting` | 1 | fix_and_retry | none |  | Pick another source; this one is being deleted. |
-| `source_has_live_pipes` | 1 | fix_and_retry | none |  | Send settings Databay can connect with; pipelines use this source. |
+| `source_has_live_pipes` | 1 | fix_and_retry | none |  | Send settings the server can connect with; pipelines use this source. |
 | `source_host_changed_live_pipe` | 1 | do_first | none |  | Delete and re-create the pipe to stream from the new host. |
 | `source_in_use` | 1 | do_first | none |  | Delete the pipelines listed in pipes first, or cascade-delete. |
 | `source_name_taken` | 1 | fix_and_retry | none |  | Choose a name no other source in your organization uses. |
 | `source_needs_attention` | 1 | ask_human | none |  | Fix the setup checks in blocking_requirements on the source database, then check the source again. |
 | `source_needs_reauth` | 1 | ask_human | none |  | Reconnect the source to sign in again. |
 | `source_no_stored_pass` | 1 | do_first | none |  | Check the source with its active probes, on its Connect step or with the CLI, then create the pipe. |
+| `source_not_an_app` | 1 | fix_and_retry | none |  | Name an app source; set up a database or file source on a canvas. |
 | `source_not_connected` | 1 | do_first | none |  | Reconnect the source first. |
 | `source_not_renewable` | 1 | do_first | none |  | Wait until the source finishes updating; a deleting or uninstalled source cannot be renewed. |
 | `source_not_visible` | 1 | ask_human | none |  | Ask a project admin for access to the projects of these sources. |
@@ -557,13 +602,16 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `source_refresh_used_today` | 1 | do_first | none |  | Wait for the daily sync, or refresh again tomorrow. |
 | `source_replica_identity_missing` | 1 | ask_human | none |  | Have the database admin give the table a primary key or a replica identity, then create the pipe again. |
 | `source_replication_slots_exhausted` | 1 | ask_human | none |  | Have the database admin raise max_replication_slots, or delete a pipe you no longer need on that source. |
+| `source_request_rate_limited` | 6 | retry | none | 1 | You've sent a lot of requests today; try again after the Retry-After interval. |
 | `source_setup_incomplete` | 1 | ask_human | none |  | Fix the setup checks in blocking_requirements on the source database, then check the source again. |
+| `source_setup_taken` | 1 | fix_and_retry | none |  | Start a new setup to add another source. |
 | `source_table_not_found` | 1 | fix_and_retry | none |  | Pick a table the source database has. |
 | `source_teardown_failed` | 1 | ask_human | partial |  | Check the source's pipelines and its database, then delete the source again. |
 | `source_type_not_offered` | 1 | fix_and_retry | none |  | Pick a source type this deployment offers. |
 | `source_uninstalled` | 1 | ask_human | none |  | Reinstall the source's app. |
 | `source_updating` | 6 | retry | none | 5 | Retry once the source reports connected. |
 | `source_wal_level_not_logical` | 1 | ask_human | none |  | Have the database admin set wal_level to logical and restart PostgreSQL, then create the pipe again. |
+| `spend_alert_not_available` | 1 | do_first | none |  | Choose a paid plan first; a spend alert needs a plan that bills usage. |
 | `staff_action_unknown` | 1 | fix_and_retry | none |  | Pick one of the actions this install lists. |
 | `staff_read_not_served` | 1 | ask_human | none |  | Ask an engineer to check which service serves this section on this install. |
 | `staff_read_unavailable` | 6 | retry | none | 3 | Try again in a minute; reading changed nothing. |
@@ -573,16 +621,21 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `stream_not_found` | 1 | fix_and_retry | none |  | Pick a stream the source has. |
 | `subscription_changed` | 6 | retry | none | 3 | Retry; the subscription changed while this ran. |
 | `support_delivery_failed` | 6 | retry | none | 2 | Retry; the message was not sent. |
-| `surface_disabled` | 1 | ask_human | none |  | Contact support, or whoever runs your Databay server, to turn project scoping on for this surface. |
+| `surface_disabled` | 1 | ask_human | none |  | Contact support, or whoever runs your server, to turn project scoping on for this surface. |
 | `table_check_unavailable` | 6 | retry | none | 3 | The query was not run; retry in a moment. |
 | `table_checks_failed` | 1 | ask_human | none |  | Run the SQL shown for each table named, or remove it from this set, then try again. |
 | `table_not_found` | 1 | fix_and_retry | none |  | Pick a table the warehouse has. |
+| `template_draft_conflict` | 1 | fix_and_retry | none |  | Reload the draft, reapply your change, then save again. |
 | `token_invalid` | 3 | do_first | none |  | Sign in again, or send a valid API key. |
 | `token_refresh_failed` | 1 | do_first | none |  | Sign in again. |
 | `token_rejected` | 1 | fix_and_retry | none |  | Check that the token has not expired and has the needed scopes. |
 | `token_stale` | 3 | do_first | none |  | Sign in again to get a token with your current roles. |
 | `too_many_currencies` | 1 | fix_and_retry | none |  | Filter the card to fewer currencies. |
 | `too_many_properties` | 1 | fix_and_retry | none |  | Sync fewer properties in this connection. |
+| `trial_already_used` | 1 | ask_human | none |  | Add a payment method and choose a plan; each organization and email gets one trial. |
+| `trial_not_available` | 1 | ask_human | none |  | Reload the plans page; a trial starts only from the free or paused plan with a verified email. |
+| `turn_in_progress` | 1 | do_first | none |  | Wait for the running turn to finish, then send the message again. |
+| `turn_not_retryable` | 1 | fix_and_retry | none |  | Send the message again as a new message. |
 | `unknown_dataset` | 1 | fix_and_retry | none |  | Pick a dataset from the dataset list. |
 | `unknown_feature` | 1 | fix_and_retry | none |  | Use a feature name from the feature list. |
 | `unknown_meter` | 1 | fix_and_retry | none |  | Use a meter name the plan has. |
@@ -594,20 +647,23 @@ Read `recovery.action` first; the exit code is the coarse class.
 | `unknown_warehouse_schema` | 1 | fix_and_retry | none |  | Name one of your warehouses in the schema path. |
 | `unsupported_currency` | 1 | fix_and_retry | none |  | Pick another reporting currency. |
 | `unsupported_sink` | 1 | ask_human | none |  | Contact support; this source needs a single-node warehouse, which this deployment does not have. |
-| `unsupported_sink_type` | 1 | fix_and_retry | none |  | Register a ClickHouse warehouse. |
 | `user_in_other_org` | 1 | fix_and_retry | none |  | Invite another email address; a person can belong to one organization only. |
 | `username_missing` | 1 | ask_human | none |  | Ask an admin to set a username on your account, then sign in again. |
-| `verification_email_unavailable` | 6 | retry | none | 3 | Try again in a minute. |
+| `variable_mapping_invalid` | 1 | fix_and_retry | none |  | Map this variable to a field of a matching type. |
+| `variable_parent_unjoinable` | 1 | fix_and_retry | none |  | Pick a parent from the same data as the filter, or remove the parent. |
+| `variable_source_missing` | 1 | fix_and_retry | none |  | Pick another source for the variable's list, or type the value. |
 | `version_in_use` | 1 | do_first | none |  | Move the subscriptions off this version first. |
 | `version_published` | 1 | do_first | none |  | Create a draft from this version and change that instead. |
 | `version_retired` | 1 | fix_and_retry | none |  | Use the plan's current version. |
+| `warehouse_access_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
+| `warehouse_admin_refused` | 1 | ask_human | none |  | Ask your administrator to check the analytics server's admin account. |
 | `warehouse_credential_rejected` | 1 | ask_human | none |  | Ask your org admin to re-run the warehouse access reconcile. |
-| `warehouse_name_unsafe` | 1 | ask_human | none |  | Ask your Databay administrator to check this warehouse's database name. |
+| `warehouse_name_unsafe` | 1 | ask_human | none |  | Ask your administrator to check this warehouse's database name. |
 | `warehouse_not_in_project` | 1 | fix_and_retry | none |  | Pick a warehouse available in this project. |
-| `warehouse_not_queryable` | 1 | fix_and_retry | none |  | Pick a warehouse Databay manages on your organization's analytics server; only those can be queried. |
+| `warehouse_not_queryable` | 1 | fix_and_retry | none |  | Pick a managed warehouse on your organization's analytics server; only those can be queried. |
 | `warehouse_not_visible` | 1 | fix_and_retry | none |  | Pick a warehouse from this project's list. |
 | `warehouse_required` | 1 | fix_and_retry | none |  | Name one of the project's warehouses. |
-| `warehouse_setup_invalid` | 1 | ask_human | none |  | Ask your Databay administrator to fix the warehouse settings; retrying will not help. |
+| `warehouse_setup_invalid` | 1 | ask_human | none |  | Ask your administrator to fix the warehouse settings; retrying will not help. |
 | `warehouse_unavailable` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `warehouses_not_ready` | 6 | retry | none | 3 | Retry after the Retry-After interval. |
 | `webhook_body_invalid` | 1 | fix_and_retry | none |  | Send the webhook with every required field. |
@@ -644,7 +700,7 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `cdc_partitioned_table_unsupported` | ask_human | unknown |  | Upgrade the source to Postgres 13 or newer, or create one pipe for each partition. |
 | `cdc_publication_privilege_missing` | ask_human | unknown |  | Have the database admin make the source user the table's owner with CREATE, then restart the pipe. |
 | `cdc_publication_tables_missing` | ask_human | unknown |  | Have the database admin add the table to the publication, then restart the pipe. |
-| `cdc_record_malformed` | ask_human | partial |  | Contact Databay support with the error reference, then restart the pipe once they confirm a fix. |
+| `cdc_record_malformed` | ask_human | partial |  | Contact support with the error reference, then restart the pipe once they confirm a fix. |
 | `cdc_replication_privilege_missing` | ask_human | unknown |  | Have the database admin give the source user the replication privilege, then restart the pipe. |
 | `cdc_schema_bootstrap_unstable` | retry | none | 3 | Let the schema changes on the replicated tables finish, then retry the pipe. |
 | `cdc_schema_history_invalid` | ask_human | partial |  | Contact support with the error reference; resetting the pipe takes a new snapshot. |
@@ -656,7 +712,7 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `cdc_snapshot_start_unstable` | retry | none | 3 | Let the schema changes on the replicated tables finish, then retry the pipe. |
 | `cdc_source_auth_unsupported` | ask_human | unknown |  | Have the database admin use a supported sign-in method for the source user, then restart the pipe. |
 | `cdc_source_database_missing` | fix_and_retry | unknown |  | Correct the source's database name, then restart the pipe. |
-| `cdc_source_login_rejected` | ask_human | unknown |  | Have the database admin allow the source user to connect from Databay, then restart the pipe. |
+| `cdc_source_login_rejected` | ask_human | unknown |  | Have the database admin allow the source user to connect from the pipe's address, then restart the pipe. |
 | `cdc_source_message_too_large` | ask_human | partial |  | Contact support to raise the limit or to leave out the oversized columns. |
 | `cdc_source_privilege_missing` | ask_human | unknown |  | Have the database admin give the source user what the source setup guide lists, then restart the pipe. |
 | `cdc_source_rejected` | ask_human | unknown |  | Have the database admin fix the source setting the error names, then restart the pipe. |
@@ -681,7 +737,7 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `file_unreadable` | fix_and_retry | none |  | Fix the named tab or the file settings, then upload the file again. |
 | `file_value_type_mismatch` | fix_and_retry | none |  | Fix the value at the named tab, row and column, then upload the file again. |
 | `ingest_dependency_unavailable` | retry | none | 3 | Wait for the pipe to retry on its own; nothing needs changing. |
-| `internal_unclassified` | ask_human | unknown |  | Send the error reference to Databay support. |
+| `internal_unclassified` | ask_human | unknown |  | Send the error reference to support. |
 | `lane_spill_exhausted` | do_first | partial |  | Resync the pipe to copy the table again; contact support if it happens again. |
 | `lane_stalled` | do_first | partial |  | Check the pipe's errors, then resync the pipe to copy the table again. |
 | `mask_failed` | fix_and_retry | partial |  | Check that the masked columns still exist at the source, then restart the pipe. |
@@ -689,7 +745,7 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `pipe_not_provisioned` | retry | unknown | 5 | Wait for provisioning to finish and retry; if the pipe stays in this state, delete and re-create it. |
 | `pipe_shares_reader` | do_first | none |  | Delete or move the other pipes of the reader first. |
 | `publication_drift` | ask_human | partial |  | Have the database admin add the table back to the publication, then resync the pipe to fill the gap. |
-| `publication_missing` | do_first | partial |  | Re-create the pipe so Databay can set the source up again. |
+| `publication_missing` | do_first | partial |  | Re-create the pipe so the source can be set up again. |
 | `reader_engine_mismatch` | fix_and_retry | none |  | Create the pipe without reader_id, or switch the reader to this pipe's engine first. |
 | `reader_full` | fix_and_retry | none |  | Create the pipe without reader_id to give it a reader of its own. |
 | `reader_scope_required` | fix_and_retry | none |  | Send the request again with "scope": "reader"; the answer lists the pipes it changes. |
@@ -698,18 +754,28 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `replication_slot_lost` | do_first | partial |  | Delete and re-create the pipe for a fresh snapshot, then backfill the rows changed while it was stopped. |
 | `resync_required` | do_first | none |  | Resync the pipe (a rebuild from the snapshot source) to copy the table again. |
 | `saas_auth_expired` | ask_human | unknown |  | Reconnect the source, then sync again. |
+| `saas_rate_limited` | retry | partial | 1 | The app is limiting requests; the next sync tries again. |
+| `saas_response_invalid` | ask_human | partial |  | The app sent data the pipe could not read; send the error reference to support. |
+| `saas_vendor_unavailable` | retry | unknown | 1 | The app did not answer; the next sync tries again. |
 | `schema_incompatible` | fix_and_retry | partial |  | Rebuild the pipe's table, or revert the source change, then restart the pipe. |
 | `selection_invalid` | fix_and_retry | none |  | Create a new pipe with a primary key or with columns the source has, into a new destination table. |
 | `shared_readers_disabled` | fix_and_retry | none |  | Create the pipe without reader_id; it then gets a reader of its own. |
+| `sheet_cells_limit_reached` | fix_and_retry | none |  | Remove rows or columns from the tab or split it; the pipe tries again on its own. |
+| `sheet_rows_limit_reached` | fix_and_retry | none |  | Remove rows from the tab or split it; the pipe tries again on its own. |
+| `sheet_tab_missing` | fix_and_retry | none |  | Put the pipe's tab back in the spreadsheet; the pipe tries again on its own. |
+| `sheet_unavailable` | ask_human | none |  | Restore the spreadsheet or its sharing, or choose it again on the source's page. |
+| `sheet_unreadable` | fix_and_retry | none |  | Give every column in the tab's first row a unique name; the pipe tries again on its own. |
+| `sheet_value_type_mismatch` | fix_and_retry | none |  | Fix the value at the named tab, row and column; the pipe tries again on its own. |
 | `shopify_protected_data_not_approved` | ask_human | unknown |  | The app owner must get Shopify's approval for protected customer data; syncing resumes then. |
 | `signal_table_denied` | ask_human | unknown |  | Ask the database administrator to grant the source user CREATE on that schema, then retry the pipe. |
 | `source_auth_failed` | fix_and_retry | unknown |  | Update the source's username and password, then retry the pipe. |
-| `source_binlog_status_unreadable` | ask_human | none |  | Ask the database administrator to grant REPLICATION CLIENT to Databay's user, then restart the pipe. |
+| `source_binlog_status_unreadable` | ask_human | none |  | Ask the database administrator to grant REPLICATION CLIENT to the pipe's user, then restart the pipe. |
 | `source_cdc_cleanup_passed` | ask_human | none |  | Raise the source's CDC cleanup retention, then resync the pipe to copy the table again. |
 | `source_column_reserved` | fix_and_retry | none |  | Rename the source column, or create a new pipe that leaves it out. |
 | `source_database_dropped` | do_first | partial |  | Once the database is back, resync the pipe (a rebuild from the snapshot source) to copy it again. |
 | `source_host_changed_live_pipe` | do_first | partial |  | Delete and re-create the pipe to stream from the new host. |
 | `source_host_not_allowed` | fix_and_retry | unknown |  | Point the source at your database's own public or private address, then retry the pipe. |
+| `source_host_not_public` | fix_and_retry | none |  | Connect the store again with the public domain it answers on, with or without www. |
 | `source_permission_denied` | ask_human | unknown |  | Ask the database administrator to grant the privilege the error names, then retry the pipe. |
 | `source_replica_identity_missing` | ask_human | none |  | Have the database admin give the table a primary key or a replica identity, then create the pipe again. |
 | `source_replication_slots_exhausted` | ask_human | none |  | Have the database admin raise max_replication_slots or free a slot, then restart the pipe. |
@@ -724,4 +790,4 @@ A pipe that fails records one of these in `error_code`; a wait that ends on the 
 | `topic_produce_rejected` | ask_human | partial |  | Contact support to fix the pipe's topic, then resync the pipe to copy the table again. |
 | `transform_failed` | fix_and_retry | partial |  | Fix or revert the transform, then restart the pipe; it resumes from where it stopped. |
 | `transform_runtime_unavailable` | retry | unknown | 3 | Wait and retry; the pipe runs once the transform engine is back. |
-| `warehouse_version_too_old` | fix_and_retry | unknown |  | Upgrade the warehouse to ClickHouse 25.12 or later and restart the pipe, or leave the column out. |
+| `warehouse_version_too_old` | fix_and_retry | unknown |  | Ask support to upgrade the warehouse, then restart the pipe, or leave the column out. |

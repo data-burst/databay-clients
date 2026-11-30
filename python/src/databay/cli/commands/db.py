@@ -9,11 +9,9 @@ from databay.operations import db as _ops
 group = noun_group(
     'db',
     (
-        _ops.DB_CREATE,
         _ops.DB_DELETE,
         _ops.DB_GET,
         _ops.DB_GET_BY_NAME,
         _ops.DB_LIST,
-        _ops.DB_TEST,
     ),
 )

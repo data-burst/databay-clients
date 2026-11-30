@@ -22,13 +22,14 @@ class WarehouseLoginResource(Resource):
         *,
         db_uuid: str,
         project_id: str | Unset = UNSET,
+        agent_block_id: str | None | Unset = UNSET,
         allowed_hosts: list[str] | None | Unset = UNSET,
         valid_until: str | None | Unset = UNSET,
         project: str | None = None,
         idempotency_key: str | None = None,
     ) -> IssuedLoginOut:
         """Create Personal Login. ``databay warehouse-login create``."""
-        return self._call(_ops.WAREHOUSE_LOGIN_CREATE, {'project_id': project_id, 'allowed_hosts': allowed_hosts, 'db_uuid': db_uuid, 'valid_until': valid_until}, project=project, idempotency_key=idempotency_key)
+        return self._call(_ops.WAREHOUSE_LOGIN_CREATE, {'project_id': project_id, 'agent_block_id': agent_block_id, 'allowed_hosts': allowed_hosts, 'db_uuid': db_uuid, 'valid_until': valid_until}, project=project, idempotency_key=idempotency_key)
 
     def delete(
         self,
@@ -62,11 +63,12 @@ class WarehouseLoginResource(Resource):
         *,
         principal_id: str,
         project_id: str | Unset = UNSET,
+        agent_block_id: str | None | Unset = UNSET,
         project: str | None = None,
         idempotency_key: str | None = None,
     ) -> IssuedLoginOut:
         """Rotate Personal Login. ``databay warehouse-login rotate``."""
-        return self._call(_ops.WAREHOUSE_LOGIN_ROTATE, {'project_id': project_id, 'principal_id': principal_id}, project=project, idempotency_key=idempotency_key)
+        return self._call(_ops.WAREHOUSE_LOGIN_ROTATE, {'project_id': project_id, 'principal_id': principal_id, 'agent_block_id': agent_block_id}, project=project, idempotency_key=idempotency_key)
 
     def update(
         self,

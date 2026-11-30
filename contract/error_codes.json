@@ -121,7 +121,7 @@
    "max_retries": null
   },
   "cdc_record_malformed": {
-   "hint": "Contact Databay support with the error reference, then restart the pipe once they confirm a fix.",
+   "hint": "Contact support with the error reference, then restart the pipe once they confirm a fix.",
    "action": "ask_human",
    "side_effects": "partial",
    "max_retries": null
@@ -193,7 +193,7 @@
    "max_retries": null
   },
   "cdc_source_login_rejected": {
-   "hint": "Have the database admin allow the source user to connect from Databay, then restart the pipe.",
+   "hint": "Have the database admin allow the source user to connect from the pipe's address, then restart the pipe.",
    "action": "ask_human",
    "side_effects": "unknown",
    "max_retries": null
@@ -343,7 +343,7 @@
    "max_retries": 3
   },
   "internal_unclassified": {
-   "hint": "Send the error reference to Databay support.",
+   "hint": "Send the error reference to support.",
    "action": "ask_human",
    "side_effects": "unknown",
    "max_retries": null
@@ -391,7 +391,7 @@
    "max_retries": null
   },
   "publication_missing": {
-   "hint": "Re-create the pipe so Databay can set the source up again.",
+   "hint": "Re-create the pipe so the source can be set up again.",
    "action": "do_first",
    "side_effects": "partial",
    "max_retries": null
@@ -444,6 +444,24 @@
    "side_effects": "unknown",
    "max_retries": null
   },
+  "saas_rate_limited": {
+   "hint": "The app is limiting requests; the next sync tries again.",
+   "action": "retry",
+   "side_effects": "partial",
+   "max_retries": 1
+  },
+  "saas_response_invalid": {
+   "hint": "The app sent data the pipe could not read; send the error reference to support.",
+   "action": "ask_human",
+   "side_effects": "partial",
+   "max_retries": null
+  },
+  "saas_vendor_unavailable": {
+   "hint": "The app did not answer; the next sync tries again.",
+   "action": "retry",
+   "side_effects": "unknown",
+   "max_retries": 1
+  },
   "schema_incompatible": {
    "hint": "Rebuild the pipe's table, or revert the source change, then restart the pipe.",
    "action": "fix_and_retry",
@@ -458,6 +476,42 @@
   },
   "shared_readers_disabled": {
    "hint": "Create the pipe without reader_id; it then gets a reader of its own.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_cells_limit_reached": {
+   "hint": "Remove rows or columns from the tab or split it; the pipe tries again on its own.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_rows_limit_reached": {
+   "hint": "Remove rows from the tab or split it; the pipe tries again on its own.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_tab_missing": {
+   "hint": "Put the pipe's tab back in the spreadsheet; the pipe tries again on its own.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_unavailable": {
+   "hint": "Restore the spreadsheet or its sharing, or choose it again on the source's page.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_unreadable": {
+   "hint": "Give every column in the tab's first row a unique name; the pipe tries again on its own.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_value_type_mismatch": {
+   "hint": "Fix the value at the named tab, row and column; the pipe tries again on its own.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -481,7 +535,7 @@
    "max_retries": null
   },
   "source_binlog_status_unreadable": {
-   "hint": "Ask the database administrator to grant REPLICATION CLIENT to Databay's user, then restart the pipe.",
+   "hint": "Ask the database administrator to grant REPLICATION CLIENT to the pipe's user, then restart the pipe.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -514,6 +568,12 @@
    "hint": "Point the source at your database's own public or private address, then retry the pipe.",
    "action": "fix_and_retry",
    "side_effects": "unknown",
+   "max_retries": null
+  },
+  "source_host_not_public": {
+   "hint": "Connect the store again with the public domain it answers on, with or without www.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
    "max_retries": null
   },
   "source_permission_denied": {
@@ -601,7 +661,7 @@
    "max_retries": 3
   },
   "warehouse_version_too_old": {
-   "hint": "Upgrade the warehouse to ClickHouse 25.12 or later and restart the pipe, or leave the column out.",
+   "hint": "Ask support to upgrade the warehouse, then restart the pipe, or leave the column out.",
    "action": "fix_and_retry",
    "side_effects": "unknown",
    "max_retries": null
@@ -685,6 +745,24 @@
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
+  },
+  "agent_consent_required": {
+   "hint": "Ask an organization admin to turn on the agent, then try again.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "agent_rate_limited": {
+   "hint": "Wait for the Retry-After interval before changing this person's menu again.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
+  "agent_unavailable": {
+   "hint": "The server did not answer the agent; try again in a moment.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
   },
   "ai_busy_today": {
    "hint": "Try again after resets_at, or write the query in the SQL editor.",
@@ -812,6 +890,42 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "app_sync_needs_destination": {
+   "hint": "Pick a warehouse for this project, then sync the app again.",
+   "action": "do_first",
+   "side_effects": "partial",
+   "max_retries": null
+  },
+  "app_sync_other_project": {
+   "hint": "Sync the app from the project it syncs in, or stop its pipes there first.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "app_sync_stopped_by_plan": {
+   "hint": "Upgrade the plan or free some pipes, then sync the app again.",
+   "action": "ask_human",
+   "side_effects": "partial",
+   "max_retries": null
+  },
+  "app_sync_unresolved": {
+   "hint": "Connecting this app failed on our side; contact support.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "approval_interrupted": {
+   "hint": "Check what each change did, then ask the member to approve what is left.",
+   "action": "ask_human",
+   "side_effects": "unknown",
+   "max_retries": null
+  },
+  "approval_stale": {
+   "hint": "Show the changes again and ask for a new approval.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "attach_unsupported_source": {
    "hint": "Create the pipe without reader_id; it then gets a reader of its own.",
    "action": "fix_and_retry",
@@ -878,6 +992,30 @@
    "side_effects": "none",
    "max_retries": 3
   },
+  "billing_close_busy": {
+   "hint": "Wait for the other billing close to finish, then run it again.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
+  },
+  "billing_not_offered": {
+   "hint": "Contact us to change your plan or add a payment method.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "billing_refused": {
+   "hint": "Update your payment method under Manage billing, then try again; contact us if it persists.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "billing_unavailable": {
+   "hint": "Payments are briefly unavailable; try again in a few minutes.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
+  },
   "binding_not_found": {
    "hint": "List the resource's bindings and pick one of them.",
    "action": "fix_and_retry",
@@ -895,6 +1033,12 @@
    "action": "retry",
    "side_effects": "none",
    "max_retries": 3
+  },
+  "block_not_open": {
+   "hint": "Open the conversation again to see how this step ended.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
   },
   "board_not_found": {
    "hint": "List the dashboards and pick one you can see.",
@@ -944,23 +1088,41 @@
    "side_effects": "none",
    "max_retries": 3
   },
+  "cell_card_limit": {
+   "hint": "Show fewer cards in one cell, and the rest in the next cell.",
+   "action": "fix_and_retry",
+   "side_effects": "complete",
+   "max_retries": null
+  },
+  "cell_memory_exceeded": {
+   "hint": "Read fewer rows or work in chunks, then run the cell again.",
+   "action": "fix_and_retry",
+   "side_effects": "unknown",
+   "max_retries": null
+  },
+  "cell_output_too_large": {
+   "hint": "Print less, such as a head, a count or a summary, then run the cell again.",
+   "action": "fix_and_retry",
+   "side_effects": "complete",
+   "max_retries": null
+  },
+  "cell_timeout": {
+   "hint": "Work on a sample or in smaller steps, then run the cell again.",
+   "action": "fix_and_retry",
+   "side_effects": "unknown",
+   "max_retries": null
+  },
   "change_event_not_found": {
    "hint": "List the pipe's schema changes and pick one you can see.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
-  "clickhouse_admin_refused": {
-   "hint": "Ask your Databay administrator to check the analytics server's admin account.",
-   "action": "ask_human",
+  "checkout_not_needed": {
+   "hint": "Change the plan on the plans page, or update the card under Manage billing.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
-  },
-  "clickhouse_unavailable": {
-   "hint": "Retry after the Retry-After interval.",
-   "action": "retry",
-   "side_effects": "none",
-   "max_retries": 3
   },
   "client_config_unavailable": {
    "hint": "Ask the operator to configure the browser sign-in address on the auth service.",
@@ -1052,9 +1214,45 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "connect_link_expired": {
+   "hint": "Ask the agent for a new link to connect the app.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "connect_link_other_member": {
+   "hint": "Sign in as the person the link was made for, or ask the agent for a link of your own.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "connect_link_other_org": {
+   "hint": "Switch to the organization the link was made in, then open it again.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "connect_link_used": {
+   "hint": "This link was already used; ask the agent for a new one to connect again.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "connect_link_wrong_target": {
+   "hint": "Ask for a new connect link, then connect from the project it names.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "connector_missing": {
    "hint": "Connect the source named in connector and wait for its first data.",
    "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "connector_not_allowed": {
+   "hint": "Ask the person to do this in the app themselves.",
+   "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
@@ -1065,7 +1263,7 @@
    "max_retries": null
   },
   "console_not_scoped": {
-   "hint": "Contact support, or whoever runs your Databay server, to turn project scoping on for the SQL console.",
+   "hint": "Contact support, or whoever runs your server, to turn project scoping on for the SQL console.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -1214,6 +1412,18 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "demo_request_too_soon": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
+  "demo_request_unavailable": {
+   "hint": "Retry shortly, or email us.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 2
+  },
   "dest_schema_rejected": {
    "hint": "Point the pipe at a new destination table, or drop the existing table if you no longer need its data.",
    "action": "fix_and_retry",
@@ -1232,20 +1442,8 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "destination_table_exists": {
-   "hint": "Pick another destination table, or change the transformation that already writes it.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "destination_table_incompatible": {
    "hint": "Pick another destination table name, or drop the existing table, then retry.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "destination_table_taken": {
-   "hint": "Pick another destination table.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -1388,12 +1586,6 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "external_warehouses_unsupported": {
-   "hint": "Use the managed warehouse; pipelines land there without a destination to register.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "extra_is_primary": {
    "hint": "Leave the primary property out of the extra properties.",
    "action": "fix_and_retry",
@@ -1502,6 +1694,12 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "filter_not_available": {
+   "hint": "Remove this filter; the page can't apply it yet.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "filter_type_conflict": {
    "hint": "Rename the filter, keep its kind, or take the card off this dashboard.",
    "action": "fix_and_retry",
@@ -1599,7 +1797,7 @@
    "max_retries": null
   },
   "git_installation_not_yours": {
-   "hint": "Install the Databay GitHub App from Databay's own install link, then connect again.",
+   "hint": "Install the server's GitHub App from the server's own install link, then connect again.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -1617,7 +1815,7 @@
    "max_retries": null
   },
   "git_repo_not_installed": {
-   "hint": "Install the Databay GitHub App on the repository, then connect again.",
+   "hint": "Install the server's GitHub App on the repository, then connect again.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -1647,7 +1845,7 @@
    "max_retries": null
   },
   "github_app_permission_refused": {
-   "hint": "Grant the Databay GitHub App the permissions Databay lists, then retry.",
+   "hint": "Grant the server's GitHub App the permissions the server lists, then retry.",
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
@@ -1699,6 +1897,12 @@
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
+  },
+  "insights_unavailable": {
+   "hint": "Nothing was changed; retry in a moment.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
   },
   "instance_name_taken": {
    "hint": "Pick another name.",
@@ -1844,30 +2048,6 @@
    "side_effects": "none",
    "max_retries": 3
   },
-  "invitation_single_org": {
-   "hint": "Contact support to join another organization.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "job_name_exists": {
-   "hint": "Pick another name for the transformation.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "job_name_taken": {
-   "hint": "Pick another name; transformation names are unique in the organization.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "job_not_found": {
-   "hint": "List the transformations and pick one you can see.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "keyless_selection_needs_key": {
    "hint": "Name a primary_key for the selection on this keyless table.",
    "action": "fix_and_retry",
@@ -1883,6 +2063,12 @@
   "last_admin": {
    "hint": "Make another member an admin first.",
    "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "layout_revision_conflict": {
+   "hint": "Read the current layout from the answer, reapply your change to it, then send it again.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
@@ -1905,7 +2091,7 @@
    "max_retries": null
   },
   "lineage_unreadable": {
-   "hint": "Ask your Databay administrator to check the warehouse's query log.",
+   "hint": "Ask your administrator to check the warehouse's query log.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2061,7 +2247,7 @@
    "max_retries": 3
   },
   "model_in_git": {
-   "hint": "Edit this model in its repository; Databay syncs the change.",
+   "hint": "Edit this model in its repository; the server syncs the change.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2283,7 +2469,7 @@
    "max_retries": 3
   },
   "oauth_access_denied": {
-   "hint": "Sign in again and allow Databay access on the provider's screen.",
+   "hint": "Sign in again and allow access on the provider's screen.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2306,6 +2492,12 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "oauth_owner_only": {
+   "hint": "Reconnect Google with your own account, then choose the spreadsheet.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "oauth_scopes_missing": {
    "hint": "Sign in again and leave every permission ticked.",
    "action": "fix_and_retry",
@@ -2320,6 +2512,12 @@
   },
   "oauth_state_invalid": {
    "hint": "Start connecting again.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "operation_not_in_chat": {
+   "hint": "Do this in the app itself: on its page, through a connect link or in the source setup.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2368,12 +2566,6 @@
   },
   "org_create_limit": {
    "hint": "The limit for new organizations is reached; ask an admin of an existing one to add you.",
-   "action": "ask_human",
-   "side_effects": "none",
-   "max_retries": null
-  },
-  "org_create_single_org": {
-   "hint": "Contact support to create another organization.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2516,9 +2708,21 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "payment_method_required": {
+   "hint": "Add a payment method on the Billing page, then try again.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "permission_denied": {
    "hint": "Ask an admin for the role this action needs.",
    "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "persona_unknown": {
+   "hint": "Pick one of the live persona views that databay view list shows.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
@@ -2630,6 +2834,12 @@
    "side_effects": "none",
    "max_retries": 3
   },
+  "plan_cancelled": {
+   "hint": "Ask the member what to do next; only the changes listed as done were made.",
+   "action": "ask_human",
+   "side_effects": "partial",
+   "max_retries": null
+  },
   "plan_exists": {
    "hint": "Pick another name, or replace the existing plan.",
    "action": "fix_and_retry",
@@ -2638,6 +2848,18 @@
   },
   "plan_file_invalid": {
    "hint": "Fix the problems listed in the plan file.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "plan_in_use": {
+   "hint": "Clear each use the refusal lists, or keep the plan.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "plan_not_offered": {
+   "hint": "Choose one of the plans on the plans page.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2792,6 +3014,12 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "proposal_not_open": {
+   "hint": "Read the target again and suggest the change again.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "provider_unavailable": {
    "hint": "Retry in a moment.",
    "action": "retry",
@@ -2817,13 +3045,13 @@
    "max_retries": null
   },
   "publication_mode_unsupported": {
-   "hint": "Choose the path where Databay creates the publication, or move to the native engine and Postgres 13.",
+   "hint": "Choose the path where the server creates the publication, or move to the native engine and Postgres 13.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
   "publication_modes_off": {
-   "hint": "Leave the publication choice out: on this deployment Databay creates the publication.",
+   "hint": "Leave the publication choice out: on this deployment the server creates the publication.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -2871,7 +3099,7 @@
    "max_retries": null
   },
   "reader_conflict": {
-   "hint": "Ask your Databay administrator to check this warehouse's reader.",
+   "hint": "Ask your administrator to check this warehouse's reader.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2895,7 +3123,7 @@
    "max_retries": null
   },
   "reader_password_missing": {
-   "hint": "Ask your Databay administrator to rotate this warehouse's reader.",
+   "hint": "Ask your administrator to rotate this warehouse's reader.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -2979,7 +3207,7 @@
    "max_retries": null
   },
   "requires_support": {
-   "hint": "Contact Databay support to accept this check.",
+   "hint": "Contact support to accept this check.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -3087,7 +3315,7 @@
    "max_retries": null
   },
   "rule_warehouse_not_managed": {
-   "hint": "Pick a warehouse Databay manages for your organization.",
+   "hint": "Pick a managed warehouse of your organization.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3097,6 +3325,18 @@
    "action": "do_first",
    "side_effects": "none",
    "max_retries": null
+  },
+  "sandbox_lost": {
+   "hint": "Start a new session and read the data again.",
+   "action": "fix_and_retry",
+   "side_effects": "unknown",
+   "max_retries": null
+  },
+  "sandbox_unavailable": {
+   "hint": "Wait a moment, then try again.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
   },
   "schema_change_unsupported": {
    "hint": "Change the destination table yourself, or rebuild the pipe's table; it cannot be applied for you.",
@@ -3140,6 +3380,12 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "sdk_version_unsupported": {
+   "hint": "Ask an operator to rebuild the agent's sandbox image for this server version.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "secret_key_missing": {
    "hint": "Ask your administrator to finish this server's setup.",
    "action": "ask_human",
@@ -3171,19 +3417,25 @@
    "max_retries": null
   },
   "service_not_available": {
-   "hint": "This feature is not part of this Databay product; ask support if you need it.",
+   "hint": "This feature is not part of this product; ask support if you need it.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
   },
   "service_required": {
-   "hint": "Call the public route instead; this one accepts only Databay's own services.",
+   "hint": "Call the public route instead; this one accepts only the server's own services.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
+  "service_retired": {
+   "hint": "This feature was removed; upgrade your CLI.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "service_updating": {
-   "hint": "Databay is updating; retry in a minute.",
+   "hint": "The server is updating; retry in a minute.",
    "action": "retry",
    "side_effects": "none",
    "max_retries": 6
@@ -3230,6 +3482,60 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "sheet_columns_limit_reached": {
+   "hint": "Remove columns from the tab, then choose the spreadsheet again.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_header_invalid": {
+   "hint": "Give every column in the tab's first row a unique, non-empty name, then choose the spreadsheet again.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_no_tabs": {
+   "hint": "Put column names in the first row of a tab, then choose the spreadsheet again.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_not_accessible": {
+   "hint": "Choose the spreadsheet again with Choose spreadsheet.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_not_picked": {
+   "hint": "Choose the source's spreadsheet first.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_pick_superseded": {
+   "hint": "Choose the spreadsheet again.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
+  "sheet_pipes_exist": {
+   "hint": "Connect the other spreadsheet as a new source, or delete this source's pipes first.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_request_refused": {
+   "hint": "Contact support with the spreadsheet's name; Google refused how the server asked for it.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "sheet_type_unsupported": {
+   "hint": "Choose a Google Sheets spreadsheet; convert an Excel or CSV file in Google Drive first.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "shop_domain_invalid": {
    "hint": "Send shop as <store>.myshopify.com.",
    "action": "fix_and_retry",
@@ -3259,6 +3565,24 @@
    "action": "retry",
    "side_effects": "unknown",
    "max_retries": 2
+  },
+  "shopify_pixel_limiter_unavailable": {
+   "hint": "Send the next batch as usual; this one was dropped.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
+  "shopify_pixel_rate_limited": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
+  "shopify_pixel_store_failed": {
+   "hint": "Send the next batch as usual; this one was dropped.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
   },
   "shopify_session_invalid": {
    "hint": "Reload the app in Shopify admin to get a new session.",
@@ -3381,7 +3705,7 @@
    "max_retries": null
   },
   "source_has_live_pipes": {
-   "hint": "Send settings Databay can connect with; pipelines use this source.",
+   "hint": "Send settings the server can connect with; pipelines use this source.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3419,6 +3743,12 @@
   "source_no_stored_pass": {
    "hint": "Check the source with its active probes, on its Connect step or with the CLI, then create the pipe.",
    "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "source_not_an_app": {
+   "hint": "Name an app source; set up a database or file source on a canvas.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
@@ -3500,9 +3830,21 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "source_request_rate_limited": {
+   "hint": "You've sent a lot of requests today; try again after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 1
+  },
   "source_setup_incomplete": {
    "hint": "Fix the setup checks in blocking_requirements on the source database, then check the source again.",
    "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "source_setup_taken": {
+   "hint": "Start a new setup to add another source.",
+   "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
   },
@@ -3539,6 +3881,12 @@
   "source_wal_level_not_logical": {
    "hint": "Have the database admin set wal_level to logical and restart PostgreSQL, then create the pipe again.",
    "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "spend_alert_not_available": {
+   "hint": "Choose a paid plan first; a spend alert needs a plan that bills usage.",
+   "action": "do_first",
    "side_effects": "none",
    "max_retries": null
   },
@@ -3597,7 +3945,7 @@
    "max_retries": 2
   },
   "surface_disabled": {
-   "hint": "Contact support, or whoever runs your Databay server, to turn project scoping on for this surface.",
+   "hint": "Contact support, or whoever runs your server, to turn project scoping on for this surface.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -3616,6 +3964,12 @@
   },
   "table_not_found": {
    "hint": "Pick a table the warehouse has.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "template_draft_conflict": {
+   "hint": "Reload the draft, reapply your change, then save again.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3652,6 +4006,30 @@
   },
   "too_many_properties": {
    "hint": "Sync fewer properties in this connection.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "trial_already_used": {
+   "hint": "Add a payment method and choose a plan; each organization and email gets one trial.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "trial_not_available": {
+   "hint": "Reload the plans page; a trial starts only from the free or paused plan with a verified email.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "turn_in_progress": {
+   "hint": "Wait for the running turn to finish, then send the message again.",
+   "action": "do_first",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "turn_not_retryable": {
+   "hint": "Send the message again as a new message.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3722,12 +4100,6 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "unsupported_sink_type": {
-   "hint": "Register a ClickHouse warehouse.",
-   "action": "fix_and_retry",
-   "side_effects": "none",
-   "max_retries": null
-  },
   "user_in_other_org": {
    "hint": "Invite another email address; a person can belong to one organization only.",
    "action": "fix_and_retry",
@@ -3740,11 +4112,23 @@
    "side_effects": "none",
    "max_retries": null
   },
-  "verification_email_unavailable": {
-   "hint": "Try again in a minute.",
-   "action": "retry",
+  "variable_mapping_invalid": {
+   "hint": "Map this variable to a field of a matching type.",
+   "action": "fix_and_retry",
    "side_effects": "none",
-   "max_retries": 3
+   "max_retries": null
+  },
+  "variable_parent_unjoinable": {
+   "hint": "Pick a parent from the same data as the filter, or remove the parent.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
+  },
+  "variable_source_missing": {
+   "hint": "Pick another source for the variable's list, or type the value.",
+   "action": "fix_and_retry",
+   "side_effects": "none",
+   "max_retries": null
   },
   "version_in_use": {
    "hint": "Move the subscriptions off this version first.",
@@ -3764,6 +4148,18 @@
    "side_effects": "none",
    "max_retries": null
   },
+  "warehouse_access_unavailable": {
+   "hint": "Retry after the Retry-After interval.",
+   "action": "retry",
+   "side_effects": "none",
+   "max_retries": 3
+  },
+  "warehouse_admin_refused": {
+   "hint": "Ask your administrator to check the analytics server's admin account.",
+   "action": "ask_human",
+   "side_effects": "none",
+   "max_retries": null
+  },
   "warehouse_credential_rejected": {
    "hint": "Ask your org admin to re-run the warehouse access reconcile.",
    "action": "ask_human",
@@ -3771,7 +4167,7 @@
    "max_retries": null
   },
   "warehouse_name_unsafe": {
-   "hint": "Ask your Databay administrator to check this warehouse's database name.",
+   "hint": "Ask your administrator to check this warehouse's database name.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null
@@ -3783,7 +4179,7 @@
    "max_retries": null
   },
   "warehouse_not_queryable": {
-   "hint": "Pick a warehouse Databay manages on your organization's analytics server; only those can be queried.",
+   "hint": "Pick a managed warehouse on your organization's analytics server; only those can be queried.",
    "action": "fix_and_retry",
    "side_effects": "none",
    "max_retries": null
@@ -3801,7 +4197,7 @@
    "max_retries": null
   },
   "warehouse_setup_invalid": {
-   "hint": "Ask your Databay administrator to fix the warehouse settings; retrying will not help.",
+   "hint": "Ask your administrator to fix the warehouse settings; retrying will not help.",
    "action": "ask_human",
    "side_effects": "none",
    "max_retries": null

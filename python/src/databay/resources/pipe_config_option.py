@@ -20,7 +20,6 @@ class PipeConfigOptionResource(Resource):
         self,
         *,
         source_type: str,
-        sink_type: str,
     ) -> PipeConfigOptionsResponse:
         """Get Pipe Config Options. ``databay pipe-config-option get``."""
-        return self._call(_ops.PIPE_CONFIG_OPTION_GET, {'source_type': source_type, 'sink_type': sink_type})
+        return self._call(_ops.PIPE_CONFIG_OPTION_GET, {'source_type': source_type})

@@ -26,13 +26,6 @@ PIPE_CONFIG_OPTION_GET = Operation(
             required=True,
             description="ConnectedSource type the pipe will read, e.g. 'postgres'",
         ),
-        Param(
-            name='sink_type',
-            location='query',
-            kind='string',
-            required=True,
-            description="Warehouse type the pipe will write, e.g. 'clickhouse'",
-        ),
     ),
     body=None,
     response=Response(
@@ -41,7 +34,7 @@ PIPE_CONFIG_OPTION_GET = Operation(
         shape='object',
     ),
     examples=(
-        'databay pipe-config-option get --source-type postgres --sink-type clickhouse',
+        'databay pipe-config-option get --source-type postgres',
     ),
 )
 

@@ -44,13 +44,14 @@ class SourceCheckRunResource(Resource):
         config: Any | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         password: SecretStr | str | None | Unset = UNSET,
+        setup_id: str | None | Unset = UNSET,
         source_id: str | None | Unset = UNSET,
         source_type: str | None | Unset = UNSET,
         project: str | None = None,
         idempotency_key: str | None = None,
     ) -> CheckRunResponse:
         """Source Check Run Start. ``databay source-check-run start``."""
-        return self._call(_ops.SOURCE_CHECK_RUN_START, {'active_probes': active_probes, 'config': config, 'name': name, 'password': password, 'source_id': source_id, 'source_type': source_type}, project=project, idempotency_key=idempotency_key)
+        return self._call(_ops.SOURCE_CHECK_RUN_START, {'active_probes': active_probes, 'config': config, 'name': name, 'password': password, 'setup_id': setup_id, 'source_id': source_id, 'source_type': source_type}, project=project, idempotency_key=idempotency_key)
 
     def tables(
         self,

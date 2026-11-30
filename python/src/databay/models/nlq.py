@@ -81,6 +81,7 @@ class NLQSuccessResponse(ResponseModel):
     answer_outcome: AnswerOutcome | None = None
     confidence: float
     conversation_id: str | None = None
+    follow_ups: list[str] | None = None
     metadata: QueryMetadata
     query: str
     reasoning: str

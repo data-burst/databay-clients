@@ -9,4 +9,4 @@ from databay.model_base import ResponseModel
 
 
 class ProvisionDefaultsResponse(ResponseModel):
-    clickhouse: bool
+    warehouse: bool

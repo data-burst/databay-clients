@@ -525,6 +525,53 @@ Usage: `databay api-key-project remove KEY_ID [PROJECT_ID] [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+## app-sign-in
+
+### databay app-sign-in list
+
+List every app this server offers, with whether Databay's own sign-in for it is ready here.
+
+`coming_soon`: the app can't be connected with one click on this server yet (its sign-in isn't set up, or
+Databay's app isn't offered yet, as Meta Ads on core). Never a reason to ask for your own app's credentials.
+
+```
+Examples:
+  databay app-sign-in list
+```
+
+Usage: `databay app-sign-in list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## app-sync
+
+### databay app-sync list
+
+Each app source of the project set up by app sync, with each report's state; the caller needs view.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay app-sync list
+```
+
+Usage: `databay app-sync list [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ## backfill-reason-code
 
 ### databay backfill-reason-code list
@@ -659,6 +706,28 @@ Usage: `databay backfill-run list [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+## block
+
+### databay block list
+
+List every block type a page can hold: its inputs, minimum and default size and whether it reads a warehouse.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations.
+
+```
+Examples:
+  databay block list
+```
+
+Usage: `databay block list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ## canvas
 
 ### databay canvas activate
@@ -678,6 +747,7 @@ Usage: `databay canvas activate [PROJECT_ID] [OPTIONS]`
 |---|---|---|
 | `PROJECT_ID` |  | Project Id |
 | `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | Acknowledge Org Visible |
+| `--agent-block-id STRING` |  | Agent Block Id |
 | `--item-ids LIST` (repeat) |  | Item Ids |
 | `--revision INTEGER` | yes | Revision |
 | `--secrets-env NAME` |  | name of the environment variable that holds secrets (secret) |
@@ -840,6 +910,56 @@ Usage: `databay canvas-table-check start [PROJECT_ID] [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+## connect-link
+
+### databay connect-link create
+
+Make a one-time link for you to connect an app into the project; it connects nothing by itself.
+
+Open `link` signed in to Databay: the page says what will happen and, once you confirm, signs in to the app.
+Read the link's state with `connect-link get` until it is `connected`, `failed` or `expired`. A retry with the
+same `Idempotency-Key` answers the first link; the key with another body is a 409 `idempotency_key_reused`.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+```
+Examples:
+  databay connect-link create --app google_ads
+```
+
+Usage: `databay connect-link create [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--app STRING` | yes | The app to connect, one `app-sign-in list` answers `ready` for. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload, google_sheets, stripe, hubspot, klaviyo, mailchimp, google_search_console, quickbooks, xero, youtube_analytics, salesforce, brevo, pinterest_ads, microsoft_ads, paddle, omnisend, pipedrive, twilio, recharge, paypal, zendesk, intercom, gorgias, snapchat_ads, woocommerce, amazon_ads, reddit_ads, activecampaign, freshbooks, freshdesk, judgeme, zoho_crm, chargebee, mixpanel, amazon_seller, amplitude, matomo. |
+| `--project-id STRING` |  | The project the app's data goes to; the `X-Databay-Project-ID` header may name it instead |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay connect-link get
+
+Your connect link's state: `pending`, `connected` (`source_id`), `failed` (`failure_code`) or `expired`.
+
+```
+Examples:
+  databay connect-link get <link_id>
+```
+
+Usage: `databay connect-link get LINK_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `LINK_ID` | yes | The link's id, as making it answered |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ## dashboards
 
 ### databay dashboards create
@@ -977,7 +1097,7 @@ Usage: `databay dashboards replace BOARD_ID [OPTIONS]`
 | `--filters JSON` | yes | Board filters (date_range, select, and at most one warehouse filter whose default is a warehouse of the project); 422 invalid_filters when they do not fit. (JSON) |
 | `--folder-id STRING` |  | The folder it sits in; absent or null for the project's root. |
 | `--name STRING` | yes | Name |
-| `--placements JSON` | yes | One {card_id, x, y, w, h} per card on the dashboard, in 24-column / 40px-row units; 422 invalid_layout when it does not fit. (JSON) |
+| `--placements JSON` | yes | One {card_id, x, y, w, h, mappings?} per card on the dashboard, in 24-column / 40px-row units; 422 invalid_layout when it does not fit. A placement's `filtered_by`, as a board read answers it, is read only: a save sending it back ignores it. (JSON) |
 | `--revision INTEGER` | yes | The board revision this change was made on. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--yes` |  | confirm: this removes or overwrites state |
@@ -989,6 +1109,10 @@ Usage: `databay dashboards replace BOARD_ID [OPTIONS]`
 ### databay dashboards run
 
 Run every card for the viewer with the dashboard's filters: each card's rows or its error, four at a time.
+
+A filter value the dashboard can't apply refuses the whole run: 422 `invalid_filter_value` with `filter`,
+`reason` (`unknown_key`, `wrong_type`, `not_in_list`, `not_integer`), `expected_type` and, for an unknown key,
+`known_keys`.
 
 ```
 Examples:
@@ -1135,7 +1259,10 @@ Usage: `databay dashboards-card list [PROJECT_ID] [OPTIONS]`
 
 ### databay dashboards-card preview
 
-Run an unsaved card on a warehouse of the project, as the editor.
+Any member who can view the project runs a metric card; a SQL card also needs the right to run SQL (`sql execute`). Nothing is stored.
+
+- 403 `permission_denied`: a SQL card, and the caller may not run SQL;
+- 404 `project_not_found`: no such project for the caller.
 
 Acts in a project, sent as path project_id: --project, else the profile's active project.
 
@@ -1480,38 +1607,6 @@ Usage: `databay dashboards-placement run BOARD_ID CARD_ID [OPTIONS]`
 
 ## db
 
-### databay db create
-
-Register a database you run as a warehouse.
-
-Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
-
-```
-Examples:
-  databay db create --name <name> --type clickhouse --host <host> --port <port> --db-name <db_name> --username <username> --password-env <password_env>
-```
-
-Usage: `databay db create [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `--db-name STRING` | yes | actual database name in the server |
-| `--extra-config JSON` |  | optional per-type settings; for ClickHouse this carries the single-node vs cluster topology (JSON) |
-| `--host STRING` | yes | host of the db |
-| `--name STRING` | yes | logical name for the database instance |
-| `--password-env NAME` |  | name of the environment variable that holds password (secret) |
-| `--password-stdin` |  | read password (secret) from stdin |
-| `--port INTEGER` | yes | port number of the db |
-| `--type STRING` | yes | the db type. One of: mysql, postgres, clickhouse, mongodb, mssql. |
-| `--username STRING` | yes | username for db to login |
-| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
-| `--project TEXT` |  | the project to act in (default: the active project) |
-| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
 ### databay db delete
 
 Delete a sink DB that nothing writes into.
@@ -1608,36 +1703,6 @@ Usage: `databay db list [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `--project TEXT` |  | the project to act in (default: the active project) |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-### databay db test
-
-Attempt to connect to a database using provided credentials.
-
-Exits 9 (not_ready) when success is false.
-
-```
-Examples:
-  databay db test --name analytics --type clickhouse --host ch.example.com --port 8123 --db-name analytics --username databay --password-env CH_PASSWORD
-```
-
-Usage: `databay db test [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `--db-name STRING` | yes | actual database name in the server |
-| `--extra-config JSON` |  | optional per-type settings; for ClickHouse this carries the single-node vs cluster topology (JSON) |
-| `--host STRING` | yes | host of the db |
-| `--name STRING` | yes | logical name for the database instance |
-| `--password-env NAME` |  | name of the environment variable that holds password (secret) |
-| `--password-stdin` |  | read password (secret) from stdin |
-| `--port INTEGER` | yes | port number of the db |
-| `--type STRING` | yes | the db type. One of: mysql, postgres, clickhouse, mongodb, mssql. |
-| `--username STRING` | yes | username for db to login |
-| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -2001,6 +2066,233 @@ Usage: `databay me get [OPTIONS]`
 | `--refresh-plan` / `--no-refresh-plan` |  | Bypass the plan cache and re-read the plan |
 | `--include-usage` / `--no-include-usage` |  | Also return billing usage and the plan state |
 | `--include-orgs` / `--no-include-orgs` |  | Also return active_org and needs_org_choice, read from the identity provider |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## member
+
+### databay member set-view
+
+Set a member's view; they see a one-time notice and can switch back. Org admins only.
+
+Setting the view the member is on answers `changed: false`.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `resource_not_visible`: the person is not a member, or the organization has no such live org view;
+- 404 `persona_unknown`: the persona is retired or unknown; `live` lists the live persona view ids;
+- 503 `auth_unavailable`: membership or the member's current view cannot be read now; nothing changed.
+
+```
+Examples:
+  databay member set-view <user-id> --view persona:marketer
+```
+
+Usage: `databay member set-view USER_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `USER_ID` | yes | The member's user id. |
+| `--view STRING` | yes | The view to set: `persona:<key>` or `org:<uuid>`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay member views
+
+List the members with a stored view: the view each is on, and the admin who set it. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin.
+
+```
+Examples:
+  databay member views
+```
+
+Usage: `databay member views [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## menu
+
+### databay menu hide
+
+Hide an item of the view's menu; it moves to the Hidden list. Hiding a hidden item answers `changed: false`.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such org view;
+- 404 `project_not_found`: `project_id` names a project the caller cannot view;
+- 422 `request_invalid` (`cannot_hide`): Home and pinned pages cannot be hidden;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+```
+Examples:
+  databay menu hide --view persona:marketer --key sql
+```
+
+Usage: `databay menu hide [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--key JSON` | yes | The menu item to change, or a pinned page: `page:<page id>` (pin, unpin and move only). (JSON) |
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay menu move
+
+Place an item right after `after` in its own section, a page within the Pages group.
+
+`prior_after` is the item before it in the menu read; Undo swaps the two. A move to where it is changes nothing.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such org view;
+- 409 `layout_revision_conflict`: the menu changed since it was read; the answer carries it as `menu`;
+- 422 `request_invalid`: `cannot_move`, `before_home`, `not_in_menu`, `anchor_not_in_menu`, `other_section`,
+  `anchor_is_key`, `project_required`;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+```
+Examples:
+  databay menu move --view persona:engineer --key pipelines --after sources --prior-after warehouses
+```
+
+Usage: `databay menu move [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--after JSON` |  | The item to place it right after, in the same section (a page after a page of the Pages group); null places it first in its section. (JSON) |
+| `--key JSON` | yes | The menu item to change, or a pinned page: `page:<page id>` (pin, unpin and move only). (JSON) |
+| `--prior-after JSON` |  | The item right before it in the menu the caller read, null when it was first in its section; 409 layout_revision_conflict when the menu has changed since. (JSON) |
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay menu pin
+
+Add an item from "More" to the end of the menu, or the end of its section on a view with sections.
+
+A page key (`page:<id>`) goes last in the Pages group: a live page of `project_id` the caller sees.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found` / `resource_not_visible`: no such project, org view, or page in the project;
+- 422 `request_invalid`: `already_in_menu`, `hidden`, `cannot_pin_home`, `cannot_pin_tool_page`, `project_required`;
+- 503 `workspace_unavailable`: a page key's project cannot be checked now; retry;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+```
+Examples:
+  databay menu pin --view persona:marketer --key pipelines
+```
+
+Usage: `databay menu pin [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--key JSON` | yes | The menu item to change, or a pinned page: `page:<page id>` (pin, unpin and move only). (JSON) |
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay menu reset
+
+Undo every edit the person made to the view's menu; `removed` says how many. A reset has no Undo.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such org view;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay menu reset --view persona:marketer --yes
+```
+
+Usage: `databay menu reset [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay menu unhide
+
+Show a hidden item again, where it was. An item that is not hidden answers `changed: false`.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such org view;
+- 422 `request_invalid` (`not_for_pages`): a page key;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+```
+Examples:
+  databay menu unhide --view persona:marketer --key sql
+```
+
+Usage: `databay menu unhide [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--key JSON` | yes | The menu item to change, or a pinned page: `page:<page id>` (pin, unpin and move only). (JSON) |
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay menu unpin
+
+Send an item the person added back to "More", or take a page out of the Pages group.
+
+An item they did not add answers `changed: false`.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such org view;
+- 422 `request_invalid`: `hidden` (show the item first), or `project_required` with a page key;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+```
+Examples:
+  databay menu unpin --view persona:marketer --key pipelines
+```
+
+Usage: `databay menu unpin [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--key JSON` | yes | The menu item to change, or a pinned page: `page:<page id>` (pin, unpin and move only). (JSON) |
+| `--project-id STRING` |  | The project the app shows: the answer's Pages group lists its pinned pages. Required with a page key (`project_required`), which must be a page of it. |
+| `--view STRING` | yes | The view whose menu to change: `persona:<key>` or `org:<uuid>`; any view, not only the one the person is on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -2458,7 +2750,7 @@ Usage: `databay nlq ask [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `--conversation-id STRING` |  | The caller's conversation this question continues; its last turns are the follow-up context. Null starts a new conversation. |
-| `--database-name STRING` |  | Optional ClickHouse database (schema) on the selected connection. When set, the assistant looks for the question's tables in this database. |
+| `--database-name STRING` |  | Optional database (schema) on the selected warehouse. When set, the assistant looks for the question's tables in this database. |
 | `--database-uuid STRING` | yes | UUID of the database connection to query against |
 | `--history JSON` |  | Up to three earlier turns, oldest first, for a question outside any stored conversation (JSON) |
 | `--question STRING` | yes | Natural language question |
@@ -2518,7 +2810,7 @@ Usage: `databay notebook-credential get-binding [OPTIONS]`
 
 ### databay notebook-credential issue
 
-Issue notebook ClickHouse credentials for the caller.
+Issue notebook warehouse credentials for the caller.
 
 POST because it provisions. Idempotent: the same credentials come back every time,
 because this runs on every notebook spawn and rotating here would invalidate a running
@@ -2603,8 +2895,8 @@ Usage: `databay org list [OPTIONS]`
 
 Add a person who has an account, or invite an address that has none (`status: invited`).
 
-A person already in another organization is invited too, unless the server keeps one organization per
-person (then 409 `user_in_other_org`). An invited address joins when its owner signs in and accepts.
+A person already in another organization is invited too. An invited address joins when its owner signs in
+and accepts.
 A retry of an add with the same `Idempotency-Key` returns the first answer; on this route a key does not
 expire. A repeated invite answers `already_invited` with the same invitation.
 
@@ -2717,6 +3009,1102 @@ Usage: `databay org-offboarding get USER_ID [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `USER_ID` | yes | User Id |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## org-settings
+
+### databay org-settings get-app-sync
+
+Read whether apps connected from now on sync by themselves.
+
+`not_set` until the organization's first app connect sets it from its creator's goal, or an org admin sets it;
+this read never sets it.
+
+```
+Examples:
+  databay org-settings get-app-sync
+```
+
+Usage: `databay org-settings get-app-sync [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-settings set-app-sync
+
+Set whether apps connected from now on sync by themselves; sources already connected keep their setup.
+
+An AI connector's change is not applied: it answers 202 with the proposal the admin accepts or dismisses.
+
+- 403 `api_key_not_allowed`: an org API key cannot change an organization setting;
+- 403 `permission_denied`: only org admins can change it;
+- 422 `request_invalid` (`proposals` `cap`), 429 `agent_rate_limited`: an AI connector's suggestion was not kept;
+- 503 `insights_unavailable`: an AI connector's suggestion could not be kept; nothing changed, retry.
+
+```
+Examples:
+  databay org-settings set-app-sync --app-sync on
+```
+
+Usage: `databay org-settings set-app-sync [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--app-sync STRING` | yes | `on`: apps connected from now on sync by themselves; `off`: they wait for a canvas. One of: on, off. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## org-view
+
+### databay org-view create
+
+Create an org view: the menu people on it see first. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `persona_unknown`: the persona is retired or unknown; `live` lists the live persona view ids;
+- 409 `idempotency_key_reused`: the `Idempotency-Key` was used for a different request;
+- 422 `request_invalid`: `name` `taken`, or `views` `cap` (the organization has as many as it can have).
+
+```
+Examples:
+  databay org-view create --name Marketing --base persona:marketer --main home --main reports --main ask
+```
+
+Usage: `databay org-view create [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--base STRING` | yes | The persona view it starts from, `persona:<key>`: its Home, tool pages and sections come from it. |
+| `--main LIST` (repeat) | yes | The menu items people see first, in order; every other item goes under More. Home stays first. One of: home, sources, warehouses, pipelines, schema, quality, sql, ask, reports, ai-connections. |
+| `--name STRING` | yes | The view's name; unique in the organization, in any case. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view delete
+
+Delete an org view; people on it move to its base persona until a restore brings it back. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `resource_not_visible`: the organization has no such live org view;
+- 404 `persona_unknown`: the persona is retired or unknown; `live` lists the live persona view ids;
+- 409 `layout_revision_conflict`: someone changed it since; `current_revision` says to what.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay org-view delete <view-id> --revision 3 --yes
+```
+
+Usage: `databay org-view delete VIEW_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `--revision INTEGER` | yes | The revision read. |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view get
+
+Read an org view: its name, base persona, menu items and revision.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: the organization has no such live org view.
+
+```
+Examples:
+  databay org-view get <view-id>
+```
+
+Usage: `databay org-view get VIEW_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view restore
+
+Restore a version as the view's next revision; a deleted view comes back with its people. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `resource_not_visible`: the organization has no such org view or version, or it was purged;
+- 409 `layout_revision_conflict`: someone changed it since `revision`; `current_revision` says to what;
+- 422 `request_invalid`: `name` `taken`, or `views` `cap`.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay org-view restore <view-id> --version 2 --revision 4 --yes
+```
+
+Usage: `databay org-view restore VIEW_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `--revision INTEGER` | yes | The view's revision read; 409 layout_revision_conflict when it has moved on. |
+| `--version INTEGER` | yes | The version to restore; it becomes the view's next revision. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view save
+
+Save an org view at the revision read; people on it see a notice. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `resource_not_visible`: the organization has no such live org view;
+- 404 `persona_unknown`: the persona is retired or unknown; `live` lists the live persona view ids;
+- 409 `layout_revision_conflict`: someone changed it since; `current_revision` says to what;
+- 422 `request_invalid`: `name` `taken`.
+
+```
+Examples:
+  databay org-view save <view-id> --name Marketing --base persona:marketer --main home --main ask --revision 3
+```
+
+Usage: `databay org-view save VIEW_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `--base STRING` | yes | The persona view it starts from, `persona:<key>`: its Home, tool pages and sections come from it. |
+| `--main LIST` (repeat) | yes | The menu items people see first, in order; every other item goes under More. Home stays first. One of: home, sources, warehouses, pipelines, schema, quality, sql, ask, reports, ai-connections. |
+| `--name STRING` | yes | The view's name; unique in the organization, in any case. |
+| `--revision INTEGER` | yes | The revision read; 409 layout_revision_conflict when it has moved on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view set-home
+
+Pick the page the project's Home shows to people on the org view, or clear it (`page_id` null). Org admins only.
+
+Resolved at each read: a page later deleted or made private shows the base persona's Home instead.
+
+- 403 `feature_not_in_plan`: the plan has no custom pages;
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such live org view, or no such live page in the project;
+- 409 `layout_revision_conflict`: someone changed the view since; `current_revision` says to what;
+- 422 `request_invalid` (`page_id`): `home_private`, the page is shared with nobody; `tool_page_not_home`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay org-view set-home <view-id> --page-id <page-id> --revision 3
+```
+
+Usage: `databay org-view set-home VIEW_ID [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `PROJECT_ID` |  | The project whose Home to pick. |
+| `--page-id STRING` | yes | A live page of the project shared with it, the project's Home on this view; null: the base persona's Home. |
+| `--revision INTEGER` | yes | The view's revision read; 409 layout_revision_conflict when it has moved on. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay org-view versions
+
+List an org view's kept versions, newest first; a deleted view's too, to restore it. Org admins only.
+
+- 403 `permission_denied`: the caller is not an org admin;
+- 404 `resource_not_visible`: the organization has no such org view, or it was purged.
+
+```
+Examples:
+  databay org-view versions <view-id>
+```
+
+Usage: `databay org-view versions VIEW_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `VIEW_ID` | yes | The org view's id: the uuid of its view id `org:<uuid>`. |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## page
+
+### databay page add-block
+
+Add a block of the caller's own at `position` on the page's grid of 6 columns: blocks it covers move below it, then every block rises to fill gaps, so a `y` past the last block puts it at the bottom. The same key with the same block answers `changed: false`. Undo: `remove` with the key.
+
+- 422 `request_invalid`: `unknown_block`, `retired_block`, `missing_input`, `invalid_input`, `too_large`, `outside_grid`, `below_min_width`, `below_min_height`, `key_layer`, `key_taken`, `card_not_usable`, `answer_on_page`, `tool_block_on_page`, `own_tool_block`, `tool_block_not_here`, `blocks` `cap`, `agent_built_in`, `undo_unavailable`;
+- 403 `feature_not_in_plan`: the block's type needs a feature the plan withholds (`feature`);
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page add-block <project_id> <page-id> --key u_notes0000001 --type text --version 1 --position '{"x": 0, "y": 0, "w": 3, "h": 3}' --inputs '{"text": "Hi"}'
+```
+
+Usage: `databay page add-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--inputs JSON` | yes | The block's inputs, as its type's JSON Schema in the catalog says. (JSON) |
+| `--key STRING` | yes | A key of the caller's own layer, `u_` and 12 lowercase letters or digits. |
+| `--position JSON` | yes | Where to put it; blocks it covers move below it, then every block rises to fill gaps. (JSON) |
+| `--type STRING` | yes | A block type from `GET /api/insights/blocks`. |
+| `--undo` / `--no-undo` |  | True when this is the Undo of an earlier change: a refusal because that change can no longer be undone answers `undo_unavailable`. |
+| `--version INTEGER` | yes | Version |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page create
+
+Make an empty page only the caller sees, to fill and share later; `menu_view` also pins it to their menu there.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages;
+- 404 `project_not_found` / `resource_not_visible`: no such project for the caller / no such `menu_view`;
+- 409 `idempotency_key_reused`: the `Idempotency-Key` was used for a different request;
+- 422 `request_invalid` (`pages` `cap`): the project has as many pages as it can have;
+- 422 `warehouse_not_in_project`: the subject is not a warehouse the project sees;
+- 503 `workspace_unavailable`: the subject cannot be checked now; retry;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page create --name "Weekly sales"
+```
+
+Usage: `databay page create [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--menu-view STRING` |  | Pin the new page to the end of the caller's Pages group on this view; null: pin it nowhere. |
+| `--name STRING` | yes | The page's name, 1 to 60 characters. |
+| `--subject JSON` |  | The warehouse the page is about, or null; it must be one the project sees. (JSON) |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page delete
+
+Delete the page for everyone. It can be restored for 90 days; `people` says up to how many others had it in their own layout or pinned in a menu.
+
+- 403 `permission_denied`: a shared page is deleted only by its creator, while they can edit the project, or by a project admin;
+- 422 `request_invalid` (`cannot_delete_home`): a project's Home can't be deleted;
+- 422 `request_invalid` (`cannot_delete_tool_page`): a tool page can't be deleted;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.
+
+An AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay page delete <project_id> <page-id> --revision 3 --yes
+```
+
+Usage: `databay page delete PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--revision INTEGER` | yes | The page's revision the caller read. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page get
+
+Read a page as the caller sees it: the project default, their own layout over it and their Hidden tray.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page get <project_id> <page-id>
+```
+
+Usage: `databay page get PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page home
+
+Read the caller's Home in the project on their view: `kind: page` with the page, or `kind: board`.
+
+`kind: board` means the project's Overview board is the Home. An org view's pick for the project wins
+(`home_source: org_view`); a pick that can't be shown falls back to the base persona's Home and names why in
+`fallback_reason`.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it.
+
+With no stored view and auth unable to say the caller's goal, the Home is the default persona's.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page home
+```
+
+Usage: `databay page home [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page list
+
+List the caller's Home in the project, their template's tool pages (`tool_of`), then the pages the caller sees.
+
+The pages the caller sees are shared ones and their own private ones; with custom dashboards switched off, only
+the Home and tool pages are listed. A tool page is listed only while its tool is on for the caller.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it.
+
+With no stored view and auth unable to say the caller's goal, the Home and tool pages are the default persona's.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page list
+```
+
+Usage: `databay page list [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page list-deleted
+
+List the project's deleted pages the caller may restore, newest first, until the purge removes them.
+
+A private page is listed for its creator; a shared one for people who can edit the project. Restore one with its
+`version_id` and `revision`.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page list-deleted
+```
+
+Usage: `databay page list-deleted [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page move-block
+
+Move a shown block to column `x` and row `y` of the page's grid; `prior_x` and `prior_y` are where it is in the page the caller read. Blocks it covers move below it, then every block rises to fill gaps, so it may settle higher than `y`. Where it settles is stored; a move that settles where it was answers `changed: false`. Undo: `me/save` with the layout before it (`undo: true`, `revision: null`, the `mine_revision` this move made).
+
+- 409 `layout_revision_conflict`: the page changed since it was read; the answer carries it as `page`;
+- 422 `request_invalid`: `not_on_page`, `outside_grid`;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page move-block <project_id> <page-id> --key agent --x 0 --y 0 --prior-x 0 --prior-y 18
+```
+
+Usage: `databay page move-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | Key |
+| `--prior-x INTEGER` | yes | Its column in the page the caller read. |
+| `--prior-y INTEGER` | yes | Its row in the page the caller read. |
+| `--x INTEGER` | yes | The column to move it to. |
+| `--y INTEGER` | yes | The row to move it to; it rises to the first free row above. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page pin-answer
+
+Pin an answer to the caller's own page: a new card only they see, shown only on this page, and an `answer` block for it at `position`, placed as `add` places a block. The card runs its SQL; the question is its caption. Undo: `remove` with the key, which detaches the card.
+
+- 422 `request_invalid`: `key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;
+- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;
+- 422 `warehouse_not_in_project`: the warehouse is not one of the project's;
+- 503 `workspace_unavailable` / `semantic_unavailable`: retry;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page pin-answer <project_id> <page-id> --key u_notes0000001 --question 'Sales by week' --sql 'SELECT ...' --warehouse-id <warehouse-id> --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 8}'
+```
+
+Usage: `databay page pin-answer PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--chart JSON` | yes | The card's chart, as a card spec's `chart`. (JSON) |
+| `--key STRING` | yes | A key of the caller's own layer for the new `answer` block. |
+| `--position JSON` | yes | Where to put it; blocks it covers move below it, then every block rises to fill gaps. (JSON) |
+| `--question STRING` | yes | The question, shown as the caption. |
+| `--sql STRING` | yes | The answer's query; the card runs it as is. |
+| `--warehouse-id STRING` | yes | A warehouse of the project. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page pin-card 1
+
+Pin a card to the page for everyone: a new card with its own chart, shown only on this page, and a `card` block for it at `position` on the project layer, placed as a save places it. It applies at the page's current revision and writes a version. The same key with the same title, warehouse and spec answers the card it pinned, `changed: false`. Undo: save the page without the block, which detaches the card.
+
+- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, pin to it;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;
+- 409 `layout_revision_conflict`: another change landed while this one was written; retry;
+- 422 `request_invalid`: the body or the spec's shape does not parse; `project_key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;
+- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;
+- 422 `filter_type_conflict`: the card reads one of the page's variables as another type;
+- 422 `warehouse_not_in_project`: the warehouse is not one of the project's;
+- 503 `workspace_unavailable` / `semantic_unavailable`: retry;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page pin-card 1 <project_id> <page-id> --key p_spend0000001 --title Spend --warehouse-id <warehouse-id> --query '{"sql": "SELECT day, sum(spend) AS spend FROM ds.ads_daily GROUP BY day"}' --chart '{"type": "table"}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
+```
+
+Usage: `databay page pin-card 1 PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | A key of the page's project layer for the new `card` block, `p_` and 12 lowercase letters or digits. The same key with the same title, warehouse and spec answers the card it pinned. |
+| `--position JSON` | yes | Where to put it; blocks it covers move below it, then every block rises to fill gaps. (JSON) |
+| `--title STRING` | yes | The card's title. |
+| `--warehouse-id STRING` | yes | A warehouse of the project. |
+| `--chart JSON` | yes | (JSON) |
+| `--query JSON` | yes | (JSON) |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page pin-card 2
+
+Pin a card to the page for everyone: a new card with its own chart, shown only on this page, and a `card` block for it at `position` on the project layer, placed as a save places it. It applies at the page's current revision and writes a version. The same key with the same title, warehouse and spec answers the card it pinned, `changed: false`. Undo: save the page without the block, which detaches the card.
+
+- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, pin to it;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;
+- 409 `layout_revision_conflict`: another change landed while this one was written; retry;
+- 422 `request_invalid`: the body or the spec's shape does not parse; `project_key_layer`, `key_taken`, `outside_grid`, `below_min_width`, `below_min_height`, `blocks` `cap`;
+- 422 `invalid_spec`: the SQL or the chart is not a card a page can show;
+- 422 `filter_type_conflict`: the card reads one of the page's variables as another type;
+- 422 `warehouse_not_in_project`: the warehouse is not one of the project's;
+- 503 `workspace_unavailable` / `semantic_unavailable`: retry;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page pin-card 2 <project_id> <page-id> --key p_sales0000001 --title 'Net sales' --warehouse-id <warehouse-id> --query '{"metrics": ["net_sales"], "time": {"grain": "week"}}' --chart '{"type": "line", "x": "week", "y": ["net_sales"]}' --position '{"x": 0, "y": 0, "w": 6, "h": 7}'
+```
+
+Usage: `databay page pin-card 2 PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | A key of the page's project layer for the new `card` block, `p_` and 12 lowercase letters or digits. The same key with the same title, warehouse and spec answers the card it pinned. |
+| `--position JSON` | yes | Where to put it; blocks it covers move below it, then every block rises to fill gaps. (JSON) |
+| `--title STRING` | yes | The card's title. |
+| `--warehouse-id STRING` | yes | A warehouse of the project. |
+| `--chart JSON` | yes | (JSON) |
+| `--query JSON` | yes | (JSON) |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page place-block
+
+Float the agent block in the corner (`floating`) or dock it in the page's grid (`docked`) for the caller; `prior_placement` is where it is in the page the caller read. A docked block takes its stored position; the built-in one starts at the page's bottom. The same placement answers `changed: false`. Undo swaps `placement` and `prior_placement`.
+
+- 409 `layout_revision_conflict`: the page changed since it was read; the answer carries it as `page`;
+- 422 `request_invalid`: `not_on_page`, `invalid_input` (not an agent block), `undo_unavailable`;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page place-block <project_id> <page-id> --key agent --placement docked --prior-placement floating
+```
+
+Usage: `databay page place-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | Key |
+| `--placement STRING` | yes | `floating` (the corner) or `docked` (in the page's grid). One of: floating, docked. |
+| `--prior-placement STRING` | yes | Its placement in the page the caller read. One of: floating, docked. |
+| `--undo` / `--no-undo` |  | True when this is the Undo of an earlier change: a refusal because that change can no longer be undone answers `undo_unavailable`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page remove-block
+
+Take a block off the caller's own page: a block they added is deleted, any other goes to their Hidden tray. A pinned answer's card is detached. Removing a hidden block answers `changed: false`. Undo: `add` with the deleted block and its position, or `show`.
+
+- 422 `request_invalid`: `not_on_page`, `undo_unavailable`;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page remove-block <project_id> <page-id> --key agent
+```
+
+Usage: `databay page remove-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | Key |
+| `--undo` / `--no-undo` |  | True when this is the Undo of an earlier change: a refusal because that change can no longer be undone answers `undo_unavailable`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page reset
+
+Undo every change the caller made to the page; `removed` says how many. Their pinned answers' cards are detached; their date range stays. A reset has no Undo.
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay page reset <project_id> <page-id> --yes
+```
+
+Usage: `databay page reset PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page resize-block
+
+Change a shown block's width `w` (grid columns of 6) and height `h` (grid rows); `prior_w` and `prior_h` are its size in the page the caller read. Blocks it then covers move below it, and every block rises to fill gaps. The same size answers `changed: false`. Undo: `me/save` with the layout before it, as a move's.
+
+- 409 `layout_revision_conflict`: the page changed since it was read; the answer carries it as `page`;
+- 422 `request_invalid`: `outside_grid`, `below_min_width`, `below_min_height`, `not_on_page`;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page resize-block <project_id> <page-id> --key agent --w 4 --h 12 --prior-w 6 --prior-h 12
+```
+
+Usage: `databay page resize-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--h INTEGER` | yes | Rows high, at least the type's `min_height`. |
+| `--key STRING` | yes | Key |
+| `--prior-h INTEGER` | yes | Its height in the page the caller read. |
+| `--prior-w INTEGER` | yes | Its width in the page the caller read. |
+| `--w INTEGER` | yes | Columns wide, at least the type's `min_width`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page restore
+
+Restore a version's name, subject, filters and blocks as the page's next revision; a deleted page comes back. Who sees the page does not change.
+
+- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, restore it;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;
+- 404 `resource_not_visible`: no such version, or the purge removed it;
+- 422 `request_invalid`: `card_not_usable` (a card the version shows is gone or private), or `pages` `cap` (restoring a deleted page into a full project);
+- 422 `warehouse_not_in_project`: the version's subject is no longer a warehouse the project sees;
+- 503 `workspace_unavailable`: the subject cannot be checked now; retry;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.
+
+An AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay page restore <project_id> <page-id> --version-id <version-id> --revision 4 --yes
+```
+
+Usage: `databay page restore PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--revision INTEGER` | yes | The page's revision the caller read. |
+| `--version-id STRING` | yes | The version to restore, by the `id` `page.versions` answers. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page run-card
+
+Run a card on the caller's own layout of the page, with `filters.range`, else their date range, else the page's.
+
+Open on the persona Homes and tool pages on every plan, custom dashboards switched off included; any other page
+needs custom dashboards' read access (404 while it is switched off).
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found` / `resource_not_visible`: no such project or page for the caller;
+- 404 `card_not_found`: the card is not on the caller's layout of the page, or they can't see it;
+- and every refusal a card run answers (`invalid_filter_value`, `warehouse_not_in_project`, ...).
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page run-card <project_id> <page-id> <card-id>
+```
+
+Usage: `databay page run-card CARD_ID PAGE_ID [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `CARD_ID` | yes | Card Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `PROJECT_ID` |  | Project Id |
+| `--filters JSON` |  | Variable values by key: `range` as `{"preset": ...}` or `{"start", "end"}` (`YYYY-MM-DD`), or null for all time. Absent, `range` is the caller's own pick, else the page's default. (JSON) |
+| `--refresh` / `--no-refresh` |  | Skip the per-viewer result cache. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page save
+
+Save the page for everyone in the project, as "Edit for everyone" drafted it: its name (null for a Home or tool page), subject, filters and whole project layer, at the revision read. People's own layouts stay on top. Saves by the same person and client within ten minutes extend one version.
+
+- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, save it;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;
+- 422 `request_invalid`: `name`, `key_layer`, `key_taken`, `not_on_page`, `unknown_block`, `retired_block`, `missing_input`, `invalid_input`, `too_large`, `outside_grid`, `below_min_width`, `below_min_height`, `card_not_usable`, `tool_block_on_page`, `own_tool_block`, `tool_block_not_here`, `blocks` `cap`, `tool_page_subject` (a tool page takes no subject), `agent_built_in`, `agent_personal_only` (only a person hides the agent block);
+- 403 `feature_not_in_plan`: a block it adds or changes needs a feature the plan withholds (`feature`);
+- 422 `warehouse_not_in_project`: the subject is not a warehouse the project sees;
+- 503 `workspace_unavailable`: the subject cannot be checked now; retry;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.
+
+An AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page save <project_id> <page-id> --file page.json
+```
+
+Usage: `databay page save PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--filters JSON` |  | Deprecated: a mirror of the `range` variable's `default`; sent with `variables`, it must agree. (JSON) |
+| `--layer JSON` | yes | The project layer: blocks it adds (`p_` keys) with their positions, Databay blocks it hides, and the positions of Databay blocks it moved or resized. (JSON) |
+| `--name STRING` | yes | The page's name, 1 to 60 characters; null for a Home or a tool page. |
+| `--revision INTEGER` | yes | The page's revision the caller read. |
+| `--subject JSON` | yes | The warehouse the page is about, or null; it must be one the project sees. (JSON) |
+| `--variables JSON` |  | The page's whole variable list, in order: its `range` date range (no `default`: all time), then any board variable but a warehouse. Absent keeps the page's own, with `filters` setting `range`. A variable deleted or retyped clears its key from everyone's picks. (JSON) |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page set-block-inputs
+
+Change the inputs of a block the caller added; `prior_inputs` are its inputs in the page they read. The same inputs answer `changed: false`. Undo swaps `inputs` and `prior_inputs`.
+
+- 409 `layout_revision_conflict`: the page changed since it was read; the answer carries it as `page`;
+- 422 `request_invalid`: `not_added_by_you`, `not_on_page`, `missing_input`, `invalid_input`, `too_large`, `card_not_usable`, `answer_card_fixed`, `undo_unavailable`;
+- 403 `feature_not_in_plan`: the block's type needs a feature the plan withholds (`feature`);
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is neither a persona Home nor the caller's
+  own private page;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page set-block-inputs <project_id> <page-id> --key u_notes0000001 --inputs '{"text": "Hi"}' --prior-inputs '{"text": "Hello"}'
+```
+
+Usage: `databay page set-block-inputs PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--inputs JSON` | yes | Inputs (JSON) |
+| `--key STRING` | yes | Key |
+| `--prior-inputs JSON` | yes | Its inputs in the page the caller read. (JSON) |
+| `--undo` / `--no-undo` |  | True when this is the Undo of an earlier change: a refusal because that change can no longer be undone answers `undo_unavailable`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page set-visibility
+
+Share the page with everyone who can view the project, or make it private to its creator again. Its creator only. Sharing carries their own layout of it over to everyone. Making it private removes everyone else's own layout of it and their pinned answers on it, and tells each of them once; `people` says how many.
+
+- 403 `permission_denied`: only the page's creator changes who sees it;
+- 403 `project_forbidden`: sharing needs edit rights on the project;
+- 403 `feature_not_in_plan`: the plan has no custom pages, and this is not a persona Home;
+- 422 `request_invalid` (`cannot_change_home_visibility`): a project's Home is always shared;
+- 422 `request_invalid` (`cannot_change_tool_page_visibility`): a tool page is always shared;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 409 `layout_revision_conflict`: someone changed the page since `revision`; `current_revision` says to what.
+
+An AI connector's call is checked the same way and answers 202: the change waits for the person to accept it.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay page set-visibility <project_id> <page-id> --visibility project --revision 2 --yes
+```
+
+Usage: `databay page set-visibility PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--revision INTEGER` | yes | The page's revision the caller read. |
+| `--visibility STRING` | yes | `project`: everyone in the project sees it; `private`: only its creator, and everyone else's own layout of it and pinned answers on it are removed. One of: private, project. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page show-block
+
+Show a block from the caller's Hidden tray again, at the position it had. A shown block answers `changed: false`. Undo: `remove`.
+
+- 422 `request_invalid`: `not_on_page`, `undo_unavailable`;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page show-block <project_id> <page-id> --key agent
+```
+
+Usage: `databay page show-block PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--key STRING` | yes | Key |
+| `--undo` / `--no-undo` |  | True when this is the Undo of an earlier change: a refusal because that change can no longer be undone answers `undo_unavailable`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page tool
+
+Read the project's page of a tool (`sources`, `warehouses`, `schema`, `quality`, `reports`) as the caller sees it.
+
+The answer is `page get`'s, with `tool_of`; its `id` is what the other page commands take.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: the tool has no page yet;
+- 422 `request_invalid` (`tool`): no such tool.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page tool <project_id> warehouses
+```
+
+Usage: `databay page tool PROJECT_ID TOOL [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `TOOL` | yes | The tool, as its menu key. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page versions
+
+List a page's versions, newest first, each with the id a restore names; a deleted page's too, to restore it.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `project_forbidden`: only people who can edit the project, or a private page's creator, see them;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page versions <project_id> <page-id>
+```
+
+Usage: `databay page versions PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay page visibility-impact
+
+Say up to how many other people would lose the page if its creator made it private now, so the app can ask first.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 403 `permission_denied`: only the page's creator changes who sees it;
+- 404 `project_not_found`: no such project, or the caller cannot view it;
+- 404 `resource_not_visible`: no such page in the project, or another person's private page;
+- 422 `request_invalid` (`cannot_change_home_visibility`): a project's Home is always shared;
+- 422 `request_invalid` (`cannot_change_tool_page_visibility`): a tool page is always shared.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay page visibility-impact <project_id> <page-id>
+```
+
+Usage: `databay page visibility-impact PROJECT_ID PAGE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `PAGE_ID` | yes | The page id; a Home's is derived from its project. |
+| `--project TEXT` |  | the project to act in (default: the active project) |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -3145,7 +4533,7 @@ organization data.
 
 ```
 Examples:
-  databay pipe-config-option get --source-type postgres --sink-type clickhouse
+  databay pipe-config-option get --source-type postgres
 ```
 
 Usage: `databay pipe-config-option get [OPTIONS]`
@@ -3153,7 +4541,6 @@ Usage: `databay pipe-config-option get [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `--source-type STRING` | yes | ConnectedSource type the pipe will read, e.g. 'postgres' |
-| `--sink-type STRING` | yes | Warehouse type the pipe will write, e.g. 'clickhouse' |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -3305,26 +4692,6 @@ Usage: `databay pipe-leftover list [OPTIONS]`
 |---|---|---|
 | `--project-id STRING` |  | Only leftovers of pipes in this project. |
 | `--project TEXT` |  | the project to act in (default: the active project) |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-## pipe-sink-type
-
-### databay pipe-sink-type list
-
-List the canonical sink DB types databay can provision on some backend.
-
-```
-Examples:
-  databay pipe-sink-type list
-```
-
-Usage: `databay pipe-sink-type list [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -3654,7 +5021,7 @@ Usage: `databay project-budget set [PROJECT_ID] [OPTIONS]`
 | `PROJECT_ID` |  | Project Id |
 | `--confirm-pause` / `--no-confirm-pause` |  | Save a flow budget below this period's usage anyway. |
 | `--limit INTEGER` |  | The budget; null removes it. |
-| `--meter STRING` | yes | One of: pipes, sources_db, sources_saas, warehouses_managed, projects, seats_editor, api_keys, ssbi_jobs, rows_landed, snapshot_rows, saas_sync_runs, max_backfill_days, max_streams_per_source, console_ch_queries, console_ch_errors, console_ch_read_rows, console_ch_execution_time, notebook_ch_queries, notebook_ch_errors, notebook_ch_read_rows, notebook_ch_execution_time, semantic_ch_queries, semantic_ch_errors, semantic_ch_read_rows, semantic_ch_execution_time, warehouse_cpu_seconds, warehouse_read_bytes, warehouse_principals, warehouse_login_ch_queries, warehouse_login_ch_errors, warehouse_login_ch_read_rows, warehouse_login_ch_execution_time. |
+| `--meter STRING` | yes | One of: pipes, sources_db, sources_saas, warehouses_managed, projects, seats_editor, api_keys, ssbi_jobs, rows_landed, snapshot_rows, saas_sync_runs, synced_bytes, storage_bytes, max_backfill_days, max_streams_per_source, console_ch_queries, console_ch_errors, console_ch_read_rows, console_ch_execution_time, notebook_ch_queries, notebook_ch_errors, notebook_ch_read_rows, notebook_ch_execution_time, semantic_ch_queries, semantic_ch_errors, semantic_ch_read_rows, semantic_ch_execution_time, warehouse_cpu_seconds, warehouse_read_bytes, warehouse_principals, warehouse_login_ch_queries, warehouse_login_ch_errors, warehouse_login_ch_read_rows, warehouse_login_ch_execution_time, agent_spend. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
@@ -3663,6 +5030,28 @@ Usage: `databay project-budget set [PROJECT_ID] [OPTIONS]`
 | `--no-retry` |  | send each request once |
 
 ## project-member
+
+### databay project-member contacts
+
+Who you can ask in this project: the names of the people who may edit it, and of the organization's admins.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay project-member contacts <project_id>
+```
+
+Usage: `databay project-member contacts [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
 
 ### databay project-member list
 
@@ -3933,13 +5322,109 @@ Usage: `databay project-share revoke RESOURCE_TYPE RESOURCE_ID TARGET_PROJECT_ID
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+## proposal
+
+### databay proposal accept
+
+Apply a suggested change as the caller, and answer what its command answers. Never an AI connector's. The command checks the caller's rights, the plan and the target again, as if they sent it themselves.
+
+- 403 `connector_not_allowed`: an AI connector cannot accept, in any connector mode;
+- 403 `permission_denied`, `project_forbidden`, `feature_not_in_plan`: the caller may no longer make the change; it stays open;
+- 409 `proposal_not_open` (`status`): it is no longer open; `stale` when the target changed since, so it closed;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: no such suggestion for the caller.
+
+Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
+
+```
+Examples:
+  databay proposal accept <proposal-id> --yes
+```
+
+Usage: `databay proposal accept PROPOSAL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROPOSAL_ID` | yes | The proposal's id. |
+| `--yes` |  | confirm: this removes or overwrites state |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay proposal dismiss
+
+Dismiss a suggested change; nothing is applied. An AI connector dismisses only the ones it suggested.
+
+- 403 `permission_denied`: an AI connector named another connector's suggestion;
+- 409 `proposal_not_open`: it was already applied, dismissed or closed; `status` says which;
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: no such suggestion for the caller.
+
+```
+Examples:
+  databay proposal dismiss <proposal-id>
+```
+
+Usage: `databay proposal dismiss PROPOSAL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROPOSAL_ID` | yes | The proposal's id. |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay proposal get
+
+Read one suggested change, with the page or menu before and after it.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `resource_not_visible`: no such suggestion for the caller.
+
+```
+Examples:
+  databay proposal get <proposal-id>
+```
+
+Usage: `databay proposal get PROPOSAL_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROPOSAL_ID` | yes | The proposal's id. |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay proposal list
+
+List the changes AI connectors suggested to the caller, newest first; `open` counts the ones waiting.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations.
+
+```
+Examples:
+  databay proposal list
+```
+
+Usage: `databay proposal list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ## provision
 
 ### databay provision ensure-defaults
 
 Manual default-DB provisioning trigger.
 
-Ensures the org's default ClickHouse database exists.
+Ensures the org's default warehouse exists.
 
 ```
 Examples:
@@ -3962,7 +5447,7 @@ Usage: `databay provision ensure-defaults [OPTIONS]`
 Report the user's workspace-provisioning progress.
 
 Aggregates the user's provisioning attempts per kind. Poll it after sign-up until
-``ready``; ``ready=true`` means the user's default ClickHouse DB exists. Each kind is ``"pending"`` (not run yet or
+``ready``; ``ready=true`` means the user's default warehouse exists. Each kind is ``"pending"`` (not run yet or
 retrying), ``"ready"``, or ``"failed"`` with ``errors[kind]`` set to the last error.
 
 ```
@@ -4378,6 +5863,123 @@ Usage: `databay source cascade-delete SOURCE_UUID [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+### databay source create activecampaign
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create activecampaign [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--account STRING` | yes | The account name in the API URL: the part before .api-us1.com. |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create amplitude
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create amplitude [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--data-center STRING` | yes | The project's data center: us, or eu for app.eu.amplitude.com. |
+| `--secret-key-env NAME` |  | name of the environment variable that holds secret_key (secret) |
+| `--secret-key-stdin` |  | read secret_key (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create brevo
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create brevo [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create chargebee
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create chargebee [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--site STRING` | yes | The site's name: acme for acme.chargebee.com. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ### databay source create file_upload
 
 Connect a source: check its credentials and setup, then store it encrypted.
@@ -4395,7 +5997,37 @@ Usage: `databay source create file_upload [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--settings JSON` |  | (JSON) |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create freshdesk
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create freshdesk [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--subdomain STRING` | yes | The first part of the helpdesk address: acme for acme.freshdesk.com. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -4426,6 +6058,7 @@ Usage: `databay source create ga4 [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--extra-account-ids LIST` (repeat) |  | Further properties, chosen when connecting with Google sign-in. POST /source ignores them. |
 | `--multi-property` / `--no-multi-property` |  | Sync several properties, chosen when connecting with Google sign-in. POST /source ignores it. |
 | `--property-id STRING` | yes | Property Id |
@@ -4464,9 +6097,11 @@ Usage: `databay source create google_ads [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--client-id STRING` |  | Client Id |
 | `--client-secret-env NAME` |  | name of the environment variable that holds client_secret (secret) |
 | `--client-secret-stdin` |  | read client_secret (secret) from stdin |
+| `--credential-origin STRING` |  | Whose Google app the refresh token was made with. Left out on a pasted create, it is the client id's: your own when you give one, else Databay's. One of: org_app, platform_app. |
 | `--customer-id STRING` | yes | Customer Id |
 | `--developer-token-env NAME` |  | name of the environment variable that holds developer_token (secret) |
 | `--developer-token-stdin` |  | read developer_token (secret) from stdin |
@@ -4504,10 +6139,69 @@ Usage: `databay source create instagram [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--access-token-env NAME` |  | name of the environment variable that holds access_token (secret) |
 | `--access-token-stdin` |  | read access_token (secret) from stdin |
 | `--account-id STRING` |  | Account Id |
 | `--login STRING` |  | Login. One of: facebook, instagram. |
+| `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create judgeme
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create judgeme [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-token-env NAME` |  | name of the environment variable that holds api_token (secret) |
+| `--api-token-stdin` |  | read api_token (secret) from stdin |
+| `--shop-domain STRING` | yes | The shop domain Judge.me shows beside the tokens: acme.myshopify.com for a Shopify store. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create klaviyo
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create klaviyo [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
 | `--start-date STRING` |  | Start Date |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
@@ -4539,10 +6233,41 @@ Usage: `databay source create linkedin_pages [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--access-token-env NAME` |  | name of the environment variable that holds access_token (secret) |
 | `--access-token-stdin` |  | read access_token (secret) from stdin |
 | `--organization-id STRING` |  | Organization Id |
 | `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create matomo
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create matomo [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--auth-token-env NAME` |  | name of the environment variable that holds auth_token (secret) |
+| `--auth-token-stdin` |  | read auth_token (secret) from stdin |
+| `--matomo-host STRING` | yes | The Matomo server's host name, without https:// or a path (analytics.example.com). |
+| `--site-id STRING` | yes | The website's ID, shown under its name in Administration > Websites > Manage. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -4573,6 +6298,7 @@ Usage: `databay source create meta_ads [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--access-token-env NAME` |  | name of the environment variable that holds access_token (secret) |
 | `--access-token-stdin` |  | read access_token (secret) from stdin |
 | `--account-id STRING` | yes | Account Id |
@@ -4581,6 +6307,38 @@ Usage: `databay source create meta_ads [OPTIONS]`
 | `--app-secret-stdin` |  | read app_secret (secret) from stdin |
 | `--extra-account-ids LIST` (repeat) |  | Further ad accounts, synced into the same tables. Depending on the deployment, POST /source either checks each one against the granted accounts (400 account_not_in_grant) or drops them. |
 | `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create mixpanel
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create mixpanel [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--project-id STRING` | yes | The project's id, shown in its Project Settings in Mixpanel. |
+| `--residency STRING` | yes | The project's data residency: data for US, data-eu for EU, data-in for India. |
+| `--service-account-secret-env NAME` |  | name of the environment variable that holds service_account_secret (secret) |
+| `--service-account-secret-stdin` |  | read service_account_secret (secret) from stdin |
+| `--service-account-username-env NAME` |  | name of the environment variable that holds service_account_username (secret) |
+| `--service-account-username-stdin` |  | read service_account_username (secret) from stdin |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -4611,6 +6369,7 @@ Usage: `databay source create mongodb [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--db-name STRING` | yes | Db Name |
 | `--host STRING` | yes | Host |
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
@@ -4648,6 +6407,7 @@ Usage: `databay source create mssql [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--db-name STRING` | yes | Db Name |
 | `--host STRING` | yes | Host |
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
@@ -4685,6 +6445,7 @@ Usage: `databay source create mysql [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--db-name STRING` | yes | Db Name |
 | `--host STRING` | yes | Host |
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
@@ -4692,6 +6453,121 @@ Usage: `databay source create mysql [OPTIONS]`
 | `--port INTEGER` | yes | Port |
 | `--ssl-mode STRING` |  | Ssl Mode |
 | `--username STRING` | yes | Username |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create omnisend
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create omnisend [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create paddle
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create paddle [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create paypal
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create paypal [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--client-id-env NAME` |  | name of the environment variable that holds client_id (secret) |
+| `--client-id-stdin` |  | read client_id (secret) from stdin |
+| `--client-secret-env NAME` |  | name of the environment variable that holds client_secret (secret) |
+| `--client-secret-stdin` |  | read client_secret (secret) from stdin |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create pipedrive
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create pipedrive [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-token-env NAME` |  | name of the environment variable that holds api_token (secret) |
+| `--api-token-stdin` |  | read api_token (secret) from stdin |
+| `--company-domain STRING` | yes | The first part of the company's Pipedrive address: acme for acme.pipedrive.com. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -4722,6 +6598,7 @@ Usage: `databay source create postgres [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--db-name STRING` | yes | Db Name |
 | `--host STRING` | yes | Host |
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
@@ -4729,6 +6606,34 @@ Usage: `databay source create postgres [OPTIONS]`
 | `--port INTEGER` | yes | Port |
 | `--ssl-mode STRING` |  | Ssl Mode |
 | `--username STRING` | yes | Username |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create recharge
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create recharge [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -4759,10 +6664,103 @@ Usage: `databay source create shopify [OPTIONS]`
 | `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
 | `--name STRING` | yes | logical name for the connected source |
 | `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
 | `--access-token-env NAME` |  | name of the environment variable that holds access_token (secret) |
 | `--access-token-stdin` |  | read access_token (secret) from stdin |
 | `--bulk-window-in-days INTEGER` |  | Bulk Window In Days |
 | `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create stripe
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create stripe [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--api-key-env NAME` |  | name of the environment variable that holds api_key (secret) |
+| `--api-key-stdin` |  | read api_key (secret) from stdin |
+| `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create twilio
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create twilio [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--account-sid STRING` | yes | The account's SID (AC…). |
+| `--api-key-secret-env NAME` |  | name of the environment variable that holds api_key_secret (secret) |
+| `--api-key-secret-stdin` |  | read api_key_secret (secret) from stdin |
+| `--api-key-sid-env NAME` |  | name of the environment variable that holds api_key_sid (secret) |
+| `--api-key-sid-stdin` |  | read api_key_sid (secret) from stdin |
+| `--start-date STRING` |  | Start Date |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay source create woocommerce
+
+Connect a source: check its credentials and setup, then store it encrypted.
+
+A connection that fails is refused unless ``allow_incomplete`` is set; a failing setup check
+saves as ``setup_incomplete``, and the source's readiness report is the to-do list.
+
+Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
+
+Usage: `databay source create woocommerce [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` |  | For a SaaS source created in a restricted project, allow the automatic pipelines to land in the organization-wide warehouse, whose tables every organization member can see. Without it no automatic pipeline is created. |
+| `--allow-incomplete` / `--no-allow-incomplete` |  | Save and finish later: save even when Databay cannot connect yet. The source lands in setup_incomplete instead of the request failing. Other failing setup checks save as setup_incomplete regardless. |
+| `--name STRING` | yes | logical name for the connected source |
+| `--publication-mode STRING` |  | Who creates a Postgres source's publication: customer_managed (your admin) or databay_managed. Left out, the source waits for the choice where the deployment offers one. One of: customer_managed, databay_managed. |
+| `--setup-id STRING` |  | the source setup this save belongs to; one source per setup, a second answers source_setup_taken |
+| `--consumer-key-env NAME` |  | name of the environment variable that holds consumer_key (secret) |
+| `--consumer-key-stdin` |  | read consumer_key (secret) from stdin |
+| `--consumer-secret-env NAME` |  | name of the environment variable that holds consumer_secret (secret) |
+| `--consumer-secret-stdin` |  | read consumer_secret (secret) from stdin |
+| `--store-domain STRING` | yes | The store's domain, without https:// or a path (shop.example.com). |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -5092,6 +7090,33 @@ Usage: `databay source setup-script SOURCE_UUID [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+### databay source sync-app
+
+Set up an app source's reports again, into this project, for you: after a warehouse is picked or an upgrade.
+
+An AI connector's run is not applied: it answers 202 with the proposal the person accepts or dismisses.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay source sync-app <source_uuid> --acknowledge-org-visible false
+```
+
+Usage: `databay source sync-app PROJECT_ID SOURCE_ID [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` | yes | Project Id |
+| `SOURCE_ID` | yes | Source Id |
+| `--acknowledge-org-visible` / `--no-acknowledge-org-visible` | yes | Consent to land a restricted project's tables in the organization-wide warehouse, where every member can see them. Without it such a project answers `app_sync_needs_destination`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ### databay source update
 
 Update a source's name and/or connection credentials.
@@ -5127,7 +7152,7 @@ Usage: `databay source update SOURCE_UUID [OPTIONS]`
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
 | `--password-stdin` |  | read password (secret) from stdin |
 | `--port INTEGER` |  | Port |
-| `--source-type STRING` |  | One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload. |
+| `--source-type STRING` |  | One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload, google_sheets, stripe, hubspot, klaviyo, mailchimp, google_search_console, quickbooks, xero, youtube_analytics, salesforce, brevo, pinterest_ads, microsoft_ads, paddle, omnisend, pipedrive, twilio, recharge, paypal, zendesk, intercom, gorgias, snapchat_ads, woocommerce, amazon_ads, reddit_ads, activecampaign, freshbooks, freshdesk, judgeme, zoho_crm, chargebee, mixpanel, amazon_seller, amplitude, matomo. |
 | `--ssl-mode STRING` |  | Ssl Mode |
 | `--username STRING` |  | Username |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
@@ -5274,8 +7299,9 @@ Usage: `databay source-check-run start [OPTIONS]`
 | `--name STRING` |  | a new source's name |
 | `--password-env NAME` |  | name of the environment variable that holds password (secret) |
 | `--password-stdin` |  | read password (secret) from stdin |
+| `--setup-id STRING` |  | a new source's setup; one source per setup, a second answers source_setup_taken |
 | `--source-id STRING` |  | the saved source to check again; null for a new source |
-| `--source-type STRING` |  | a new source's type. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload. |
+| `--source-type STRING` |  | a new source's type. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload, google_sheets, stripe, hubspot, klaviyo, mailchimp, google_search_console, quickbooks, xero, youtube_analytics, salesforce, brevo, pinterest_ads, microsoft_ads, paddle, omnisend, pipedrive, twilio, recharge, paypal, zendesk, intercom, gorgias, snapchat_ads, woocommerce, amazon_ads, reddit_ads, activecampaign, freshbooks, freshdesk, judgeme, zoho_crm, chargebee, mixpanel, amazon_seller, amplitude, matomo. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
@@ -5330,7 +7356,7 @@ Usage: `databay source-hidden-type list [OPTIONS]`
 
 | Argument or flag | Required | Description |
 |---|---|---|
-| `--type LIST` (repeat) | yes | source types to check. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload. |
+| `--type LIST` (repeat) | yes | source types to check. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload, google_sheets, stripe, hubspot, klaviyo, mailchimp, google_search_console, quickbooks, xero, youtube_analytics, salesforce, brevo, pinterest_ads, microsoft_ads, paddle, omnisend, pipedrive, twilio, recharge, paypal, zendesk, intercom, gorgias, snapchat_ads, woocommerce, amazon_ads, reddit_ads, activecampaign, freshbooks, freshdesk, judgeme, zoho_crm, chargebee, mixpanel, amazon_seller, amplitude, matomo. |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -5354,7 +7380,7 @@ Usage: `databay source-name check [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `--name STRING` | yes | the name to check |
-| `--source-type STRING` |  | when set, also refuses with quota_reached if the organization can't add this type. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload. |
+| `--source-type STRING` |  | when set, also refuses with quota_reached if the organization can't add this type. One of: postgres, mysql, mssql, mongodb, shopify, meta_ads, google_ads, ga4, instagram, linkedin_pages, x, tiktok_ads, file_upload, google_sheets, stripe, hubspot, klaviyo, mailchimp, google_search_console, quickbooks, xero, youtube_analytics, salesforce, brevo, pinterest_ads, microsoft_ads, paddle, omnisend, pipedrive, twilio, recharge, paypal, zendesk, intercom, gorgias, snapchat_ads, woocommerce, amazon_ads, reddit_ads, activecampaign, freshbooks, freshdesk, judgeme, zoho_crm, chargebee, mixpanel, amazon_seller, amplitude, matomo. |
 | `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
@@ -5717,125 +7743,6 @@ Usage: `databay source-table check SOURCE_UUID SCHEMA_NAME [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
-## ssbi-job
-
-### databay ssbi-job create
-
-Create a new Job
-
-Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
-
-```
-Examples:
-  databay ssbi-job create --file <job_json_file>
-```
-
-Usage: `databay ssbi-job create [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `--destination-table STRING` | yes | Destination table name for the job |
-| `--name STRING` | yes | Unique name for the  job |
-| `--resource JSON` | yes | (JSON) |
-| `--schedule JSON` | yes | (JSON) |
-| `--transformation JSON` | yes | (JSON) |
-| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
-| `--project TEXT` |  | the project to act in (default: the active project) |
-| `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-### databay ssbi-job delete
-
-Delete an Job
-
-Removes or overwrites state: asks on a terminal, and needs --yes when output is captured.
-
-```
-Examples:
-  databay ssbi-job delete <job_uuid> --yes
-```
-
-Usage: `databay ssbi-job delete JOB_UUID [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `JOB_UUID` | yes | The UUID of the job to delete |
-| `--yes` |  | confirm: this removes or overwrites state |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-### databay ssbi-job get
-
-Get a specific Job by UUID
-
-```
-Examples:
-  databay ssbi-job get <job_uuid>
-```
-
-Usage: `databay ssbi-job get JOB_UUID [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `JOB_UUID` | yes | The unique identifier of the  job |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-### databay ssbi-job list
-
-List all Jobs
-
-Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
-
-```
-Examples:
-  databay ssbi-job list
-  databay ssbi-job list --skip 100 --limit 50
-```
-
-Usage: `databay ssbi-job list [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `--skip INTEGER` |  | Number of records to skip for pagination |
-| `--limit INTEGER` |  | Maximum number of records to return |
-| `--project TEXT` |  | the project to act in (default: the active project) |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
-### databay ssbi-job update
-
-Update an Job
-
-```
-Examples:
-  databay ssbi-job update <job_uuid> --name daily_revenue
-```
-
-Usage: `databay ssbi-job update JOB_UUID [OPTIONS]`
-
-| Argument or flag | Required | Description |
-|---|---|---|
-| `JOB_UUID` | yes | The UUID of the job to update |
-| `--name STRING` |  | Job Name |
-| `--resource JSON` |  | (JSON) |
-| `--schedule JSON` |  | (JSON) |
-| `--transformation JSON` |  | (JSON) |
-| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
-| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
-| `--profile TEXT` |  | the profile to use (default: current_profile) |
-| `--verbose` |  | log each request on stderr, secrets redacted |
-| `--no-retry` |  | send each request once |
-
 ## transform-type
 
 ### databay transform-type list
@@ -5871,6 +7778,83 @@ Usage: `databay usage get [OPTIONS]`
 
 | Argument or flag | Required | Description |
 |---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+## view
+
+### databay view get
+
+Return the caller's view and their menu on it: their selection, else their goal's, invitation's or the default.
+
+A goal's or an invitation's view is kept as the caller's selection from the first read on. `ask_view`: see the
+field. With workspace down the answer holds, `menu.pages` null and `menu.pages_unavailable` saying why.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations;
+- 404 `project_not_found`: `project_id` names a project the caller cannot view;
+- 503 `auth_unavailable`: the goal and invitation answer cannot be read right now; retry.
+
+```
+Examples:
+  databay view get
+```
+
+Usage: `databay view get [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--project-id STRING` |  | The project the app shows: the menu's Pages group lists its pinned pages. Omit it: none. |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay view list
+
+List the views anyone in the organization can pick: the live personas, then its org views by name.
+
+- 403 `api_key_not_allowed` / `ambiguous_org`: an org API key, or a token naming several organizations.
+
+```
+Examples:
+  databay view list
+```
+
+Usage: `databay view list [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
+### databay view select
+
+Switch the caller to a view; it applies to them only, in this organization.
+
+Selecting the view the caller is on changes nothing and answers `changed: false`.
+
+- 403 `api_key_not_allowed`: an org API key has no view;
+- 403 `ambiguous_org`: the token does not name exactly one organization;
+- 404 `resource_not_visible`: the organization has no such live org view;
+- 404 `persona_unknown`: the persona is retired or unknown; `live` lists the live persona view ids;
+- 429 `agent_rate_limited`: an AI connector made too many changes this hour; wait `Retry-After`;
+- 503 `auth_unavailable`: with no stored view, the view the caller is on cannot be read right now; retry.
+
+```
+Examples:
+  databay view select --view persona:marketer
+```
+
+Usage: `databay view select [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `--view STRING` | yes | The view to switch to: `persona:<key>` or `org:<uuid>`. |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
 | `--profile TEXT` |  | the profile to use (default: current_profile) |
 | `--verbose` |  | log each request on stderr, secrets redacted |
@@ -6055,7 +8039,7 @@ Usage: `databay warehouse retry DB_UUID [OPTIONS]`
 
 ### databay warehouse stats
 
-Size and table count per visible warehouse (one ClickHouse query, cached 20 s per org).
+Size and table count per visible warehouse (one warehouse query, cached 20 s per org).
 
 Acts in a project, sent as the X-Databay-Project-ID header: --project, else the profile's active project.
 
@@ -6140,6 +8124,7 @@ Usage: `databay warehouse-access-assignment set [PROJECT_ID] [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `PROJECT_ID` |  | Project Id |
+| `--agent-block-id STRING` |  | Agent Block Id |
 | `--holder-id STRING` | yes | Holder Id |
 | `--holder-kind STRING` | yes | One of: member, service. |
 | `--revision INTEGER` | yes | the holder's assignment revision the change is based on; 0 for none |
@@ -6250,6 +8235,30 @@ Usage: `databay warehouse-access-role list [PROJECT_ID] [OPTIONS]`
 | `--verbose` |  | log each request on stderr, secrets redacted |
 | `--no-retry` |  | send each request once |
 
+### databay warehouse-access-role list-mine
+
+List the access roles the caller holds in the project: their assignments, else the active default role.
+
+``warehouse-access-role list`` answers each role's rules.
+
+Acts in a project, sent as path project_id: --project, else the profile's active project.
+
+```
+Examples:
+  databay warehouse-access-role list-mine <project_id>
+```
+
+Usage: `databay warehouse-access-role list-mine [PROJECT_ID] [OPTIONS]`
+
+| Argument or flag | Required | Description |
+|---|---|---|
+| `PROJECT_ID` |  | Project Id |
+| `--project TEXT` |  | the project to act in (default: the active project) |
+| `--output TEXT` |  | json, table or csv. One of: json, table, csv. |
+| `--profile TEXT` |  | the profile to use (default: current_profile) |
+| `--verbose` |  | log each request on stderr, secrets redacted |
+| `--no-retry` |  | send each request once |
+
 ### databay warehouse-access-role list-tables
 
 List the tables and columns a rule can name in one warehouse of the project; 503 ``warehouse_unavailable``.
@@ -6309,8 +8318,7 @@ Replace the role's rules (revision-checked), each checked at write time.
 
 A rule naming a built relation (``built_database``) reads every column of it and may carry a ``row_filter``
 over the relation's own columns; the warehouse and the semantic layer both apply it. For example
-``{"db_uuid": "...", "built_database": "...", "table_name": "orders_daily", "row_filter": {"all": [{"column":
-"channel", "op": "in", "value": ["web", "pos"]}, {"column": "country", "op": "is_not_null"}]}}``.
+``{"built_database": "...", "table_name": "daily", "row_filter": {"column": "region", "op": "eq", "value": "eu"}}``.
 
 Refusals: 422 ``rule_duplicate_table``, ``rule_scope_invalid``, ``rule_overlap``,
 ``rule_warehouse_not_managed``, ``rule_warehouse_not_visible``, ``access_capability_unsupported``,
@@ -6514,6 +8522,7 @@ Usage: `databay warehouse-login create [PROJECT_ID] [OPTIONS]`
 | Argument or flag | Required | Description |
 |---|---|---|
 | `PROJECT_ID` |  | Project Id |
+| `--agent-block-id STRING` |  | Agent Block Id |
 | `--allowed-hosts LIST` (repeat) |  | IP addresses or networks; null: any |
 | `--db-uuid STRING` | yes | Db Uuid |
 | `--valid-until STRING` |  | null: the login does not expire |
@@ -6611,7 +8620,7 @@ Usage: `databay warehouse-login policy [OPTIONS]`
 
 ### databay warehouse-login rotate
 
-Issue a new password, shown once; the old one stops working at the next reconcile.
+Issue a new password, shown once; the old one stops working at the next reconcile. The body is optional.
 
 Acts in a project, sent as path project_id: --project, else the profile's active project.
 
@@ -6628,6 +8637,8 @@ Usage: `databay warehouse-login rotate PROJECT_ID PRINCIPAL_ID [OPTIONS]`
 |---|---|---|
 | `PROJECT_ID` | yes | Project Id |
 | `PRINCIPAL_ID` | yes | Principal Id |
+| `--agent-block-id STRING` |  | Agent Block Id |
+| `--file TEXT` |  | read the whole body as JSON from a file, or - for stdin |
 | `--project TEXT` |  | the project to act in (default: the active project) |
 | `--idempotency-key TEXT` |  | repeat an earlier call: the server answers it again and creates nothing (default: a new key) |
 | `--yes` |  | confirm: this removes or overwrites state |

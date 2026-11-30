@@ -11,7 +11,7 @@ from databay.operations import warehouse_access_role as _ops
 from databay.resource import Resource, UNSET, Unset
 
 if TYPE_CHECKING:
-    from databay.models.warehouse_access_role import AccessRoleOut, RoleMetricsOut, WarehouseAccessRoleListResponse, WarehouseSchemaOut
+    from databay.models.warehouse_access_role import AccessRoleOut, RoleMetricsOut, WarehouseAccessRoleListMineResponse, WarehouseAccessRoleListResponse, WarehouseSchemaOut
 
 
 class WarehouseAccessRoleResource(Resource):
@@ -56,6 +56,15 @@ class WarehouseAccessRoleResource(Resource):
     ) -> WarehouseAccessRoleListResponse:
         """List Roles. ``databay warehouse-access-role list``."""
         return self._call(_ops.WAREHOUSE_ACCESS_ROLE_LIST, {'project_id': project_id}, project=project)
+
+    def list_mine(
+        self,
+        *,
+        project_id: str | Unset = UNSET,
+        project: str | None = None,
+    ) -> WarehouseAccessRoleListMineResponse:
+        """List Own Roles. ``databay warehouse-access-role list-mine``."""
+        return self._call(_ops.WAREHOUSE_ACCESS_ROLE_LIST_MINE, {'project_id': project_id}, project=project)
 
     def list_tables(
         self,

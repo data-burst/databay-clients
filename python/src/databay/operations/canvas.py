@@ -38,6 +38,14 @@ CANVAS_ACTIVATE = Operation(
                 description='Acknowledge Org Visible',
             ),
             Param(
+                name='agent_block_id',
+                location='body',
+                kind='string',
+                required=False,
+                description='Agent Block Id',
+                nullable=True,
+            ),
+            Param(
                 name='item_ids',
                 location='body',
                 kind='list',

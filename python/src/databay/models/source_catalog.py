@@ -26,6 +26,11 @@ class SourceFieldDescriptorType(OpenStrEnum):
     ENUM = 'enum'
 
 
+class SourceCatalogEntryDeclarativeAuth(OpenStrEnum):
+    API_KEY = 'api_key'
+    OAUTH2 = 'oauth2'
+
+
 class SourceCatalogEntryOauthApps(OpenStrEnum):
     DATABAY = 'databay'
     OWN = 'own'
@@ -52,8 +57,10 @@ class SourceFieldDescriptor(ResponseModel):
     default: Any | None = None
     help: str | None = None
     label: str
+    link: str | None = None
     name: str
     options: list[str] | None = None
+    pattern: str | None = None
     required: bool = False
     secret: bool = False
     type: SourceFieldDescriptorType = 'string'
@@ -63,12 +70,14 @@ class SourceCatalogEntry(ResponseModel):
     already_connected: bool = False
     auth_kind: AuthKind
     available: bool = True
+    declarative_auth: SourceCatalogEntryDeclarativeAuth | None = None
     display_name: str
     egress_addresses: list[str] | None = None
     fields_: list[SourceFieldDescriptor] = Field(alias='fields')
     journey: bool = False
     journey_recipe: dict[str, Any] | None = None
     manual_fields: list[SourceFieldDescriptor] | None = None
+    max_file_bytes: int | None = None
     oauth_apps: list[SourceCatalogEntryOauthApps] | None = None
     oauth_coming_soon: bool = False
     oauth_methods: list[str] | None = None

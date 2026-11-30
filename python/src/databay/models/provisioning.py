@@ -8,13 +8,13 @@ from __future__ import annotations
 from databay.model_base import OpenStrEnum, ResponseModel
 
 
-class ProvisioningStatusResponseDefaultClickhouseDb(OpenStrEnum):
+class ProvisioningStatusResponseDefaultWarehouseDb(OpenStrEnum):
     PENDING = 'pending'
     READY = 'ready'
     FAILED = 'failed'
 
 
 class ProvisioningStatusResponse(ResponseModel):
-    default_clickhouse_db: ProvisioningStatusResponseDefaultClickhouseDb
+    default_warehouse_db: ProvisioningStatusResponseDefaultWarehouseDb
     errors: dict[str, str]
     ready: bool

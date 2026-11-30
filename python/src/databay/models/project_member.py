@@ -51,6 +51,11 @@ class MemberWrite(RequestModel):
     role: MemberWriteRole
 
 
+class ProjectContactsOut(ResponseModel):
+    editors: list[str]
+    org_admins: list[str]
+
+
 class ProjectPerson(ResponseModel):
     email: str | None
     membership: ProjectPersonMembership | None

@@ -61,6 +61,39 @@ VARIANTS = {
     ),
     "instagram": Variant(("access_token",), ("--login", "instagram"), {"login": "instagram"}),
     "linkedin_pages": Variant(("access_token",), ("--organization-id", "7"), {"organization_id": "7"}),
+    "activecampaign": Variant(("api_key",), ("--account", "acme"), {"account": "acme"}),
+    "amplitude": Variant(("api_key", "secret_key"), ("--data-center", "us"), {"data_center": "us"}),
+    "brevo": Variant(("api_key",)),
+    "chargebee": Variant(("api_key",), ("--site", "acme"), {"site": "acme"}),
+    "freshdesk": Variant(("api_key",), ("--subdomain", "acme"), {"subdomain": "acme"}),
+    "judgeme": Variant(("api_token",), ("--shop-domain", "acme.myshopify.com"), {"shop_domain": "acme.myshopify.com"}),
+    "klaviyo": Variant(("api_key",)),
+    "matomo": Variant(
+        ("auth_token",),
+        ("--matomo-host", "stats.example.com", "--site-id", "1"),
+        {"matomo_host": "stats.example.com", "site_id": "1"},
+    ),
+    "mixpanel": Variant(
+        ("service_account_secret", "service_account_username"),
+        ("--project-id", "123", "--residency", "data"),
+        {"project_id": "123", "residency": "data"},
+    ),
+    "omnisend": Variant(("api_key",)),
+    "paddle": Variant(("api_key",)),
+    "paypal": Variant(("client_id", "client_secret")),
+    "pipedrive": Variant(("api_token",), ("--company-domain", "acme"), {"company_domain": "acme"}),
+    "recharge": Variant(("api_key",)),
+    "stripe": Variant(("api_key",)),
+    "twilio": Variant(
+        ("api_key_secret", "api_key_sid"),
+        ("--account-sid", "AC00000000000000000000000000000000"),
+        {"account_sid": "AC00000000000000000000000000000000"},
+    ),
+    "woocommerce": Variant(
+        ("consumer_key", "consumer_secret"),
+        ("--store-domain", "shop.example.com"),
+        {"store_domain": "shop.example.com"},
+    ),
 }
 EACH_VARIANT = sorted(VARIANTS)
 EACH_SECRET = [(variant, secret) for variant in EACH_VARIANT for secret in VARIANTS[variant].secrets]

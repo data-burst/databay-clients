@@ -17,11 +17,15 @@ if TYPE_CHECKING:
     from databay.resources.announcement import AnnouncementResource
     from databay.resources.api_key import ApiKeyResource
     from databay.resources.api_key_project import ApiKeyProjectResource
+    from databay.resources.app_sign_in import AppSignInResource
+    from databay.resources.app_sync import AppSyncResource
     from databay.resources.backfill_reason_code import BackfillReasonCodeResource
     from databay.resources.backfill_run import BackfillRunResource
+    from databay.resources.block import BlockResource
     from databay.resources.canvas import CanvasResource
     from databay.resources.canvas_graph import CanvasGraphResource
     from databay.resources.canvas_table_check import CanvasTableCheckResource
+    from databay.resources.connect_link import ConnectLinkResource
     from databay.resources.dashboards import DashboardsResource
     from databay.resources.dashboards_card import DashboardsCardResource
     from databay.resources.dashboards_dataset import DashboardsDatasetResource
@@ -41,6 +45,8 @@ if TYPE_CHECKING:
     from databay.resources.linkedin_account import LinkedinAccountResource
     from databay.resources.linkedin_source import LinkedinSourceResource
     from databay.resources.me import MeResource
+    from databay.resources.member import MemberResource
+    from databay.resources.menu import MenuResource
     from databay.resources.meta_ads_source import MetaAdsSourceResource
     from databay.resources.metric_models import MetricModelsResource
     from databay.resources.metrics import MetricsResource
@@ -50,12 +56,14 @@ if TYPE_CHECKING:
     from databay.resources.org import OrgResource
     from databay.resources.org_member import OrgMemberResource
     from databay.resources.org_offboarding import OrgOffboardingResource
+    from databay.resources.org_settings import OrgSettingsResource
+    from databay.resources.org_view import OrgViewResource
+    from databay.resources.page import PageResource
     from databay.resources.pipe import PipeResource
     from databay.resources.pipe_backfill_run import PipeBackfillRunResource
     from databay.resources.pipe_config_option import PipeConfigOptionResource
     from databay.resources.pipe_destination import PipeDestinationResource
     from databay.resources.pipe_leftover import PipeLeftoverResource
-    from databay.resources.pipe_sink_type import PipeSinkTypeResource
     from databay.resources.pipe_source_type import PipeSourceTypeResource
     from databay.resources.pipe_status_bucket import PipeStatusBucketResource
     from databay.resources.pipe_stuck_delete import PipeStuckDeleteResource
@@ -65,6 +73,7 @@ if TYPE_CHECKING:
     from databay.resources.project_member import ProjectMemberResource
     from databay.resources.project_privilege import ProjectPrivilegeResource
     from databay.resources.project_share import ProjectShareResource
+    from databay.resources.proposal import ProposalResource
     from databay.resources.provision import ProvisionResource
     from databay.resources.provisioning import ProvisioningResource
     from databay.resources.registry import RegistryResource
@@ -86,9 +95,9 @@ if TYPE_CHECKING:
     from databay.resources.source_stream import SourceStreamResource
     from databay.resources.source_table import SourceTableResource
     from databay.resources.sql import SqlResource
-    from databay.resources.ssbi_job import SsbiJobResource
     from databay.resources.transform_type import TransformTypeResource
     from databay.resources.usage import UsageResource
+    from databay.resources.view import ViewResource
     from databay.resources.warehouse import WarehouseResource
     from databay.resources.warehouse_access_assignment import WarehouseAccessAssignmentResource
     from databay.resources.warehouse_access_role import WarehouseAccessRoleResource
@@ -146,6 +155,18 @@ class Api:
         return ApiKeyProjectResource(self._session)
 
     @cached_property
+    def app_sign_in(self) -> AppSignInResource:
+        from databay.resources.app_sign_in import AppSignInResource
+
+        return AppSignInResource(self._session)
+
+    @cached_property
+    def app_sync(self) -> AppSyncResource:
+        from databay.resources.app_sync import AppSyncResource
+
+        return AppSyncResource(self._session)
+
+    @cached_property
     def backfill_reason_code(self) -> BackfillReasonCodeResource:
         from databay.resources.backfill_reason_code import BackfillReasonCodeResource
 
@@ -156,6 +177,12 @@ class Api:
         from databay.resources.backfill_run import BackfillRunResource
 
         return BackfillRunResource(self._session)
+
+    @cached_property
+    def block(self) -> BlockResource:
+        from databay.resources.block import BlockResource
+
+        return BlockResource(self._session)
 
     @cached_property
     def canvas(self) -> CanvasResource:
@@ -174,6 +201,12 @@ class Api:
         from databay.resources.canvas_table_check import CanvasTableCheckResource
 
         return CanvasTableCheckResource(self._session)
+
+    @cached_property
+    def connect_link(self) -> ConnectLinkResource:
+        from databay.resources.connect_link import ConnectLinkResource
+
+        return ConnectLinkResource(self._session)
 
     @cached_property
     def dashboards(self) -> DashboardsResource:
@@ -290,6 +323,18 @@ class Api:
         return MeResource(self._session)
 
     @cached_property
+    def member(self) -> MemberResource:
+        from databay.resources.member import MemberResource
+
+        return MemberResource(self._session)
+
+    @cached_property
+    def menu(self) -> MenuResource:
+        from databay.resources.menu import MenuResource
+
+        return MenuResource(self._session)
+
+    @cached_property
     def meta_ads_source(self) -> MetaAdsSourceResource:
         from databay.resources.meta_ads_source import MetaAdsSourceResource
 
@@ -344,6 +389,24 @@ class Api:
         return OrgOffboardingResource(self._session)
 
     @cached_property
+    def org_settings(self) -> OrgSettingsResource:
+        from databay.resources.org_settings import OrgSettingsResource
+
+        return OrgSettingsResource(self._session)
+
+    @cached_property
+    def org_view(self) -> OrgViewResource:
+        from databay.resources.org_view import OrgViewResource
+
+        return OrgViewResource(self._session)
+
+    @cached_property
+    def page(self) -> PageResource:
+        from databay.resources.page import PageResource
+
+        return PageResource(self._session)
+
+    @cached_property
     def pipe(self) -> PipeResource:
         from databay.resources.pipe import PipeResource
 
@@ -372,12 +435,6 @@ class Api:
         from databay.resources.pipe_leftover import PipeLeftoverResource
 
         return PipeLeftoverResource(self._session)
-
-    @cached_property
-    def pipe_sink_type(self) -> PipeSinkTypeResource:
-        from databay.resources.pipe_sink_type import PipeSinkTypeResource
-
-        return PipeSinkTypeResource(self._session)
 
     @cached_property
     def pipe_source_type(self) -> PipeSourceTypeResource:
@@ -432,6 +489,12 @@ class Api:
         from databay.resources.project_share import ProjectShareResource
 
         return ProjectShareResource(self._session)
+
+    @cached_property
+    def proposal(self) -> ProposalResource:
+        from databay.resources.proposal import ProposalResource
+
+        return ProposalResource(self._session)
 
     @cached_property
     def provision(self) -> ProvisionResource:
@@ -560,12 +623,6 @@ class Api:
         return SqlResource(self._session)
 
     @cached_property
-    def ssbi_job(self) -> SsbiJobResource:
-        from databay.resources.ssbi_job import SsbiJobResource
-
-        return SsbiJobResource(self._session)
-
-    @cached_property
     def transform_type(self) -> TransformTypeResource:
         from databay.resources.transform_type import TransformTypeResource
 
@@ -576,6 +633,12 @@ class Api:
         from databay.resources.usage import UsageResource
 
         return UsageResource(self._session)
+
+    @cached_property
+    def view(self) -> ViewResource:
+        from databay.resources.view import ViewResource
+
+        return ViewResource(self._session)
 
     @cached_property
     def warehouse(self) -> WarehouseResource:

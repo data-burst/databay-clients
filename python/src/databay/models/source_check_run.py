@@ -30,6 +30,7 @@ class CheckRunStartRequest(RequestModel):
     config: CheckRunConnection | None = None
     name: str | None = None
     password: str | None = None
+    setup_id: str | None = None
     source_id: str | None = None
     source_type: SourceType | None = None
 

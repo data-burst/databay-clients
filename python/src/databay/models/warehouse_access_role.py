@@ -38,6 +38,11 @@ class WriterKind(OpenStrEnum):
     MODEL_WRITER = 'model_writer'
 
 
+class OwnAccessRoleOutVia(OpenStrEnum):
+    HELD = 'held'
+    DEFAULT = 'default'
+
+
 class AccessRoleCreate(RequestModel):
     description: str = ''
     name: str
@@ -116,6 +121,13 @@ class MetricGrantPut(RequestModel):
     revision: int
 
 
+class OwnAccessRoleOut(ResponseModel):
+    is_default: bool
+    name: str
+    role_id: str
+    via: OwnAccessRoleOutVia
+
+
 class RoleMetricsOut(ResponseModel):
     grant: MetricGrant | None
     revision: int
@@ -143,6 +155,9 @@ class WarehouseSchemaOut(ResponseModel):
     built_relations: list[SchemaBuiltRelationOut]
     db_uuid: str
     tables: list[SchemaTableOut]
+
+
+WarehouseAccessRoleListMineResponse = list[OwnAccessRoleOut]
 
 
 WarehouseAccessRoleListResponse = list[AccessRoleOut]

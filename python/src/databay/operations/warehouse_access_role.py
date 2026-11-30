@@ -170,6 +170,44 @@ WAREHOUSE_ACCESS_ROLE_LIST = Operation(
     ),
 )
 
+WAREHOUSE_ACCESS_ROLE_LIST_MINE = Operation(
+    operation_id='warehouse_access_role_list_mine',
+    noun='warehouse-access-role',
+    verb='list-mine',
+    method='get',
+    path='/api/configstore/projects/{project_id}/warehouse-access/my-roles',
+    summary='List Own Roles',
+    description="List the access roles the caller holds in the project: their assignments, else the active default role.\n\n``warehouse-access-role list`` answers each role's rules.",
+    project='path:project_id',
+    destructive=False,
+    idempotent=False,
+    since='1.0',
+    params=(
+        Param(
+            name='project_id',
+            location='path',
+            kind='string',
+            required=True,
+            description='Project Id',
+        ),
+    ),
+    body=None,
+    response=Response(
+        kind='json',
+        model='warehouse_access_role:WarehouseAccessRoleListMineResponse',
+        shape='array',
+    ),
+    examples=(
+        'databay warehouse-access-role list-mine <project_id>',
+    ),
+    columns=(
+        'role_id',
+        'name',
+        'is_default',
+        'via',
+    ),
+)
+
 WAREHOUSE_ACCESS_ROLE_LIST_TABLES = Operation(
     operation_id='warehouse_access_role_list_tables',
     noun='warehouse-access-role',
@@ -284,7 +322,7 @@ WAREHOUSE_ACCESS_ROLE_SET_RULES = Operation(
     method='put',
     path='/api/configstore/projects/{project_id}/warehouse-access/roles/{role_id}/rules',
     summary='Put Rules',
-    description='Replace the role\'s rules (revision-checked), each checked at write time.\n\nA rule naming a built relation (``built_database``) reads every column of it and may carry a ``row_filter``\nover the relation\'s own columns; the warehouse and the semantic layer both apply it. For example\n``{"db_uuid": "...", "built_database": "...", "table_name": "orders_daily", "row_filter": {"all": [{"column":\n"channel", "op": "in", "value": ["web", "pos"]}, {"column": "country", "op": "is_not_null"}]}}``.\n\nRefusals: 422 ``rule_duplicate_table``, ``rule_scope_invalid``, ``rule_overlap``,\n``rule_warehouse_not_managed``, ``rule_warehouse_not_visible``, ``access_capability_unsupported``,\n``rule_table_unknown``, ``rule_column_unknown``, ``row_filter_invalid``, ``built_table_restricted_upstream``;\n409 ``conflicting_table_rules`` and ``access_role_revision_conflict``.',
+    description='Replace the role\'s rules (revision-checked), each checked at write time.\n\nA rule naming a built relation (``built_database``) reads every column of it and may carry a ``row_filter``\nover the relation\'s own columns; the warehouse and the semantic layer both apply it. For example\n``{"built_database": "...", "table_name": "daily", "row_filter": {"column": "region", "op": "eq", "value": "eu"}}``.\n\nRefusals: 422 ``rule_duplicate_table``, ``rule_scope_invalid``, ``rule_overlap``,\n``rule_warehouse_not_managed``, ``rule_warehouse_not_visible``, ``access_capability_unsupported``,\n``rule_table_unknown``, ``rule_column_unknown``, ``row_filter_invalid``, ``built_table_restricted_upstream``;\n409 ``conflicting_table_rules`` and ``access_role_revision_conflict``.',
     project='path:project_id',
     destructive=False,
     idempotent=False,
@@ -465,6 +503,7 @@ OPERATIONS = (
     WAREHOUSE_ACCESS_ROLE_DELETE,
     WAREHOUSE_ACCESS_ROLE_GET_METRICS,
     WAREHOUSE_ACCESS_ROLE_LIST,
+    WAREHOUSE_ACCESS_ROLE_LIST_MINE,
     WAREHOUSE_ACCESS_ROLE_LIST_TABLES,
     WAREHOUSE_ACCESS_ROLE_SET_METRICS,
     WAREHOUSE_ACCESS_ROLE_SET_RULES,

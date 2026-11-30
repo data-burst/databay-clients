@@ -18,6 +18,16 @@ class AccessScopeMode(OpenStrEnum):
     ALL_VISIBLE = 'all_visible'
 
 
+class AppSyncState(OpenStrEnum):
+    CREATING = 'creating'
+    SYNCING = 'syncing'
+    NEEDS_DESTINATION = 'needs_destination'
+    STOPPED_BY_PLAN = 'stopped_by_plan'
+    FAILED = 'failed'
+    ROLE_LOST = 'role_lost'
+    DELETED = 'deleted'
+
+
 class AttachState(OpenStrEnum):
     ATTACHING = 'attaching'
     SNAPSHOTTING = 'snapshotting'
@@ -57,6 +67,12 @@ class BackfillRunState(OpenStrEnum):
     REJECTED = 'rejected'
 
 
+class BlockLayer(OpenStrEnum):
+    DATABAY = 'databay'
+    PROJECT = 'project'
+    PERSONAL = 'personal'
+
+
 class CheckRowStatus(OpenStrEnum):
     WAITING = 'waiting'
     CHECKING = 'checking'
@@ -81,11 +97,6 @@ class CheckRunStatus(OpenStrEnum):
     INTERRUPTED = 'interrupted'
 
 
-class ClickhouseDeploymentMode(OpenStrEnum):
-    SINGLE_NODE = 'single_node'
-    CLUSTER = 'cluster'
-
-
 class DBOrigin(OpenStrEnum):
     REGISTERED = 'registered'
     SYSTEM = 'system'
@@ -98,14 +109,6 @@ class DBStatus(OpenStrEnum):
     READY = 'ready'
     FAILED = 'failed'
     DELETING = 'deleting'
-
-
-class DBType(OpenStrEnum):
-    MYSQL = 'mysql'
-    POSTGRES = 'postgres'
-    CLICKHOUSE = 'clickhouse'
-    MONGODB = 'mongodb'
-    MSSQL = 'mssql'
 
 
 class FreshnessState(OpenStrEnum):
@@ -122,6 +125,26 @@ class HolderKind(OpenStrEnum):
     SERVICE = 'service'
 
 
+class MenuKey(OpenStrEnum):
+    HOME = 'home'
+    SOURCES = 'sources'
+    WAREHOUSES = 'warehouses'
+    PIPELINES = 'pipelines'
+    SCHEMA = 'schema'
+    QUALITY = 'quality'
+    SQL = 'sql'
+    ASK = 'ask'
+    REPORTS = 'reports'
+    AI_CONNECTIONS = 'ai-connections'
+
+
+class MenuSection(OpenStrEnum):
+    MAIN = 'main'
+    DATA = 'data'
+    HEALTH = 'health'
+    ANALYZE = 'analyze'
+
+
 class Meter(OpenStrEnum):
     PIPES = 'pipes'
     SOURCES_DB = 'sources_db'
@@ -134,6 +157,8 @@ class Meter(OpenStrEnum):
     ROWS_LANDED = 'rows_landed'
     SNAPSHOT_ROWS = 'snapshot_rows'
     SAAS_SYNC_RUNS = 'saas_sync_runs'
+    SYNCED_BYTES = 'synced_bytes'
+    STORAGE_BYTES = 'storage_bytes'
     MAX_BACKFILL_DAYS = 'max_backfill_days'
     MAX_STREAMS_PER_SOURCE = 'max_streams_per_source'
     CONSOLE_CH_QUERIES = 'console_ch_queries'
@@ -155,6 +180,12 @@ class Meter(OpenStrEnum):
     WAREHOUSE_LOGIN_CH_ERRORS = 'warehouse_login_ch_errors'
     WAREHOUSE_LOGIN_CH_READ_ROWS = 'warehouse_login_ch_read_rows'
     WAREHOUSE_LOGIN_CH_EXECUTION_TIME = 'warehouse_login_ch_execution_time'
+    AGENT_SPEND = 'agent_spend'
+
+
+class PageVisibility(OpenStrEnum):
+    PRIVATE = 'private'
+    PROJECT = 'project'
 
 
 class PipeBlockReason(OpenStrEnum):
@@ -195,6 +226,11 @@ class PipeV2Status(OpenStrEnum):
     PAUSED_QUOTA = 'paused_quota'
     DELETING = 'deleting'
     DELETED = 'deleted'
+
+
+class Placement(OpenStrEnum):
+    FLOATING = 'floating'
+    DOCKED = 'docked'
 
 
 class PrincipalKind(OpenStrEnum):
@@ -270,6 +306,42 @@ class SourceType(OpenStrEnum):
     X = 'x'
     TIKTOK_ADS = 'tiktok_ads'
     FILE_UPLOAD = 'file_upload'
+    GOOGLE_SHEETS = 'google_sheets'
+    STRIPE = 'stripe'
+    HUBSPOT = 'hubspot'
+    KLAVIYO = 'klaviyo'
+    MAILCHIMP = 'mailchimp'
+    GOOGLE_SEARCH_CONSOLE = 'google_search_console'
+    QUICKBOOKS = 'quickbooks'
+    XERO = 'xero'
+    YOUTUBE_ANALYTICS = 'youtube_analytics'
+    SALESFORCE = 'salesforce'
+    BREVO = 'brevo'
+    PINTEREST_ADS = 'pinterest_ads'
+    MICROSOFT_ADS = 'microsoft_ads'
+    PADDLE = 'paddle'
+    OMNISEND = 'omnisend'
+    PIPEDRIVE = 'pipedrive'
+    TWILIO = 'twilio'
+    RECHARGE = 'recharge'
+    PAYPAL = 'paypal'
+    ZENDESK = 'zendesk'
+    INTERCOM = 'intercom'
+    GORGIAS = 'gorgias'
+    SNAPCHAT_ADS = 'snapchat_ads'
+    WOOCOMMERCE = 'woocommerce'
+    AMAZON_ADS = 'amazon_ads'
+    REDDIT_ADS = 'reddit_ads'
+    ACTIVECAMPAIGN = 'activecampaign'
+    FRESHBOOKS = 'freshbooks'
+    FRESHDESK = 'freshdesk'
+    JUDGEME = 'judgeme'
+    ZOHO_CRM = 'zoho_crm'
+    CHARGEBEE = 'chargebee'
+    MIXPANEL = 'mixpanel'
+    AMAZON_SELLER = 'amazon_seller'
+    AMPLITUDE = 'amplitude'
+    MATOMO = 'matomo'
 
 
 class SyncMode(OpenStrEnum):
@@ -279,11 +351,19 @@ class SyncMode(OpenStrEnum):
     FULL_REFRESH_APPEND = 'full_refresh_append'
 
 
+class ToolPage(OpenStrEnum):
+    SOURCES = 'sources'
+    WAREHOUSES = 'warehouses'
+    SCHEMA = 'schema'
+    QUALITY = 'quality'
+    REPORTS = 'reports'
+
+
 class WarehouseErrorCode(OpenStrEnum):
-    CLICKHOUSE_UNREACHABLE = 'clickhouse_unreachable'
-    CLICKHOUSE_TIMEOUT = 'clickhouse_timeout'
-    CLICKHOUSE_CLUSTER_DDL_TIMEOUT = 'clickhouse_cluster_ddl_timeout'
-    CLICKHOUSE_ACCESS_DENIED = 'clickhouse_access_denied'
+    WAREHOUSE_UNREACHABLE = 'warehouse_unreachable'
+    WAREHOUSE_TIMEOUT = 'warehouse_timeout'
+    WAREHOUSE_DDL_TIMEOUT = 'warehouse_ddl_timeout'
+    WAREHOUSE_ACCESS_DENIED = 'warehouse_access_denied'
     NAME_COLLISION = 'name_collision'
     OUTBOX_FULL = 'outbox_full'
     PIPES_PRESENT = 'pipes_present'
@@ -364,6 +444,12 @@ class MetricCardTimeGrain(OpenStrEnum):
     YEAR = 'year'
 
 
+class RelativeDateUnit(OpenStrEnum):
+    DAY = 'day'
+    WEEK = 'week'
+    MONTH = 'month'
+
+
 class CardParamDefault(OpenStrEnum):
     LAST_7_DAYS = 'last_7_days'
     LAST_30_DAYS = 'last_30_days'
@@ -384,6 +470,22 @@ class CardParamType(OpenStrEnum):
 
 
 class DateRangeFilterDefault(OpenStrEnum):
+    LAST_7_DAYS = 'last_7_days'
+    LAST_30_DAYS = 'last_30_days'
+    LAST_90_DAYS = 'last_90_days'
+    LAST_365_DAYS = 'last_365_days'
+    THIS_MONTH = 'this_month'
+    LAST_MONTH = 'last_month'
+    THIS_YEAR = 'this_year'
+
+
+class NumberVariableFormat(OpenStrEnum):
+    PLAIN = 'plain'
+    CURRENCY = 'currency'
+    PERCENT = 'percent'
+
+
+class PageRangeVariableDefault(OpenStrEnum):
     LAST_7_DAYS = 'last_7_days'
     LAST_30_DAYS = 'last_30_days'
     LAST_90_DAYS = 'last_90_days'
@@ -470,6 +572,13 @@ class BackfillRunPage(ResponseModel):
     total: int
 
 
+class BlockPosition(ResponseModel):
+    h: int
+    w: int
+    x: int
+    y: int
+
+
 class BuiltinOrigin(ResponseModel):
     slug: str
     version: int
@@ -478,6 +587,25 @@ class BuiltinOrigin(ResponseModel):
 class BoardRef(ResponseModel):
     id: str
     name: str
+
+
+class MemberTarget(ResponseModel):
+    member: str
+
+
+class RangeTarget(ResponseModel):
+    end: str | None = None
+    start: str | None = None
+
+
+class BrokenMapping(ResponseModel):
+    board_id: str | None = None
+    card_id: str
+    name: str
+    page_id: str | None = None
+    reason: str
+    target: RangeTarget | MemberTarget | str
+    variable_key: str
 
 
 class CardChart(ResponseModel):
@@ -523,8 +651,13 @@ class MetricCardSpec(ResponseModel):
     spec_version: Literal[2]
 
 
+class RelativeDate(ResponseModel):
+    amount: int
+    unit: RelativeDateUnit
+
+
 class CardParam(ResponseModel):
-    default: CardParamDefault | list[str] | None = None
+    default: CardParamDefault | RelativeDate | list[str] | str | int | float | None = None
     from_filter: str | None = None
     type: CardParamType
     value: Any | None = None
@@ -545,6 +678,7 @@ class SqlCardSpec(ResponseModel):
 
 class CardOut(ResponseModel):
     boards: list[BoardRef]
+    broken_mappings: list[BrokenMapping] | None = None
     created_by: str
     id: str
     project_id: str
@@ -563,19 +697,70 @@ class DateRangeFilter(ResponseModel):
     type: Literal['date_range']
 
 
-class LayoutItem(ResponseModel):
+class NumberVariable(ResponseModel):
+    default: int | float | None = None
+    format: NumberVariableFormat | None = None
+    key: str
+    label: str
+    type: Literal['number']
+
+
+class PlacementOut(ResponseModel):
     card_id: str
+    filtered_by: list[str] | None = None
     h: int
+    mappings: dict[str, RangeTarget | MemberTarget | str | None] | None = None
     w: int
     x: int
     y: int
+
+
+class RelativeDateVariable(ResponseModel):
+    default: RelativeDate
+    key: str
+    label: str
+    type: Literal['relative_date']
+
+
+class CardColumnSource(ResponseModel):
+    card_id: str
+    column: str
+    kind: Literal['card_column']
+
+
+class DimensionSource(ResponseModel):
+    kind: Literal['dimension']
+    member: str
+
+
+class StaticSource(ResponseModel):
+    kind: Literal['static']
+    values: list[str]
 
 
 class SelectFilter(ResponseModel):
     key: str
     label: str
     options: list[str] | None = None
+    parent: str | None = None
+    source: Annotated[StaticSource | DimensionSource | CardColumnSource, Field(discriminator='kind')] | None = None
     type: Literal['select']
+
+
+class SingleSelectVariable(ResponseModel):
+    default: str | None = None
+    key: str
+    label: str
+    parent: str | None = None
+    source: Annotated[StaticSource | DimensionSource | CardColumnSource, Field(discriminator='kind')] | None = None
+    type: Literal['single_select']
+
+
+class TextVariable(ResponseModel):
+    default: str | None = None
+    key: str
+    label: str
+    type: Literal['text']
 
 
 class WarehouseFilter(ResponseModel):
@@ -590,11 +775,12 @@ class BoardOut(ResponseModel):
     created_at: datetime
     created_by: str
     description: str | None
-    filters: list[Annotated[DateRangeFilter | SelectFilter | WarehouseFilter, Field(discriminator='type')]]
+    filters: list[Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | WarehouseFilter, Field(discriminator='type')]]
     folder_id: str | None
     id: str
     name: str
-    placements: list[LayoutItem]
+    picks: dict[str, Any] | None = None
+    placements: list[PlacementOut]
     project_id: str
     refresh_interval_s: int | None
     revision: int
@@ -609,6 +795,7 @@ class CardResult(ResponseModel):
     card_revision: int | None
     column_types: list[str]
     columns: list[str]
+    computed_at: datetime
     elapsed_ms: int
     row_count: int
     rows: list[list[Any]]
@@ -659,20 +846,6 @@ class CheckRunResponse(ResponseModel):
     status: CheckRunStatus
 
 
-class ClickhouseClusterNode(ResponseModel):
-    host: str
-    port: int = 8123
-
-
-class ClickhouseClusterConfig(ResponseModel):
-    cluster_name: str | None = None
-    keeper_path_prefix: str = '/clickhouse/tables'
-    local_table_suffix: str = '_local'
-    mode: ClickhouseDeploymentMode = 'single_node'
-    nodes: list[ClickhouseClusterNode] | None = None
-    sharding_key: str | None = None
-
-
 class ColumnInfo(ResponseModel):
     column_is_nullable: bool
     column_name: str
@@ -698,14 +871,11 @@ class ConnectedSourceResponse(ResponseModel):
     readiness_checked_at: datetime | None = None
     relation: str | None = None
     scopes: str | None = None
+    setup_id: str | None = None
     snapshot_strategy: str | None = None
     source_type: SourceType
     status: SourceStatus
     uuid: str
-
-
-class DBExtraConfig(ResponseModel):
-    clickhouse: ClickhouseClusterConfig | None = None
 
 
 class DependentPipeView(ResponseModel):
@@ -740,12 +910,6 @@ class IssuedLoginOut(ResponseModel):
     warehouse_name: str
 
 
-class LoginCreate(RequestModel):
-    allowed_hosts: list[str] | None = None
-    db_uuid: str
-    valid_until: datetime | None = None
-
-
 class ReconcileOut(ResponseModel):
     applied_at: datetime | None
     consecutive_failures: int
@@ -775,6 +939,139 @@ class LoginOut(ResponseModel):
 class LoginPatch(RequestModel):
     allowed_hosts: list[str] | None = None
     valid_until: datetime | None = None
+
+
+class MemberViewOut(ResponseModel):
+    changed: bool
+    previous_view: str
+    user_id: str
+    view_id: str
+
+
+class MenuItemOut(ResponseModel):
+    key: MenuKey
+    new: bool
+    pinned: bool
+
+
+class MenuPageOut(ResponseModel):
+    key: str
+    name: str
+    new: bool
+    page_id: str
+    project_id: str
+    visibility: PageVisibility
+
+
+class MenuSectionOut(ResponseModel):
+    items: list[MenuItemOut]
+    section: MenuSection | None
+
+
+class MenuOut(ResponseModel):
+    hidden: list[MenuKey]
+    more: list[MenuItemOut]
+    pages: list[MenuPageOut] | None
+    pages_unavailable: Literal['workspace_unavailable'] | None
+    sections: list[MenuSectionOut]
+
+
+class MergedBlock(ResponseModel):
+    available: bool
+    inputs: dict[str, Any]
+    key: str
+    layer: BlockLayer
+    placement: Placement | None
+    position: BlockPosition
+    type: str
+    version: int
+
+
+class OrgViewDeleteOut(ResponseModel):
+    id: str
+    moved_to: str
+    people: int
+    revision: int
+
+
+class OrgViewOut(ResponseModel):
+    base: str
+    homes: dict[str, str] | None
+    id: str
+    main: list[MenuKey]
+    name: str
+    revision: int
+    updated_at: datetime
+    updated_by_name: str
+    view_id: str
+
+
+class PageCardOut(ResponseModel):
+    id: str
+    revision: int
+    spec: dict[str, Any]
+    title: str
+    warehouse_id: str
+
+
+class PageDeleteOut(ResponseModel):
+    id: str
+    people: int
+    revision: int
+    version_id: str
+
+
+class PageFilters(ResponseModel):
+    date_range: str | None = None
+
+
+class PageLayoutOut(ResponseModel):
+    blocks: list[MergedBlock]
+    hidden: list[MergedBlock]
+
+
+class PageRangeVariable(ResponseModel):
+    default: PageRangeVariableDefault | None = None
+    key: Literal['range']
+    label: str
+    type: Literal['date_range']
+
+
+class PageSubject(ResponseModel):
+    id: str
+    kind: Literal['warehouse']
+
+
+class PageOut(ResponseModel):
+    blocks: list[MergedBlock]
+    can_delete: bool
+    can_edit_default: bool
+    can_edit_mine: bool
+    can_share: bool
+    cards: list[PageCardOut]
+    changes: int
+    date_range: str | None
+    default: PageLayoutOut
+    filters: PageFilters
+    hidden: list[MergedBlock]
+    home_of: str | None
+    id: str
+    is_creator: bool
+    mine_revision: int
+    name: str | None
+    picks: dict[str, Any] | None = None
+    project_id: str
+    revision: int
+    subject: PageSubject | None
+    tool_of: ToolPage | None
+    variables: list[PageRangeVariable | Annotated[DateRangeFilter | RelativeDateVariable | SelectFilter | SingleSelectVariable | TextVariable | NumberVariable | WarehouseFilter, Field(discriminator='type')]] | None = None
+    visibility: PageVisibility
+
+
+class PageVisibilityOut(ResponseModel):
+    changed: bool
+    page: PageOut
+    people: int
 
 
 class PipeMaskFieldV2(ResponseModel):
@@ -823,6 +1120,13 @@ class PlacementCreate(RequestModel):
     card_id: str
 
 
+class ProposedOut(ResponseModel):
+    expires_at: datetime
+    proposal_id: str
+    review_url: str
+    status: Literal['proposed']
+
+
 class WarehouseAccessCapabilities(ResponseModel):
     column_grants: bool
     logins: bool
@@ -836,7 +1140,6 @@ class PublicDBResponse(ResponseModel):
     created_by: str | None = None
     db_name: str | None = None
     error_code: WarehouseErrorCode | None = None
-    extra_config: DBExtraConfig | None = None
     home_project_id: str | None = None
     host: str
     last_error: str | None = None
@@ -847,7 +1150,6 @@ class PublicDBResponse(ResponseModel):
     relation: str | None = None
     status: DBStatus = 'ready'
     status_changed_at: datetime | None = None
-    type: DBType
     username: str
     uuid: str
 
