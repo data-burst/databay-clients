@@ -26,7 +26,7 @@ PROJECT_SHARE_CREATE = Operation(
             required=True,
             description='Resource Type',
             choices=(
-                'warehouse',
+                'data_hub',
                 'source',
             ),
         ),
@@ -80,7 +80,7 @@ PROJECT_SHARE_LIST = Operation(
             required=True,
             description='Resource Type',
             choices=(
-                'warehouse',
+                'data_hub',
                 'source',
             ),
         ),
@@ -123,7 +123,7 @@ PROJECT_SHARE_REVOKE = Operation(
             required=True,
             description='Resource Type',
             choices=(
-                'warehouse',
+                'data_hub',
                 'source',
             ),
         ),

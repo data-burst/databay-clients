@@ -22,10 +22,10 @@ class SqlWarning(ResponseModel):
 
 class SqlExecuteResponse(ResponseModel):
     columns: list[str]
+    data_hub_uuid: str | None = None
     elapsed_ms: int
     project_id: str | None = None
     row_count: int
     rows: list[list[Any]]
     truncated: bool
-    warehouse_uuid: str | None = None
     warnings: list[SqlWarning] | None = None

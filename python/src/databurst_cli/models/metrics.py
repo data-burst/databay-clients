@@ -68,9 +68,9 @@ class LineageRelation(ResponseModel):
 
 
 class Lineage(ResponseModel):
+    data_hub: str
     tables: list[LineageRelation]
     views: list[LineageRelation]
-    warehouse: str
 
 
 class MetricDefinition(ResponseModel):
@@ -97,6 +97,7 @@ class MetricFilter(RequestModel):
 class MetricOut(ResponseModel):
     cube: str
     customer_model_version: int | None
+    data_hubs: list[str]
     description: str
     dimensions: list[str]
     filter_ops: list[FilterOp]
@@ -108,7 +109,6 @@ class MetricOut(ResponseModel):
     time_dimension: str | None
     title: str | None
     type: str
-    warehouses: list[str]
 
 
 class MetricListOut(ResponseModel):
@@ -132,6 +132,7 @@ class TimeRange(RequestModel):
 
 
 class MetricQuery(RequestModel):
+    data_hub: str | None = None
     dimensions: list[str] | None = None
     dry_run: bool = False
     explain: bool = False
@@ -142,12 +143,12 @@ class MetricQuery(RequestModel):
     model_version_: int | None = Field(default=None, alias='model_version')
     order: list[MetricOrder] | None = None
     time: TimeRange | None = None
-    warehouse: str | None = None
 
 
 class MetricQueryOut(ResponseModel):
     answer_path: Literal['metric'] = 'metric'
     columns: list[Column]
+    data_hub: str
     dry_run: bool
     explain: Explain | None
     model_version_: int = Field(alias='model_version')
@@ -155,4 +156,3 @@ class MetricQueryOut(ResponseModel):
     row_count: int
     rows: list[list[str | float | None]]
     truncated: bool
-    warehouse: str

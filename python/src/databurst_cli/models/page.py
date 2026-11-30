@@ -102,11 +102,11 @@ class PageCardResult(ResponseModel):
     column_types: list[str]
     columns: list[str]
     computed_at: datetime
+    data_hub_id: str
     elapsed_ms: int
     filtered_by: list[str]
     row_count: int
     rows: list[list[Any]]
-    warehouse_id: str
 
 
 class PageCardRunRequest(RequestModel):
@@ -211,11 +211,11 @@ class PinAnswerOut(ResponseModel):
 
 class PinAnswerRequest(RequestModel):
     chart: dict[str, Any]
+    data_hub_id: str
     key: str
     position: BlockPosition
     question: str
     sql: str
-    warehouse_id: str
 
 
 class PinCardOut(ResponseModel):
@@ -225,11 +225,11 @@ class PinCardOut(ResponseModel):
 
 
 class PinCardRequest(RequestModel):
+    data_hub_id: str
     key: str
     position: BlockPosition
     spec: Annotated[SqlCardSpec | MetricCardSpec, Field(discriminator='spec_version')]
     title: str
-    warehouse_id: str
 
 
 class PlaceBlockRequest(RequestModel):

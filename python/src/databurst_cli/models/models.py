@@ -58,6 +58,7 @@ class GitConnectionOut(ResponseModel):
     auth_kind: GitAuthKind
     branch: str
     connection_id: str
+    data_hub_uuid: str
     disabled_models: list[str]
     error: GitSyncError | None
     folder: str
@@ -69,5 +70,4 @@ class GitConnectionOut(ResponseModel):
     public_key: str | None
     repo_url: str
     token_username: str | None
-    warehouse_db_uuid: str
     webhook_path: str | None

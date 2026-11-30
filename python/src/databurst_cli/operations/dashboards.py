@@ -43,7 +43,7 @@ DASHBOARDS_CREATE = Operation(
                 location='body',
                 kind='json',
                 required=False,
-                description='Board filters (date_range, select, and at most one warehouse filter whose default is a warehouse of the project); 422 invalid_filters when they do not fit.',
+                description='Board filters (date_range, select, and at most one data hub filter whose default is a data hub of the project); 422 invalid_filters when they do not fit.',
             ),
             Param(
                 name='folder_id',
@@ -262,7 +262,7 @@ DASHBOARDS_REPLACE = Operation(
                 location='body',
                 kind='json',
                 required=True,
-                description='Board filters (date_range, select, and at most one warehouse filter whose default is a warehouse of the project); 422 invalid_filters when they do not fit.',
+                description='Board filters (date_range, select, and at most one data hub filter whose default is a data hub of the project); 422 invalid_filters when they do not fit.',
             ),
             Param(
                 name='folder_id',

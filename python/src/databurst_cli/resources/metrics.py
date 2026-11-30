@@ -40,6 +40,7 @@ class MetricsResource(Resource):
         *,
         project_id: str | Unset = UNSET,
         x_databay_caller: str | Unset = UNSET,
+        data_hub: str | None | Unset = UNSET,
         dimensions: list[str] | Unset = UNSET,
         dry_run: bool | Unset = UNSET,
         explain: bool | Unset = UNSET,
@@ -50,8 +51,7 @@ class MetricsResource(Resource):
         model_version: int | None | Unset = UNSET,
         order: Any | Unset = UNSET,
         time: Any | None | Unset = UNSET,
-        warehouse: str | None | Unset = UNSET,
         project: str | None = None,
     ) -> MetricQueryOut:
         """Post Metric Query. ``databurst metrics query``."""
-        return self._call(_ops.METRICS_QUERY, {'project_id': project_id, 'X-Databay-Caller': x_databay_caller, 'dimensions': dimensions, 'dry_run': dry_run, 'explain': explain, 'filters': filters, 'limit': limit, 'metric': metric, 'metrics': metrics, 'model_version': model_version, 'order': order, 'time': time, 'warehouse': warehouse}, project=project)
+        return self._call(_ops.METRICS_QUERY, {'project_id': project_id, 'X-Databay-Caller': x_databay_caller, 'data_hub': data_hub, 'dimensions': dimensions, 'dry_run': dry_run, 'explain': explain, 'filters': filters, 'limit': limit, 'metric': metric, 'metrics': metrics, 'model_version': model_version, 'order': order, 'time': time}, project=project)

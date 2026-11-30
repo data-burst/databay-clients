@@ -22,7 +22,7 @@ class NoAnswerReason(OpenStrEnum):
     AMBIGUOUS_QUESTION = 'ambiguous_question'
     PROVIDER_NOT_CONFIGURED = 'provider_not_configured'
     QUERY_REFUSED = 'query_refused'
-    UNKNOWN_WAREHOUSE = 'unknown_warehouse'
+    UNKNOWN_DATA_HUB = 'unknown_data_hub'
     PROVIDER_BUSY = 'provider_busy'
 
 

@@ -13,9 +13,9 @@ from databurst_cli.models.shared import CardOut
 
 class CardCreate(RequestModel):
     board_id: str | None = None
+    data_hub_id: str
     spec: dict[str, Any]
     title: str
-    warehouse_id: str
 
 
 class CardList(ResponseModel):
@@ -24,14 +24,14 @@ class CardList(ResponseModel):
 
 
 class CardPatch(RequestModel):
+    data_hub_id: str | None = None
     revision: int
     spec: dict[str, Any] | None = None
     title: str | None = None
-    warehouse_id: str | None = None
 
 
 class CardPreviewRequest(RequestModel):
     board_filters: list[dict[str, Any]] | None = None
+    data_hub_id: str
     filters: dict[str, Any] | None = None
     spec: dict[str, Any]
-    warehouse_id: str

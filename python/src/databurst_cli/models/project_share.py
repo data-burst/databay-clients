@@ -16,7 +16,7 @@ class BindingRelation(OpenStrEnum):
 
 
 class BindingResourceType(OpenStrEnum):
-    WAREHOUSE = 'warehouse'
+    DATA_HUB = 'data_hub'
     SOURCE = 'source'
 
 
@@ -31,12 +31,12 @@ class ShareState(OpenStrEnum):
 
 
 class SharesResourceType(OpenStrEnum):
-    WAREHOUSE = 'warehouse'
+    DATA_HUB = 'data_hub'
     SOURCE = 'source'
 
 
 class UnshareResultResourceType(OpenStrEnum):
-    WAREHOUSE = 'warehouse'
+    DATA_HUB = 'data_hub'
     SOURCE = 'source'
 
 

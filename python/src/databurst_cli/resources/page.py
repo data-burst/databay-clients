@@ -114,31 +114,31 @@ class PageResource(Resource):
         *,
         page_id: str,
         chart: Any,
+        data_hub_id: str,
         key: str,
         position: Any,
         question: str,
         sql: str,
-        warehouse_id: str,
         project_id: str | Unset = UNSET,
         project: str | None = None,
     ) -> PinAnswerOut:
         """Pin Page Answer. ``databurst page pin-answer``."""
-        return self._call(_ops.PAGE_PIN_ANSWER, {'project_id': project_id, 'page_id': page_id, 'chart': chart, 'key': key, 'position': position, 'question': question, 'sql': sql, 'warehouse_id': warehouse_id}, project=project)
+        return self._call(_ops.PAGE_PIN_ANSWER, {'project_id': project_id, 'page_id': page_id, 'chart': chart, 'data_hub_id': data_hub_id, 'key': key, 'position': position, 'question': question, 'sql': sql}, project=project)
 
     def pin_card(
         self,
         *,
         page_id: str,
+        data_hub_id: str,
         key: str,
         position: Any,
         title: str,
-        warehouse_id: str,
         spec: SqlCardSpec | MetricCardSpec | dict[str, Any],
         project_id: str | Unset = UNSET,
         project: str | None = None,
     ) -> PinCardOut:
         """Pin Page Card. ``databurst page pin-card``."""
-        return self._call(_ops.PAGE_PIN_CARD, {'project_id': project_id, 'page_id': page_id, 'key': key, 'position': position, 'title': title, 'warehouse_id': warehouse_id}, project=project, body=spec)
+        return self._call(_ops.PAGE_PIN_CARD, {'project_id': project_id, 'page_id': page_id, 'data_hub_id': data_hub_id, 'key': key, 'position': position, 'title': title}, project=project, body=spec)
 
     def place_block(
         self,

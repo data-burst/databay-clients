@@ -17,7 +17,7 @@ class OwnedResourceRelation(OpenStrEnum):
 
 
 class OwnedResourceType(OpenStrEnum):
-    WAREHOUSE = 'warehouse'
+    DATA_HUB = 'data_hub'
     SOURCE = 'source'
 
 
