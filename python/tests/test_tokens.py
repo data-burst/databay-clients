@@ -25,7 +25,7 @@ from conftest import (
     write_login_profile,
 )
 
-from databay.credentials import Credential, FileStore, credential_key
+from databurst_cli.credentials import Credential, FileStore, credential_key
 
 ME = {"sub": USER_SUB, "preferred_username": "ada", "organization": ["acme"], "principal": "user"}
 TOKEN_PATH = "protocol/openid-connect/token"
@@ -164,7 +164,7 @@ def test_a_401_after_the_refresh_is_login_required(cli, server, login_profile):
 
     assert run.code == 3
     assert run.error()["code"] == "login_required"
-    assert run.error()["next"] == f"databay login --server {SERVER} --profile test"
+    assert run.error()["next"] == f"databurst login --server {SERVER} --profile test"
     assert len(_grants(server)) == 1
     assert len(server.calls("GET", "/api/auth/me")) == 2
 
@@ -182,7 +182,7 @@ def test_a_refused_refresh_is_login_required_naming_the_login_command(cli, serve
     assert run.code == 3
     error = run.error()
     assert error["code"] == "login_required"
-    assert error["next"] == f"databay login --server {SERVER} --profile test"
+    assert error["next"] == f"databurst login --server {SERVER} --profile test"
     assert server.calls("GET", "/api/auth/me") == []
 
 
@@ -193,7 +193,7 @@ def test_a_profile_whose_credential_is_gone_is_credential_missing(cli, server, l
 
     assert run.code == 3
     assert run.error()["code"] == "credential_missing"
-    assert run.error()["next"] == f"databay login --server {SERVER} --profile test"
+    assert run.error()["next"] == f"databurst login --server {SERVER} --profile test"
     assert server.requests == []
 
 
@@ -210,8 +210,8 @@ def test_a_token_file_others_may_read_is_refused(cli, server, login_profile):
     assert server.requests == []
 
 
-def test_databay_token_under_a_login_profile_is_token_source_conflict(cli, server, login_profile, monkeypatch):
-    monkeypatch.setenv("DATABAY_TOKEN", "a-token-from-elsewhere")
+def test_databurst_token_under_a_login_profile_is_token_source_conflict(cli, server, login_profile, monkeypatch):
+    monkeypatch.setenv("DATABURST_TOKEN", "a-token-from-elsewhere")
 
     run = cli("me", "get")
 
@@ -220,7 +220,7 @@ def test_databay_token_under_a_login_profile_is_token_source_conflict(cli, serve
     assert server.requests == []
 
 
-def test_an_env_profile_sends_databay_token_and_never_reads_a_stored_credential(cli, server, profile_env):
+def test_an_env_profile_sends_databurst_token_and_never_reads_a_stored_credential(cli, server, profile_env):
     store = FileStore(profile_env["config"] / "credentials")
     store.put(
         credential_key(SERVER, USER_SUB),
@@ -268,7 +268,7 @@ def test_profile_wins_over_current_profile(cli, server, login_profile):
     run = cli("me", "get", "--profile", "test")
 
     assert run.code == 0, run.stderr
-    assert {r.url.host for r in server.requests} == {"databay.test"}
+    assert {r.url.host for r in server.requests} == {"databurst.test"}
 
 
 def test_verbose_output_never_carries_a_token(cli, server, login_profile):
@@ -289,7 +289,7 @@ def test_verbose_output_never_carries_a_token(cli, server, login_profile):
 
 
 class _Keycloak(BaseHTTPRequestHandler):
-    """The Databay API and Keycloak's token endpoint, counting refresh grants, for the parallel test."""
+    """The Databurst API and Keycloak's token endpoint, counting refresh grants, for the parallel test."""
 
     refreshes = 0
     lock = threading.Lock()
@@ -348,15 +348,15 @@ def test_twenty_parallel_commands_on_a_near_expiry_token_refresh_once(tmp_path):
         ),
     )
     env = {
-        **{k: v for k, v in os.environ.items() if k != "DATABAY_TOKEN"},
-        "DATABAY_CONFIG_DIR": str(config),
-        "DATABAY_STATE_DIR": str(tmp_path / "state"),
-        "DATABAY_OUTPUT": "json",
+        **{k: v for k, v in os.environ.items() if k != "DATABURST_TOKEN"},
+        "DATABURST_CONFIG_DIR": str(config),
+        "DATABURST_STATE_DIR": str(tmp_path / "state"),
+        "DATABURST_OUTPUT": "json",
     }
     try:
         processes = [
             subprocess.Popen(
-                [sys.executable, "-m", "databay", "me", "get"],
+                [sys.executable, "-m", "databurst_cli", "me", "get"],
                 env=env,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,

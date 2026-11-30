@@ -16,10 +16,10 @@ from typing import Annotated, Any
 import pytest
 from pydantic import Field, TypeAdapter, ValidationError
 
-from databay.models.pipe import PipeV2StatusResponse
-from databay.models.shared import BoardOut, CardOut, PipeV2Status
-from databay.spec import API_VERSION
-from databay.version import CLIENT_VERSION
+from databurst_cli.models.pipe import PipeV2StatusResponse
+from databurst_cli.models.shared import BoardOut, CardOut, PipeV2Status
+from databurst_cli.spec import API_VERSION
+from databurst_cli.version import CLIENT_VERSION
 
 REPO = Path(__file__).resolve().parents[2]
 GENERATOR = REPO / "python" / "tools" / "gen_client.py"
@@ -47,9 +47,9 @@ def _registry(tmp_path: Path, data: object) -> str:
 
 @pytest.mark.parametrize("package", ["models", "operations", "resources", "cli.commands"])
 def test_every_generated_module_imports(package):
-    root = REPO / "python" / "src" / "databay" / package.replace(".", "/")
+    root = REPO / "python" / "src" / "databurst_cli" / package.replace(".", "/")
     for path in sorted(root.glob("*.py")):
-        importlib.import_module(f"databay.{package}.{path.stem}")
+        importlib.import_module(f"databurst_cli.{package}.{path.stem}")
 
 
 def test_a_registry_of_bare_code_lists_is_refused(tmp_path):

@@ -1,4 +1,4 @@
-"""``databay source create <type>`` and its SDK method: flags nest under ``config``, and a secret is never a flag."""
+"""``databurst source create <type>`` and its SDK method: flags nest under ``config``, and a secret is never a flag."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ from typing import Any
 import pytest
 from conftest import PROJECT, SERVER, TOKEN, answer
 
-from databay import Databay
-from databay.errors import DatabayUsageError
-from databay.models.source import PostgresConnectedConfig
-from databay.operations.source import SOURCE_CREATE
-from databay.tokens import StaticToken
+from databurst_cli import Databurst
+from databurst_cli.errors import DataburstUsageError
+from databurst_cli.models.source import PostgresConnectedConfig
+from databurst_cli.operations.source import SOURCE_CREATE
+from databurst_cli.tokens import StaticToken
 
 SOURCE = "/api/configstore/source"
 CREATED = {
@@ -24,8 +24,8 @@ CREATED = {
     "status": "connected",
     "pipe_eligibility": {"allowed": True, "reason": None},
 }
-DATABASE_FLAGS = ("--host", "db.example.com", "--port", "5432", "--db-name", "shop", "--username", "databay")
-DATABASE_CONFIG = {"host": "db.example.com", "port": 5432, "db_name": "shop", "username": "databay"}
+DATABASE_FLAGS = ("--host", "db.example.com", "--port", "5432", "--db-name", "shop", "--username", "databurst")
+DATABASE_CONFIG = {"host": "db.example.com", "port": 5432, "db_name": "shop", "username": "databurst"}
 
 
 @dataclass(frozen=True)
@@ -244,8 +244,8 @@ def test_a_top_level_discriminated_body_stays_flat(cli, server):
     assert sent == {"source_type": "mongodb", **DATABASE_CONFIG}
 
 
-def _client(server) -> Databay:
-    return Databay(SERVER, StaticToken(TOKEN), project=PROJECT, http=server.client())
+def _client(server) -> Databurst:
+    return Databurst(SERVER, StaticToken(TOKEN), project=PROJECT, http=server.client())
 
 
 def test_the_sdk_sends_a_config_model_nested_with_its_type_and_a_key(server, profile_env):
@@ -276,7 +276,7 @@ def test_the_sdk_sends_a_config_model_nested_with_its_type_and_a_key(server, pro
 
 
 def test_the_sdk_refuses_a_config_with_no_known_type(server, profile_env):
-    with _client(server) as client, pytest.raises(DatabayUsageError, match="config whose source_type"):
+    with _client(server) as client, pytest.raises(DataburstUsageError, match="config whose source_type"):
         client.source.create(name="shop", config={"source_type": "oracle"})
 
     assert server.calls("POST", SOURCE) == []

@@ -51,4 +51,4 @@ def test_every_direct_operation_has_an_example():
 
 def test_a_flag_the_command_does_not_take_is_refused():
     with pytest.raises(click.UsageError):
-        parse("databay pipe get <pipe_uuid> --no-such-flag 1")
+        parse("databurst pipe get <pipe_uuid> --no-such-flag 1")

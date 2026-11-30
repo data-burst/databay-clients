@@ -16,12 +16,12 @@ import httpx
 import pytest
 from conftest import PROJECT, SERVER, TOKEN, answer
 
-from databay.cli.build import click_parameter
-from databay.cli.flags import command_flags
-from databay.cli.main import main
-from databay.cli.runner import call_values
-from databay.operation import Body, Param
-from databay.operations.dashboards import DASHBOARDS_UPDATE
+from databurst_cli.cli.build import click_parameter
+from databurst_cli.cli.flags import command_flags
+from databurst_cli.cli.main import main
+from databurst_cli.cli.runner import call_values
+from databurst_cli.operation import Body, Param
+from databurst_cli.operations.dashboards import DASHBOARDS_UPDATE
 
 PIPE = "11111111-2222-3333-4444-555555555555"
 
@@ -48,7 +48,7 @@ def _run_on_a_terminal(args: list[str], reply: str, env: dict[str, str]) -> tupl
     """Run the CLI with a real terminal as stdin, stdout and stderr; answer its prompt with ``reply``."""
     leader, follower = pty.openpty()
     process = subprocess.Popen(
-        [sys.executable, "-m", "databay", *args], stdin=follower, stdout=follower, stderr=follower, env=env
+        [sys.executable, "-m", "databurst_cli", *args], stdin=follower, stdout=follower, stderr=follower, env=env
     )
     os.close(follower)
     seen = b""
@@ -83,9 +83,9 @@ def unreachable_profile(tmp_path) -> dict[str, str]:
     )
     return {
         **os.environ,
-        "DATABAY_CONFIG_DIR": str(config),
-        "DATABAY_STATE_DIR": str(tmp_path / "state"),
-        "DATABAY_TOKEN": TOKEN,
+        "DATABURST_CONFIG_DIR": str(config),
+        "DATABURST_STATE_DIR": str(tmp_path / "state"),
+        "DATABURST_TOKEN": TOKEN,
         "NO_COLOR": "1",
     }
 
@@ -181,26 +181,26 @@ def test_captured_output_is_json(cli, server):
     assert run.json() == {"result": CATALOG}
 
 
-def test_databay_output_picks_csv_with_the_declared_columns(cli, server, monkeypatch):
+def test_databurst_output_picks_csv_with_the_declared_columns(cli, server, monkeypatch):
     server.on("GET", "/api/configstore/source-catalog", answer(200, CATALOG))
-    monkeypatch.setenv("DATABAY_OUTPUT", "csv")
+    monkeypatch.setenv("DATABURST_OUTPUT", "csv")
 
     run = cli("source-catalog", "list")
 
     assert run.stdout.splitlines() == ["type,display_name,auth_kind", "postgres,Postgres,static_credentials"]
 
 
-def test_output_flag_wins_over_databay_output(cli, server, monkeypatch):
+def test_output_flag_wins_over_databurst_output(cli, server, monkeypatch):
     server.on("GET", "/api/configstore/source-catalog", answer(200, CATALOG))
-    monkeypatch.setenv("DATABAY_OUTPUT", "csv")
+    monkeypatch.setenv("DATABURST_OUTPUT", "csv")
 
     run = cli("source-catalog", "list", "--output", "json")
 
     assert run.json() == {"result": CATALOG}
 
 
-def test_an_invalid_databay_output_is_a_usage_error(cli, monkeypatch):
-    monkeypatch.setenv("DATABAY_OUTPUT", "yaml")
+def test_an_invalid_databurst_output_is_a_usage_error(cli, monkeypatch):
+    monkeypatch.setenv("DATABURST_OUTPUT", "yaml")
 
     run = cli("pipe", "get", PIPE)
 
@@ -244,7 +244,7 @@ def test_an_explicit_project_and_a_different_flag_conflict(cli, server):
 
 def test_no_project_anywhere_is_no_active_project(cli, server, profile_env):
     (profile_env["config"] / "config.toml").write_text(
-        'current_profile = "test"\n[profiles.test]\nserver = "http://databay.test"\nauth = "env"\n', encoding="utf-8"
+        'current_profile = "test"\n[profiles.test]\nserver = "http://databurst.test"\nauth = "env"\n', encoding="utf-8"
     )
 
     run = cli("pipe", "list")
@@ -267,7 +267,7 @@ def test_a_create_sends_a_new_idempotency_key_and_prints_it(cli, server):
     sent = [r.headers["idempotency-key"] for r in server.calls("POST", "/api/cdc/backfill")]
     assert sent == [first.json()["idempotency_key"], second.json()["idempotency_key"]]
     assert sent[0] != sent[1]
-    assert first.json()["next"] == "databay backfill-run get r1 --wait"
+    assert first.json()["next"] == "databurst backfill-run get r1 --wait"
 
 
 def test_idempotency_key_reuses_a_key(cli, server):
@@ -297,8 +297,8 @@ def test_an_unknown_profile_key_is_an_error_not_ignored(cli, profile_env):
     assert run.error()["code"] == "profile_invalid"
 
 
-def test_an_env_profile_without_databay_token_is_token_missing(cli, server, monkeypatch):
-    monkeypatch.delenv("DATABAY_TOKEN")
+def test_an_env_profile_without_databurst_token_is_token_missing(cli, server, monkeypatch):
+    monkeypatch.delenv("DATABURST_TOKEN")
 
     run = cli("pipe", "get", PIPE)
 
@@ -327,19 +327,19 @@ def test_a_server_this_cli_cannot_talk_to_exits_7_before_the_command_is_sent(cli
 def test_server_too_old_names_the_command_and_both_versions(server):
     from dataclasses import replace
 
-    from databay import compat
-    from databay.errors import DatabayVersionError
-    from databay.operations.pipe import PIPE_GET
+    from databurst_cli import compat
+    from databurst_cli.errors import DataburstVersionError
+    from databurst_cli.operations.pipe import PIPE_GET
 
     newer = replace(PIPE_GET, since="1.4")
     info = compat.ServerInfo(product="core", api_version="1.3", issuer="i", client_id="c")
 
-    with pytest.raises(DatabayVersionError) as caught:
+    with pytest.raises(DataburstVersionError) as caught:
         compat.check(info, newer)
 
     assert caught.value.code == "server_too_old"
     assert caught.value.exit_code == 7
-    assert "databay pipe get" in caught.value.message
+    assert "databurst pipe get" in caught.value.message
     assert "1.4" in caught.value.message
     assert "1.3" in caught.value.message
 
@@ -358,10 +358,10 @@ def test_the_client_config_is_cached_between_commands(cli, server):
 
 
 def test_windows_is_unsupported_platform():
-    from databay.errors import DatabayUsageError
-    from databay.platform_check import ensure_supported
+    from databurst_cli.errors import DataburstUsageError
+    from databurst_cli.platform_check import ensure_supported
 
-    with pytest.raises(DatabayUsageError) as caught:
+    with pytest.raises(DataburstUsageError) as caught:
         ensure_supported("win32")
 
     assert caught.value.code == "unsupported_platform"
@@ -378,13 +378,13 @@ def test_a_usage_error_is_the_error_object_with_exit_2(cli):
 
 def test_help_exits_0(capsys):
     assert main(["pipe", "get", "--help"]) == 0
-    assert "databay pipe get <pipe_uuid>" in capsys.readouterr().out
+    assert "databurst pipe get <pipe_uuid>" in capsys.readouterr().out
 
 
 def test_csv_keeps_a_long_value_whole(cli, server, monkeypatch):
     long_name = "x" * 300
     server.on("GET", "/api/configstore/source-catalog", answer(200, [{**CATALOG[0], "display_name": long_name}]))
-    monkeypatch.setenv("DATABAY_OUTPUT", "csv")
+    monkeypatch.setenv("DATABURST_OUTPUT", "csv")
 
     run = cli("source-catalog", "list")
 
@@ -516,7 +516,7 @@ def test_csv_reports_the_idempotency_key_and_next_on_stderr(cli, server):
     assert run.code == 0, run.stderr
     key = server.calls("POST", "/api/cdc/backfill")[0].headers["idempotency-key"]
     assert run.events("idempotency_key") == [{"event": "idempotency_key", "value": key}]
-    assert run.events("next") == [{"event": "next", "value": "databay backfill-run get r1 --wait"}]
+    assert run.events("next") == [{"event": "next", "value": "databurst backfill-run get r1 --wait"}]
 
 
 def test_an_interrupt_before_the_command_is_sent_is_cancelled(cli, server):
@@ -569,10 +569,10 @@ def test_a_null_project_in_a_body_file_leaves_the_active_project(cli, server, tm
 def test_a_refusal_from_a_cached_answer_kept_by_a_session_reads_the_server_again(server, profile_env):
     from dataclasses import replace
 
-    from databay import compat
-    from databay.operations.pipe import PIPE_GET
-    from databay.tokens import StaticToken
-    from databay.transport import Transport
+    from databurst_cli import compat
+    from databurst_cli.operations.pipe import PIPE_GET
+    from databurst_cli.tokens import StaticToken
+    from databurst_cli.transport import Transport
 
     server.client_config["api_version"] = "1.1"
     transport = Transport(server=SERVER, tokens=StaticToken(TOKEN), client_kind="sdk", http=server.client())
@@ -599,17 +599,17 @@ class Terminal(io.StringIO):
 
 
 def test_a_terminal_sees_next_once_when_the_error_repeats_it():
-    from databay.cli.console import Console
+    from databurst_cli.cli.console import Console
 
     stderr = Terminal()
     console = Console(output="table", stdout=Terminal(), stderr=stderr)
 
-    console.notice("next", "databay pipe status p --wait", only_on_terminal=False)
+    console.notice("next", "databurst pipe status p --wait", only_on_terminal=False)
     console.error(
-        {"code": "wait_pending", "message": "still creating", "hint": "", "next": "databay pipe status p --wait"}
+        {"code": "wait_pending", "message": "still creating", "hint": "", "next": "databurst pipe status p --wait"}
     )
 
-    assert stderr.getvalue().count("next: databay pipe status p --wait") == 1
+    assert stderr.getvalue().count("next: databurst pipe status p --wait") == 1
 
 
 def test_an_integer_enum_flag_sends_a_json_number():

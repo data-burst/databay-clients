@@ -1,4 +1,4 @@
-"""``databay pipe wait``: when a pipe is active, and when its table is ready to query."""
+"""``databurst pipe wait``: when a pipe is active, and when its table is ready to query."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ import pytest
 from cli_parse import parse
 from conftest import SERVER, TOKEN, answer
 
-from databay.cli.pipe_wait import DATA_WAIT, wait_for_data
-from databay.errors import DatabayError, DatabayWaitError
-from databay.invoke import Session
-from databay.models.shared import FreshnessState, PipeHealth
-from databay.operations.pipe import PIPE_STATUS
-from databay.tokens import StaticToken
-from databay.transport import Transport
+from databurst_cli.cli.pipe_wait import DATA_WAIT, wait_for_data
+from databurst_cli.errors import DataburstError, DataburstWaitError
+from databurst_cli.invoke import Session
+from databurst_cli.models.shared import FreshnessState, PipeHealth
+from databurst_cli.operations.pipe import PIPE_STATUS
+from databurst_cli.tokens import StaticToken
+from databurst_cli.transport import Transport
 
 PIPE = "11111111-2222-3333-4444-555555555555"
 SINK = "22222222-3333-4444-5555-666666666666"
@@ -23,7 +23,7 @@ STATUS = f"/api/cdc/pipe/{PIPE}/status"
 DETAIL = f"/api/cdc/pipe/{PIPE}"
 DESTINATION = f"/api/cdc/pipe/{PIPE}/destination"
 WAREHOUSE = f"/api/configstore/databases/{SINK}"
-QUERY = f"databay sql --db {SINK} 'select count(*) from analytics.orders'"  # noqa: S608 — a command line
+QUERY = f"databurst sql --db {SINK} 'select count(*) from analytics.orders'"  # noqa: S608 — a command line
 
 
 def _status(value: str = "active", **extra: object) -> httpx.Response:
@@ -137,7 +137,7 @@ def test_until_active_runs_the_wait_pipe_status_runs(cli, server):
     body = run.json()
     assert body["result"]["pipe_status"] == "active"
     assert body["wait"]["status_operation"] == PIPE_STATUS.operation_id
-    assert body["next"] == f"databay pipe wait {PIPE} --until data"
+    assert body["next"] == f"databurst pipe wait {PIPE} --until data"
     assert server.calls("GET", DESTINATION) == []
 
 
@@ -146,7 +146,7 @@ def test_the_next_after_until_active_keeps_the_callers_timeout(cli, server):
 
     run = cli("pipe", "wait", PIPE, "--until", "active", "--timeout", "540")
 
-    assert run.json()["next"] == f"databay pipe wait {PIPE} --until data --timeout 540"
+    assert run.json()["next"] == f"databurst pipe wait {PIPE} --until data --timeout 540"
 
 
 def test_until_active_stops_on_the_status_the_declared_wait_calls_a_failure(cli, server):
@@ -165,7 +165,7 @@ def test_until_active_that_times_out_resumes_with_the_same_command(cli, server):
     run = cli("pipe", "wait", PIPE, "--until", "active", "--timeout", "0.001")
 
     assert run.code == 4
-    assert run.json()["next"] == f"databay pipe wait {PIPE} --until active --timeout 0.001"
+    assert run.json()["next"] == f"databurst pipe wait {PIPE} --until active --timeout 0.001"
 
 
 def test_until_is_required(cli):
@@ -204,7 +204,7 @@ def test_a_pipe_that_leaves_active_while_the_table_is_empty_reports_its_status(s
     _active(server, _pipe(), _pipe(status="paused_quota", last_error="quota reached"))
     server.on("GET", DESTINATION, _destination())
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server)
 
     assert caught.value.outcome.status["pipe_status"] == "paused_quota"
@@ -225,7 +225,7 @@ def test_a_pipe_rebuilding_after_active_stays_pending_without_measuring(server):
 def test_a_status_this_client_does_not_know_stops_the_data_wait(server):
     _active(server, _pipe(status="migrating"))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server)
 
     assert caught.value.code == "unexpected_wait_state"
@@ -312,7 +312,7 @@ def test_a_table_that_cannot_be_measured_stays_pending_without_a_verdict(server,
     server.on("GET", DESTINATION, NOT_SUPPORTED)
     clock = Clock()
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, timeout=10, clock=clock)
 
     assert caught.value.code == "wait_pending"
@@ -338,7 +338,7 @@ def test_a_measured_empty_table_stays_pending_in_every_freshness_state(server, f
     server.on("GET", DESTINATION, _destination(stored_rows=0))
     clock = Clock()
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, timeout=10, clock=clock)
 
     assert caught.value.code == "wait_pending"
@@ -355,7 +355,7 @@ def test_an_empty_table_times_out_saying_the_pipe_is_healthy_and_can_resume(cli,
 
     assert run.code == 4
     assert "still healthy but no rows have landed after" in run.error()["message"]
-    assert run.json()["next"] == f"databay pipe wait {PIPE} --until data --timeout 0.001"
+    assert run.json()["next"] == f"databurst pipe wait {PIPE} --until data --timeout 0.001"
     assert server.calls("GET", WAREHOUSE) == []
 
 
@@ -393,7 +393,7 @@ def test_a_null_or_missing_measure_that_is_not_not_supported_never_ends_the_wait
     _active(server, _pipe(freshness, health))
     server.on("GET", DESTINATION, _destination(**fields))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, timeout=5)
 
     assert caught.value.code == "wait_pending"
@@ -430,7 +430,7 @@ def test_not_landing_data_fails_even_when_the_table_holds_rows(server):
     _active(server, _pipe("behind", "not_landing_data"))
     server.on("GET", DESTINATION, _destination(stored_rows=7))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server)
 
     assert caught.value.details["state"] == "not_landing_data"
@@ -478,7 +478,7 @@ def test_a_retriable_unavailable_code_times_out_with_its_state(server):
     _active(server, _pipe())
     server.on("GET", DESTINATION, _unavailable("warehouse_unreachable", retriable=True))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, timeout=5)
 
     assert caught.value.code == "wait_pending"
@@ -514,7 +514,7 @@ def test_a_new_unavailable_code_follows_its_retriable_flag(server):
     _active(server, _pipe())
     server.on("GET", DESTINATION, _unavailable("warehouse_rebooting", retriable=False))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server)
 
     assert caught.value.code == "wait_failed"
@@ -524,7 +524,7 @@ def test_an_unavailable_answer_that_does_not_say_if_a_retry_helps_stops(server):
     _active(server, _pipe())
     server.on("GET", DESTINATION, _unavailable("internal", retriable=None))
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server)
 
     assert caught.value.code == "unexpected_wait_state"
@@ -535,7 +535,7 @@ def test_the_data_wait_defaults_to_its_declared_timeout(server):
     server.on("GET", DESTINATION, _destination())
     clock = Clock()
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, clock=clock)
 
     assert caught.value.details["timeout_s"] == 1200.0
@@ -551,7 +551,7 @@ def test_a_timed_out_data_wait_exits_4_and_its_next_resumes_it(cli, server):
     assert first.error()["code"] == "wait_pending"
     assert first.json()["wait"]["state"] == "creating"
     resume = first.json()["next"]
-    assert resume == f"databay pipe wait {PIPE} --until data --timeout 0.001"
+    assert resume == f"databurst pipe wait {PIPE} --until data --timeout 0.001"
     assert first.error()["next"] == resume
 
     server.on("GET", STATUS, _status("active"))
@@ -568,12 +568,12 @@ def test_a_timed_out_data_wait_exits_4_and_its_next_resumes_it(cli, server):
 
 def test_the_resume_keeps_the_profile(cli, server, profile_env):
     config = profile_env["config"] / "config.toml"
-    config.write_text(config.read_text() + '\n[profiles.other]\nserver = "http://databay.test"\nauth = "env"\n')
+    config.write_text(config.read_text() + '\n[profiles.other]\nserver = "http://databurst.test"\nauth = "env"\n')
     server.on("GET", STATUS, _status("creating"))
 
     run = cli("pipe", "wait", PIPE, "--until", "data", "--timeout", "0.001", "--profile", "other")
 
-    assert run.json()["next"] == f"databay pipe wait {PIPE} --until data --timeout 0.001 --profile other"
+    assert run.json()["next"] == f"databurst pipe wait {PIPE} --until data --timeout 0.001 --profile other"
 
 
 def test_each_state_change_is_one_event_on_stderr(cli, server):
@@ -616,7 +616,7 @@ def test_a_ready_table_whose_warehouse_cannot_be_read_still_succeeds(cli, server
 
     assert run.code == 0, run.stderr
     assert run.json()["wait"]["reason"] == "rows_landed"
-    assert run.json()["next"] == f"databay warehouse get {SINK}"
+    assert run.json()["next"] == f"databurst warehouse get {SINK}"
     assert run.events("warehouse_unread") == [{"event": "warehouse_unread", "sink_db_uuid": SINK, "code": code}]
 
 
@@ -628,7 +628,7 @@ def test_the_warehouse_name_is_asked_for_once_after_the_wait_succeeds(cli, serve
     run = cli("pipe", "wait", PIPE, "--until", "data")
 
     assert run.code == 0, run.stderr
-    assert run.json()["next"] == f"databay warehouse get {SINK}"
+    assert run.json()["next"] == f"databurst warehouse get {SINK}"
     assert len(server.calls("GET", WAREHOUSE)) == 1
 
 
@@ -642,7 +642,7 @@ def test_a_tick_that_runs_past_the_limit_sends_no_further_request(server):
     server.on("GET", STATUS, _status())
     server.on("GET", DETAIL, slow_pipe)
 
-    with pytest.raises(DatabayWaitError) as caught:
+    with pytest.raises(DataburstWaitError) as caught:
         _wait(server, timeout=60, clock=clock)
 
     assert caught.value.code == "wait_pending"
@@ -667,7 +667,7 @@ def test_transient_failures_on_either_route_count_in_a_row_until_a_tick_complete
     server.on("GET", DETAIL, busy, _pipe())
     server.on("GET", DESTINATION, busy, _destination(), busy, busy, busy)
 
-    with pytest.raises(DatabayError) as caught:
+    with pytest.raises(DataburstError) as caught:
         _wait(server)
 
     assert caught.value.code == "auth_unavailable"
@@ -703,7 +703,7 @@ def test_an_expired_token_stops_the_wait_and_offers_the_resume(cli, server):
     run = cli("pipe", "wait", PIPE, "--until", "data")
 
     assert run.code == 3
-    assert run.error()["next"] == f"databay pipe wait {PIPE} --until data"
+    assert run.error()["next"] == f"databurst pipe wait {PIPE} --until data"
 
 
 def test_a_transient_stop_offers_the_resume(cli, server):
@@ -712,7 +712,7 @@ def test_a_transient_stop_offers_the_resume(cli, server):
     run = cli("pipe", "wait", PIPE, "--until", "data")
 
     assert run.code == 6
-    assert run.error()["next"] == f"databay pipe wait {PIPE} --until data"
+    assert run.error()["next"] == f"databurst pipe wait {PIPE} --until data"
     assert run.stdout == ""
 
 

@@ -31,7 +31,7 @@ GIT_IDENTITY = {
     "GIT_COMMITTER_EMAIL": "release@example.com",
 }
 WORKFLOWS = REPO / ".github" / "workflows"
-RELEASE_WORKFLOW = WORKFLOWS / "release-databay-cli.yaml"
+RELEASE_WORKFLOW = WORKFLOWS / "release-databurst-cli.yaml"
 TESTS_WORKFLOW = WORKFLOWS / "tests.yaml"
 PINNED = re.compile(r"[\w.-]+/[\w./-]+@[0-9a-f]{40}")
 
@@ -122,15 +122,17 @@ def _cut(root: Path, version: str) -> None:
         path.read_text(encoding="utf-8").replace(flag, f"{flag}\n## v{version} (2026-11-14)\n\n- Initial Release\n"),
         encoding="utf-8",
     )
-    _commit_and_push(root, f"chore(release): databay-cli v{version} [skip ci]")
+    _commit_and_push(root, f"chore(release): databurst-cli v{version} [skip ci]")
 
 
 def test_stamp_writes_the_version_everywhere_and_check_accepts_the_release(repo) -> None:
     _cut(repo, "0.2.0")
 
     assert 'version = "0.2.0"' in (repo / "python/pyproject.toml").read_text(encoding="utf-8")
-    assert 'CLIENT_VERSION = "0.2.0"' in (repo / "python/src/databay/version.py").read_text(encoding="utf-8")
-    assert re.search(r'name = "databay-cli"\nversion = "0.2.0"', (repo / "python/uv.lock").read_text(encoding="utf-8"))
+    assert 'CLIENT_VERSION = "0.2.0"' in (repo / "python/src/databurst_cli/version.py").read_text(encoding="utf-8")
+    assert re.search(
+        r'name = "databurst-cli"\nversion = "0.2.0"', (repo / "python/uv.lock").read_text(encoding="utf-8")
+    )
     assert _generated_check(repo).returncode == 0
     assert _release(repo, "check", "--tag", "python/v0.2.0").returncode == 0
 
@@ -184,7 +186,7 @@ def test_check_refuses_a_contract_file_edited_by_hand(repo) -> None:
 
 def test_check_refuses_a_generated_client_that_does_not_match(repo) -> None:
     _cut(repo, "0.2.0")
-    path = repo / "python/src/databay/version.py"
+    path = repo / "python/src/databurst_cli/version.py"
     path.write_text(path.read_text(encoding="utf-8").replace("0.2.0", "0.1.0"), encoding="utf-8")
 
     done = _release(repo, "check", "--tag", "python/v0.2.0")
@@ -199,7 +201,7 @@ def test_check_refuses_a_lock_that_records_another_version(repo) -> None:
     path = repo / "python/uv.lock"
     path.write_text(
         path.read_text(encoding="utf-8").replace(
-            'name = "databay-cli"\nversion = "0.2.0"', 'name = "databay-cli"\nversion = "0.1.0"'
+            'name = "databurst-cli"\nversion = "0.2.0"', 'name = "databurst-cli"\nversion = "0.1.0"'
         ),
         encoding="utf-8",
     )
@@ -207,7 +209,7 @@ def test_check_refuses_a_lock_that_records_another_version(repo) -> None:
     done = _release(repo, "check", "--tag", "python/v0.2.0")
 
     assert done.returncode != 0
-    assert "uv.lock records databay-cli 0.1.0, but pyproject.toml is at 0.2.0" in done.stderr
+    assert "uv.lock records databurst-cli 0.1.0, but pyproject.toml is at 0.2.0" in done.stderr
 
 
 def test_check_refuses_a_version_with_no_changelog_section(repo) -> None:

@@ -162,7 +162,7 @@ wheels = [
 ]
 
 [[package]]
-name = "databay-cli"
+name = "databurst-cli"
 version = "0.1.2"
 source = { editable = "." }
 dependencies = [

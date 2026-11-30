@@ -1,4 +1,4 @@
-"""The active organization: ``databay org list``, ``databay org switch``, ``login --org`` and ``status``."""
+"""The active organization: ``databurst org list``, ``databurst org switch``, ``login --org`` and ``status``."""
 
 from __future__ import annotations
 
@@ -245,7 +245,7 @@ def test_login_without_org_when_a_choice_is_needed_and_no_terminal_fails_signed_
 
     assert run.code == 2
     error = run.error()
-    assert (error["code"], error["next"]) == ("org_choice_required", "databay org list")
+    assert (error["code"], error["next"]) == ("org_choice_required", "databurst org list")
     assert error["recovery"]["side_effects"] == "partial"
     assert signing_in.calls("PUT", ACTIVE_PATH) == []
     assert _config(profile_env["config"])["profiles"]["default"]["auth"] == "login"
@@ -254,7 +254,7 @@ def test_login_without_org_when_a_choice_is_needed_and_no_terminal_fails_signed_
 def test_login_without_org_on_a_terminal_asks_which_one(cli, signing_in, profile_env, monkeypatch):
     signing_in.on("GET", ORGS_PATH, answer(200, _listing(active=None)))
     signing_in.on("PUT", ACTIVE_PATH, answer(200, {"active_org": "org-beta"}))
-    monkeypatch.setattr("databay.cli.org.interactive", lambda _console: True)
+    monkeypatch.setattr("databurst_cli.cli.org.interactive", lambda _console: True)
 
     run = cli("login", "--server", SERVER, "--device", "--token-store", "file", stdin="2\n", monkeypatch=monkeypatch)
 
@@ -265,7 +265,7 @@ def test_login_without_org_on_a_terminal_asks_which_one(cli, signing_in, profile
 def test_login_prompt_offers_only_enabled_orgs(cli, signing_in, profile_env, monkeypatch):
     signing_in.on("GET", ORGS_PATH, answer(200, _listing(active=None, disabled=frozenset({"org-acme"}))))
     signing_in.on("PUT", ACTIVE_PATH, answer(200, {"active_org": "org-beta"}))
-    monkeypatch.setattr("databay.cli.org.interactive", lambda _console: True)
+    monkeypatch.setattr("databurst_cli.cli.org.interactive", lambda _console: True)
 
     run = cli("login", "--server", SERVER, "--device", "--token-store", "file", stdin="1\n", monkeypatch=monkeypatch)
 

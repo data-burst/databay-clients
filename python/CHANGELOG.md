@@ -1,8 +1,22 @@
 # Changelog
 
-`databay-cli`: the Databay SDK and the `databay` command. semantic-release writes each version's section from
+`databurst-cli`: the Databurst SDK and the `databurst` command. semantic-release writes each version's section from
 the conventional commits since the one before (see `docs/cli.md`). This package's version is separate from
 `api_version`, the version of the API a client speaks.
+
+## Unreleased
+
+### Renamed
+
+- The package is `databurst-cli` (was `databay-cli`), the command `databurst` (was `databay`) and the
+  import `databurst_cli` (was `databay`). The SDK class is `Databurst` and every `Databay*` exception is
+  `Databurst*`. There is no alias for any old name.
+- The config and state folders are `databurst`, the keyring service is `databurst-cli`, the environment
+  variables are `DATABURST_*` (`DATABURST_TOKEN`, `DATABURST_OUTPUT`, `DATABURST_CONFIG_DIR`,
+  `DATABURST_STATE_DIR`, `DATABURST_NO_UPDATE_CHECK`), and the agent skill is `databurst`, installed
+  to `.claude/skills/databurst` or `.agents/skills/databurst`.
+- Nothing carries over from the `databay` CLI: sign in again with `databurst login`, and run
+  `databurst skill install` again. The old `databay` skill folder is not removed.
 
 <!-- version list -->
 

@@ -15,7 +15,7 @@ from typing import Any
 import httpx
 import pytest
 
-SERVER = "http://databay.test"
+SERVER = "http://databurst.test"
 TOKEN = "the-test-token"
 PROJECT = "proj-active"
 CLIENT_CONFIG = {
@@ -75,10 +75,10 @@ def profile_env(tmp_path, monkeypatch) -> dict[str, Any]:
         f'active_project = "{PROJECT}"\n',
         encoding="utf-8",
     )
-    monkeypatch.setenv("DATABAY_CONFIG_DIR", str(config))
-    monkeypatch.setenv("DATABAY_STATE_DIR", str(tmp_path / "state"))
-    monkeypatch.setenv("DATABAY_TOKEN", TOKEN)
-    monkeypatch.delenv("DATABAY_OUTPUT", raising=False)
+    monkeypatch.setenv("DATABURST_CONFIG_DIR", str(config))
+    monkeypatch.setenv("DATABURST_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setenv("DATABURST_TOKEN", TOKEN)
+    monkeypatch.delenv("DATABURST_OUTPUT", raising=False)
     # Skills install under the home and the working directory; neither may be the real one.
     home = tmp_path / "home"
     work = tmp_path / "work"
@@ -115,8 +115,8 @@ class Run:
 
 @pytest.fixture
 def cli(server: FakeServer, profile_env, capsys) -> Callable[..., Run]:
-    """Run ``databay <args>`` in process against ``server``; stdout and stderr are captured, not terminals."""
-    from databay.cli.main import main
+    """Run ``databurst <args>`` in process against ``server``; stdout and stderr are captured, not terminals."""
+    from databurst_cli.cli.main import main
 
     def run(*args: str, stdin: str | None = None, monkeypatch: pytest.MonkeyPatch | None = None) -> Run:
         if stdin is not None:
@@ -164,14 +164,14 @@ class LoginProfile:
     key: str
 
     def store(self) -> Any:
-        from databay.credentials import FileStore
+        from databurst_cli.credentials import FileStore
 
         return FileStore(self.config / "credentials")
 
     def put(self, *, access: str, expires_in: float, refresh: str = "refresh-1", kind: str = "login") -> None:
         import time
 
-        from databay.credentials import Credential
+        from databurst_cli.credentials import Credential
 
         self.store().put(
             self.key,
@@ -203,12 +203,12 @@ def write_login_profile(config: Any, server: str, key: str, *, auth: str = "logi
 @pytest.fixture
 def login_profile(profile_env, server, monkeypatch) -> LoginProfile:
     """The env profile replaced by a login profile whose access token is valid for an hour; the issuer discovers."""
-    from databay.credentials import credential_key
+    from databurst_cli.credentials import credential_key
 
     server.on("GET", DISCOVERY_PATH, answer(200, DISCOVERY))
     key = credential_key(SERVER, USER_SUB)
     write_login_profile(profile_env["config"], SERVER, key)
-    monkeypatch.delenv("DATABAY_TOKEN")
+    monkeypatch.delenv("DATABURST_TOKEN")
     profile = LoginProfile(profile_env["config"], key)
     profile.put(access=TOKEN, expires_in=3600)
     return profile

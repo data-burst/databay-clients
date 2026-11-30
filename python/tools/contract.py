@@ -1,5 +1,5 @@
 """
-Read the client contract in ``contract/``, which comes only from the Databay server's sync.
+Read the client contract in ``contract/``, which comes only from the Databurst server's sync.
 
 ``contract/`` holds ``core.json`` (the exposed operations), ``error_codes.json`` (the error-code
 registry), ``api_version.json``, the released spec and its meta once a release has been cut, and

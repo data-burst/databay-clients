@@ -10,7 +10,7 @@ import tomllib
 import pytest
 from conftest import PROJECT, SERVER, answer
 
-from databay.version import CLIENT_VERSION
+from databurst_cli.version import CLIENT_VERSION
 
 ME = {"sub": "u-1", "preferred_username": "ada", "organization": ["acme", "other"], "principal": "user"}
 CAPS = {"admin": False, "edit": True, "view": True}
@@ -75,7 +75,7 @@ def test_profile_list_marks_the_current_profile(cli, profile_env):
     [
         ((), {}, "stdout is captured"),
         (("--output", "json"), {}, "--output"),
-        ((), {"DATABAY_OUTPUT": "json"}, "DATABAY_OUTPUT"),
+        ((), {"DATABURST_OUTPUT": "json"}, "DATABURST_OUTPUT"),
     ],
 )
 def test_status_names_who_where_and_the_output_rule(cli, server, monkeypatch, args, env, rule):
