@@ -57,7 +57,7 @@ PIPE_WAIT_HELP = """Wait until a pipe is active, or until its table is ready to 
 \b
 --until active ends when the pipe is provisioned; data may not have arrived.
 --until data waits for active, then ends when the table holds rows
-(rows_landed). A warehouse that cannot report a row count ends when the
+(rows_landed). A data hub that cannot report a row count ends when the
 pipe reports healthy (healthy_unmeasured). An empty table keeps waiting.
 \b
 A pipe that ends in another status reports that status. A pipe that is not
@@ -254,34 +254,34 @@ def _resume(pipe_uuid: str, until: str, timeout: float | None, profile: str | No
 
 def _query_next(session: Session, console: Console, status: dict[str, Any], profile: str | None) -> str:
     """
-    The ``sql`` command counting the table's rows, on the pipe's own warehouse.
+    The ``sql`` command counting the table's rows, on the pipe's own data hub.
 
-    The table is already ready, so a warehouse that cannot be read changes only ``next``: it becomes
-    the command that reads the name, and a ``warehouse_unread`` event says why. One attempt, because
+    The table is already ready, so a data hub that cannot be read changes only ``next``: it becomes
+    the command that reads the name, and a ``data_hub_unread`` event says why. One attempt, because
     the answer is not printed until this returns and ``--timeout`` may be spent.
     """
     from databurst_cli.errors import DataburstError  # noqa: PLC0415
     from databurst_cli.invoke import CallValues, build_request, decode, resolve_project  # noqa: PLC0415
-    from databurst_cli.operations.warehouse import WAREHOUSE_GET  # noqa: PLC0415
+    from databurst_cli.operations.data_hub import DATA_HUB_GET  # noqa: PLC0415
     from databurst_cli.transport import error_from  # noqa: PLC0415
 
     sink = status["sink_db_uuid"]
     project = status["project_id"]
     flags = ["--project", project] if project is not None and project != session.active_project else []
     flags += _profile_words(profile)
-    read_name = shlex.join([CLI_COMMAND, "warehouse", "get", sink, *flags])
+    read_name = shlex.join([CLI_COMMAND, "data-hub", "get", sink, *flags])
     call = CallValues(path={"db_uuid": sink}, project_explicit=project)
     try:
-        request = build_request(WAREHOUSE_GET, call, resolve_project(WAREHOUSE_GET, call, session.active_project))
+        request = build_request(DATA_HUB_GET, call, resolve_project(DATA_HUB_GET, call, session.active_project))
         answer = session.transport.exchange(request, retries=False)
         if answer.status >= 400:  # noqa: PLR2004
             raise error_from(answer, request)
-        database = decode(WAREHOUSE_GET, answer)[0].get("db_name")
+        database = decode(DATA_HUB_GET, answer)[0].get("db_name")
     except DataburstError as exc:
-        console.event("warehouse_unread", {"sink_db_uuid": sink, "code": exc.code})
+        console.event("data_hub_unread", {"sink_db_uuid": sink, "code": exc.code})
         return read_name
     if database is None:
-        console.event("warehouse_unread", {"sink_db_uuid": sink, "code": "db_name_missing"})
+        console.event("data_hub_unread", {"sink_db_uuid": sink, "code": "db_name_missing"})
         return read_name
     statement = f"select count(*) from {database}.{status['dest_table_name']}"  # noqa: S608 — printed for the caller to run; `sql` runs it read-only
     return shlex.join([CLI_COMMAND, "sql", "--db", sink, *flags, statement])

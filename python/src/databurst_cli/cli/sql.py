@@ -49,7 +49,7 @@ def _statement(argument: str | None, path: str | None) -> str:
 @click.argument("statement", required=False)
 @click.option("--file", "file", default=None, metavar="PATH", help="read the statement from a file, or - for stdin")
 @click.option(
-    "--db", "db", default=None, metavar="DB_UUID", help="the warehouse to run against (default: the org's default)"
+    "--db", "db", default=None, metavar="DB_UUID", help="the data hub to run against (default: the org's default)"
 )
 @click.option("--project", default=None, help="the project to act in (default: the active project)")
 @common_options

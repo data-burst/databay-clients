@@ -50,7 +50,7 @@ def parse_where(text: str) -> dict[str, Any]:
     return {"member": member, "op": WHERE_OPS[symbol], "values": [value]}
 
 
-DESCRIBE_HELP = """Describe one metric: its dimensions, time grains, filter operators, warehouses and state.
+DESCRIBE_HELP = """Describe one metric: its dimensions, time grains, filter operators, data hubs and state.
 
 \b
 Example:
@@ -77,7 +77,7 @@ QUERY_HELP = """Query one metric, grouped by dimensions and a time grain.
 \b
 A table or CSV prints the rows under their columns; JSON prints the whole
 answer (columns, rows, row_count, truncated, answer_path, model_version,
-warehouse, explain). --explain adds the metric's definition, the SQL it
+data_hub, explain). --explain adds the metric's definition, the SQL it
 compiled to and its lineage; --dry-run answers that without running it.
 \b
 --where member=value filters on a dimension; it also takes !=, >, >=, <
@@ -108,7 +108,7 @@ Examples:
 @click.option("--where", "where", multiple=True, metavar="FILTER", help="member=value (or != > >= < <=); repeat")
 @click.option("--order", "order", multiple=True, metavar="MEMBER[:desc]", help="sort by this member; repeat")
 @click.option("--limit", type=click.IntRange(min=1), default=None, help="most rows to answer")
-@click.option("--warehouse", default=None, help="the warehouse, when the metric is in several")
+@click.option("--data-hub", "data_hub", default=None, help="the data hub, when the metric is in several")
 @click.option("--model-version", "model_version", type=click.IntRange(min=1), default=None, help="pin a model version")
 @click.option("--explain", is_flag=True, default=False, help="add the definition, compiled SQL and lineage")
 @click.option("--dry-run", "dry_run", is_flag=True, default=False, help="answer the explain without running it")
@@ -127,7 +127,7 @@ def query(
     where: tuple[str, ...],
     order: tuple[str, ...],
     limit: int | None,
-    warehouse: str | None,
+    data_hub: str | None,
     model_version: int | None,
     explain: bool,
     dry_run: bool,
@@ -149,7 +149,7 @@ def query(
         "filters": filters or None,
         "order": ordering or None,
         "limit": limit,
-        "warehouse": warehouse,
+        "data_hub": data_hub,
         "model_version": model_version,
     }
     body.update({k: v for k, v in optional.items() if v is not None})
